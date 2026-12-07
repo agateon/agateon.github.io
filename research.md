@@ -1,0 +1,35 @@
+---
+title: Research & Legacy
+description: Historical technical lineage of Agateon engineering milestones.
+---
+
+# Research &amp; Legacy
+
+Agateon's architecture evolved through three distinct historical phases before entering its next-generation rebuild. All historical commits, tags, releases, issues, pull requests, and engineering evidence are preserved read-only in the legacy archive repository:
+
+- **Archive repository**: [`agateon/agateon-legacy`](https://github.com/agateon/agateon-legacy) *(Public, Read-Only Archive)*
+
+> **Notice**: Historical versions and legacy `install.sh` scripts are archived strictly for technical reference and reproducibility. They are not supported as the current Agateon product.
+
+## Historical Technical Lineage
+
+### 1. Agent Orchestration Protocol — `v0.83.4` (2026-11-26)
+
+- **Fixed reference**: [`v0.83.4`](https://github.com/agateon/agateon-legacy/releases/tag/v0.83.4) · Commit `746591da`
+- **Role in lineage**: Final release of the classic P0–P8 Markdown card and gate orchestration protocol.
+- **Core contributions**: Phase-gated workflows (requirements through release), machine-checkable gate scripts, role separation between executor and judge, version-controlled Markdown state, and cross-harness compatibility fixes (including DSH 0.2.x).
+
+### 2. Stateful Control-Plane Runtime — `v0.90.0` (2026-12-03)
+
+- **Fixed reference**: [`v0.90.0`](https://github.com/agateon/agateon-legacy/releases/tag/v0.90.0) · Branch `release/v0.90` · Commit `9e33fbed`
+- **Role in lineage**: Transition from pure file-based protocol cards to a stateful local control-plane runtime.
+- **Core contributions**: SQLite-backed state management, CmdStream liveness and idle/loop detection, four-state verification verdicts (`PASS` / `FAIL` / `UNKNOWN` / `NEEDS_HUMAN_DECISION`), explicit semantic reviewer boundaries, and unified CLI/API/MCP entry exploration.
+
+### 3. Next-Architecture Engineering Pre-Research — `vpre1` (2026-12-05)
+
+- **Fixed reference**: [`669ad7f1`](https://github.com/agateon/agateon-legacy/tree/669ad7f11dc29ad57ab85db95803410a0cbf9081) (`main`) · `ecdf66ab` (`dev/auto-dev`)
+- **Role in lineage**: Clean-slate engineering pre-research validating security isolation, verifiable contracts, and autonomous development mechanics prior to the generational reset.
+- **Core contributions**:
+  - Provenance-tagged `OutcomeContract` and tiered verification (`Tier 1` deterministic checks + fresh-context review).
+  - `ActionGrant` HMAC budgets, `Pre-Action Gate`, Linux `unshare` OS sandbox positive/negative probes, and controlled write-back for Git and non-Git workspaces.
+  - **AutoDev Protocol v7.0** (`.agents/`), the project-agnostic autonomous development state machine and deterministic gate scripts that form the engineering foundation for the future **Agateon Forge** project.
