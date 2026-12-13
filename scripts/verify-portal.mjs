@@ -34,7 +34,7 @@ try {
         await page.waitForURL(u => u.pathname === (root === '/' ? '/forge' : '/zh/forge'))
         console.log('Navigated:',page.url(), 'heading:',await page.locator('h1').allTextContents())
         await page.locator('.vp-doc h1').waitFor({timeout:10000})
-        assert.match(await page.locator('.vp-doc h1').innerText(), /^Forge\s*#?\s*$/)
+        assert.equal((await page.locator('.vp-doc h1').innerText()).replace(/\u200b/g, '').trim(), 'Forge')
         assert.ok(await page.locator('.vp-doc').innerText().then(s=>s.includes('v0.4.8')))
         await page.screenshot({path:dir+'/'+locale+'-'+size+'-'+theme+'-forge.png',fullPage:true})
         assert.equal(errors.length,0,errors.join('\n'))
