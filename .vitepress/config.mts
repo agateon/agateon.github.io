@@ -47,7 +47,8 @@ export default withMermaid(
         themeConfig: {
           nav: [
             { text: 'Home', link: '/' },
-            { text: 'Product', link: '/product' },
+            { text: 'Agateon', link: '/product' },
+            { text: 'Forge', link: '/forge' },
             { text: 'Research', link: '/research' },
             { text: 'Blog', link: '/blog/' },
             { text: 'About', link: '/about' },
@@ -87,7 +88,8 @@ export default withMermaid(
         themeConfig: {
           nav: [
             { text: '首页', link: '/zh/' },
-            { text: '产品', link: '/zh/product' },
+            { text: 'Agateon', link: '/zh/product' },
+            { text: 'Forge', link: '/zh/forge' },
             { text: '研究与历史', link: '/zh/research' },
             { text: '博客', link: '/zh/blog/' },
             { text: '关于', link: '/zh/about' },
