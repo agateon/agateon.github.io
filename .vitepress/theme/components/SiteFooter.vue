@@ -43,7 +43,8 @@ const cols = computed(() =>
         {
           head: '产品与方向',
           items: [
-            { text: '新一代 Agateon', link: '/zh/product' },
+            { text: 'Agateon', link: '/zh/product' },
+            { text: 'Forge', link: '/zh/forge' },
             { text: '研究与历史谱系', link: '/zh/research' },
             { text: '关于组织', link: '/zh/about' },
           ],
@@ -69,7 +70,8 @@ const cols = computed(() =>
         {
           head: 'Product',
           items: [
-            { text: 'Next-Gen Agateon', link: '/product' },
+            { text: 'Agateon', link: '/product' },
+            { text: 'Forge', link: '/forge' },
             { text: 'Research & Legacy', link: '/research' },
             { text: 'About', link: '/about' },
           ],
@@ -103,7 +105,7 @@ const cols = computed(() =>
         <p class="sf-tag">
           {{ zh ? '可验证的 AI 协作与目标驱动自主工程。' : 'Verifiable AI work and goal-driven autonomous engineering.' }}
         </p>
-        <p class="sf-mit">{{ zh ? 'Agateon Organization · 新世代建设中' : 'Agateon Organization · Next-Gen in progress' }}</p>
+        <p class="sf-mit">{{ zh ? 'Agateon Organization · 独立工程研究' : 'Agateon Organization · Independent engineering' }}</p>
       </div>
       <nav v-for="col in cols" :key="col.head" class="sf-col" :aria-label="col.head">
         <p class="sf-head">{{ col.head }}</p>

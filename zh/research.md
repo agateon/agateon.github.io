@@ -11,6 +11,16 @@ description: Agateon 历史技术演进与固定版本工程归档。
 
 > **说明**：历史版本及早期安装脚本仅用于技术研究与追溯，不再作为当前正式产品维护或推荐安装。
 
+## 当前研究：Forge
+
+Forge 已作为独立 MIT 开源工程发布。研究围绕真实工程效果，而不是 Agent 数量或自动化比例展开。
+
+- [统一 v0.5 设计](https://github.com/agateon/forge/blob/main/docs/research/v0.5-unified-product-architecture.md)：专业能力组合、协同与可信工程。
+- [按需工程执行研究](https://github.com/agateon/forge/blob/main/docs/research/on-demand-research-index.md)：受限智能节点、原生 Runner、证据与工程资产。
+- [真实实验档案](https://github.com/agateon/forge/tree/archive/v0.5-research-20261212)：安装来源一致性反例、回归判据与原始实验记录。
+
+实验结果不等于产品已修复或正式验收。查看 [Forge 产品页面](/zh/forge) 区分已发布基础与研发方向。
+
 ## 历史技术发展历程
 
 ### 1. 经典编排协议（Agent Orchestration Protocol）— `v0.83.4`（2026-11-26）
@@ -32,4 +42,4 @@ description: Agateon 历史技术演进与固定版本工程归档。
 - **核心成果**：
   - 带条款来源标注的 `OutcomeContract` 与分级验证机制（确定性校验 + 隔离上下文复核）。
   - `ActionGrant` HMAC 原子预算、`Pre-Action Gate`、Linux `unshare` 沙箱正反向实测探针，以及面向 Git 与非 Git 工作区的受控写回机制。
-  - **AutoDev Protocol v7.0**（`.agents/`）——项目无关的自主研发状态机与确定性门禁脚本，也是未来独立项目 **Agateon Forge** 的核心工程来源。
+  - **AutoDev Protocol v7.0**（`.agents/`）——项目无关的自主研发状态机与确定性门禁脚本，也是现已独立发布的 **Agateon Forge** 的核心工程来源。

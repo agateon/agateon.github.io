@@ -1,0 +1,30 @@
+name: Verify portal refresh
+on:
+  push:
+    branches: [site/product-portal-refresh]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Browser checks and screenshots
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/portal-preview.log 2>&1 &
+          node scripts/verify-portal.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portal-browser-evidence
+          path: .tmp/portal-evidence
+          retention-days: 14
