@@ -11,7 +11,7 @@ const copy = computed(() => zh.value ? {
   eyebrow: 'AGATEON / 独立工程研究',
   line1: '让 AI 工作，', line2: '让成果可信。',
   intro: '从人的真实目标出发，让智能、工具与工程机制协同工作。把注意力留给真正需要人的决定。',
-  explore: '探索产品', forge: '使用 Forge',
+  explore: '了解 Agateon', forge: '探索 Forge',
   diagram: '工程理念示意 · 非产品界面',
   intent: '目标与授权', work: '智能与执行', evidence: '观察与验证', outcome: '可信成果',
   products: '两种产品，共同理念', productIntro: '面向人的智能协作，面向仓库的自主工程。各自独立，彼此促进。',
@@ -21,9 +21,9 @@ const copy = computed(() => zh.value ? {
   research: '研究不是承诺，而是验证。', researchBody: '从工程反例、真实运行与独立评价中学习。公开研究保留其证据边界；尚未交付的能力不会被包装成现有功能。', researchLink: '研究与历史', journal: '工程实录', all: '全部文章', read: '阅读全文'
 } : {
   eyebrow: 'AGATEON / INDEPENDENT ENGINEERING',
-  line1: 'AI at work.', line2: 'Outcomes you can trust.',
+  line1: 'AI at work.', line2: 'Work you can trust.',
   intro: 'Start with human intent. Bring intelligence, tools and engineering together. Keep human attention for decisions that matter.',
-  explore: 'Explore products', forge: 'Explore Forge',
+  explore: 'Discover Agateon', forge: 'Explore Forge',
   diagram: 'Engineering philosophy · conceptual illustration',
   intent: 'Intent & authority', work: 'Intelligence & action', evidence: 'Observe & verify', outcome: 'Trusted outcome',
   products: 'Two products. One conviction.', productIntro: 'Collaboration for people. Autonomous engineering for repositories. Independent products, a shared purpose.',
@@ -69,8 +69,8 @@ const copy = computed(() => zh.value ? {
     <section class="ag-wrap ag-section">
       <p class="ag-kicker">01 / PRODUCTS</p><h2>{{ copy.products }}</h2><p class="ag-sub">{{ copy.productIntro }}</p>
       <div class="ag-products">
-        <article class="ag-product"><div class="ag-product-top"><span>AGATEON</span><span class="ag-status">{{ copy.aStatus }}</span></div><div class="ag-art ag-art-a" aria-hidden="true"><svg viewBox="0 0 320 120"><path d="M80 35h160v50H80zM45 60h35m160 0h35" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="45" cy="60" r="10" fill="none" stroke="currentColor"/><circle cx="275" cy="60" r="10" fill="none" stroke="currentColor"/><path d="M110 60h22m20 0h16m20 0h22" stroke="currentColor" stroke-width="5"/><circle cx="142" cy="60" r="3" fill="currentColor"/><circle cx="178" cy="60" r="3" fill="currentColor"/></svg></div><h3>{{ copy.aTitle }}</h3><p>{{ copy.aBody }}</p><a :href="prefix + '/product'">{{ copy.aLink }} →</a></article>
-        <article class="ag-product"><div class="ag-product-top"><span>FORGE</span><span class="ag-status">{{ copy.fStatus }}</span></div><div class="ag-art ag-art-f" aria-hidden="true"><svg viewBox="0 0 320 120"><path d="M45 30H115V90H45zM125 30H195V90H125zM205 30H275V90H205z" stroke="currentColor" fill="none"/><path d="M115 60h10m70 0h10" stroke="currentColor" stroke-width="2"/><path d="m65 60 10 10 20-22m50 12 10 10 20-22m50 12 10 10 20-22" stroke="currentColor" stroke-width="3" fill="none"/></svg></div><h3>{{ copy.fTitle }}</h3><p>{{ copy.fBody }}</p><a :href="prefix + '/forge'">{{ copy.fLink }} →</a></article>
+        <article class="ag-product"><div class="ag-product-top"><span>AGATEON</span><span class="ag-status">{{ copy.aStatus }}</span></div><div class="ag-art ag-art-a" aria-hidden="true"><svg viewBox="0 0 440 150"><g fill="none" stroke="currentColor" stroke-width="1.1"><path d="M80 75H157M283 75H360M220 47V24M220 103V126"/><circle cx="220" cy="75" r="64" stroke-dasharray="2 5"/><rect x="157" y="47" width="126" height="56" rx="8"/><circle cx="66" cy="75" r="14"/><circle cx="374" cy="75" r="14"/><circle cx="220" cy="18" r="6"/><circle cx="220" cy="132" r="6"/><path d="M175 64h42m-42 12h86m-86 12h60"/></g><circle cx="66" cy="75" r="5" fill="currentColor"/><path d="m368 75 4 4 8-9" stroke="currentColor" stroke-width="2" fill="none"/></svg></div><h3>{{ copy.aTitle }}</h3><p>{{ copy.aBody }}</p><a :href="prefix + '/product'">{{ copy.aLink }} →</a></article>
+        <article class="ag-product"><div class="ag-product-top"><span>FORGE</span><span class="ag-status">{{ copy.fStatus }}</span></div><div class="ag-art ag-art-f" aria-hidden="true"><svg viewBox="0 0 440 150"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M38 75H402M113 75V36H280V75M195 75V114H335V75"/><circle cx="38" cy="75" r="6"/><circle cx="113" cy="75" r="6"/><circle cx="195" cy="75" r="6"/><circle cx="280" cy="75" r="6"/><circle cx="335" cy="75" r="6"/><circle cx="402" cy="75" r="10"/><rect x="175" y="24" width="43" height="24" rx="3" fill="#192b23"/><rect x="250" y="102" width="43" height="24" rx="3" fill="#192b23"/><path d="m187 36 5 5 12-11m58 84 5 5 12-11m119-44 3 3 6-7" stroke-width="2"/></g></svg></div><h3>{{ copy.fTitle }}</h3><p>{{ copy.fBody }}</p><a :href="prefix + '/forge'">{{ copy.fLink }} →</a></article>
       </div>
     </section>
     <section class="ag-principles"><div class="ag-wrap ag-section"><p class="ag-kicker">02 / PRINCIPLES</p><h2>{{ copy.principles }}</h2><div class="ag-three"><div v-for="(p,i) in [[copy.p1,copy.d1],[copy.p2,copy.d2],[copy.p3,copy.d3]]" :key="i"><span class="ag-number">0{{ i+1 }}</span><h3>{{ p[0] }}</h3><p>{{ p[1] }}</p></div></div></div></section>
