@@ -11,6 +11,15 @@ export default withMermaid(
       ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
       ['link', { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
       ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+      ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+      ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+      [
+        'link',
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap',
+        },
+      ],
       [
         'script',
         {
@@ -31,15 +40,15 @@ export default withMermaid(
         label: 'English',
         lang: 'en-US',
         title: 'Agateon',
-        description: 'Verifiable AI work and autonomous engineering.',
+        description: 'Verifiable AI collaboration control plane and Forge v0.5.15 autonomous engineering protocol.',
         head: [
-          ['meta', { property: 'og:title', content: 'Agateon' }],
+          ['meta', { property: 'og:title', content: 'Agateon — AI at work. Work you can trust.' }],
           [
             'meta',
             {
               property: 'og:description',
               content:
-                'Building the next generation of verifiable AI collaboration, trusted execution, and goal-driven autonomous engineering.',
+                'Deterministic verification gates, independent-context review, and verifiable AI collaboration. Home of MIT-licensed Forge v0.5.15 and Agateon.',
             },
           ],
           ['meta', { property: 'og:image', content: '/social-preview.png' }],
@@ -72,15 +81,15 @@ export default withMermaid(
         label: '中文',
         lang: 'zh-CN',
         title: 'Agateon',
-        description: '可验证的 AI 协作与目标驱动自主工程。',
+        description: '可核验的 AI 协作控制面与 Forge v0.5.15 目标驱动自主工程协议。',
         head: [
-          ['meta', { property: 'og:title', content: 'Agateon' }],
+          ['meta', { property: 'og:title', content: 'Agateon — 让 AI 工作，让成果可信。' }],
           [
             'meta',
             {
               property: 'og:description',
               content:
-                '建设新一代可信 AI 协作、可验证交付与目标驱动自主工程体系。',
+                '用确定性门禁、独立上下文审查与五阶段正交控制面替代模型自报。MIT 开源 Forge v0.5.15 与 Agateon 官方网站。',
             },
           ],
           ['meta', { property: 'og:image', content: '/social-preview.png' }],

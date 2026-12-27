@@ -1,26 +1,9 @@
 ---
+layout: page
 title: Agateon
-description: 围绕人的目标组织智能协作。
+description: Harness-first、可核验且可反悔的开放式人机协作环境（私有研发中）。
 ---
-# Agateon
-
-**围绕人的目标组织智能协作。**
-
-Agateon 正在建设面向自然协作与可信委托的产品，而不是另一套需要人工管理 Agent 的仪表盘。
-
-## 我们正在构建的体验
-
-- 先讨论、探索和澄清意图，再将想法转化为明确委托。
-- 充分利用已有 Harness 与智能资源，而非要求用户另建模型基础设施。
-- 在授权范围内自主协调，把人的注意力留给真正需要人的决定。
-- 根据原始意图和真实证据评价最终成果。
-
-## 产品状态
-
-Agateon 目前为私有研发，尚无公开发行版或公开安装入口。以上描述的是产品方向，而非已全面开放的能力承诺。
-
-## 独立工程产品
-
-[Forge](/zh/forge) 是已经独立发布、采用 MIT 许可证的自主软件工程协议及工具，不依赖 Agateon 即可服务软件仓库。
-
-早期 Agateon 版本作为[历史研究档案](/zh/research)保留，并非当前产品。
+<script setup>
+import AgateonLanding from '../.vitepress/theme/components/AgateonLanding.vue'
+</script>
+<AgateonLanding />
