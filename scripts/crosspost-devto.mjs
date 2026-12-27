@@ -1,13 +1,13 @@
-// site/scripts/crosspost-devto.mjs
-// dev.to 自动化发布脚本 —— 把 site/blog/ 的一篇文章同步发布/更新到 dev.to。
+// scripts/crosspost-devto.mjs
+// dev.to 自动化发布脚本 —— 把 blog/ 的一篇文章同步发布/更新到 dev.to。
 // 用法：
-//   DEV_TO_API_KEY=xxx node crosspost-devto.mjs 20260827/post-02-agateon-intro          # 发布
-//   node crosspost-devto.mjs post-02-agateon-intro --dry-run                            # 只生成 body 不发布
-//   node crosspost-devto.mjs 20260827/post-02-agateon-intro --update 4498883            # 更新已有文章
-//   node crosspost-devto.mjs post-02 --no-push                                          # 渲染 PNG 但不同步提交
+//   DEV_TO_API_KEY=xxx node scripts/crosspost-devto.mjs 20261227/post-01-split-privilege-ci-for-autonomous-agents
+//   node scripts/crosspost-devto.mjs post-01-split-privilege-ci-for-autonomous-agents --dry-run
+//   node scripts/crosspost-devto.mjs 20261227/post-01-split-privilege-ci-for-autonomous-agents --update 4498883
+//   node scripts/crosspost-devto.mjs post-01 --no-push
 // 自动处理：frontmatter 替换、SVG→raw PNG URL、缺失 PNG 自动从 SVG 渲染（Chrome）+ 提交推送、
-// 站内链接→dev.to 链接、浏览器 UA（防 403）、发布后验证。
-// 详细机理见 site/guides/devto-crosspost-playbook.md。
+// VitePress v-pre 清理、站内链接→dev.to 链接、浏览器 UA（防 403）、发布后验证。
+// 详细机理见 guides/devto-crosspost-playbook.md。
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import path from 'node:path'
@@ -16,9 +16,12 @@ import { http } from './http.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const SITE_ROOT = path.resolve(HERE, '..')
-const REPO_ROOT = path.resolve(SITE_ROOT, '..') // git 仓库根（site/ 上一级）
+const REPO_ROOT = execSync('git -C ' + JSON.stringify(SITE_ROOT) + ' rev-parse --show-toplevel', { encoding: 'utf8' }).trim()
+const SITE_REL_PREFIX = path.relative(REPO_ROOT, SITE_ROOT).replace(/\\/g, '/')
+const RAW_BLOG_PREFIX = SITE_REL_PREFIX ? `${SITE_REL_PREFIX}/blog` : 'blog'
 const TAGS = ['ai', 'llm', 'opensource', 'discuss']
 const UA =
+  process.env.HTTP_USER_AGENT ||
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
 
 function log(...a) { console.log('[crosspost]', ...a) }
@@ -31,17 +34,17 @@ const updateId = updateIdx >= 0 ? args[updateIdx + 1] : null
 const postArg = args.find((a) => !a.startsWith('--'))
 
 if (!postArg) {
-  log('用法: node crosspost-devto.mjs <post路径> [--dry-run] [--update <dev.to id>]')
-  log('  例: node crosspost-devto.mjs 20260827/post-02-agateon-intro')
+  log('用法: node scripts/crosspost-devto.mjs <post路径> [--dry-run] [--update <dev.to id>]')
+  log('  例: node scripts/crosspost-devto.mjs 20261227/post-01-split-privilege-ci-for-autonomous-agents')
   process.exit(1)
 }
 
 // ---- 仓库信息 ----
-const remote = execSync('git -C ' + SITE_ROOT + ' remote get-url origin', { encoding: 'utf8' }).trim()
+const remote = execSync('git -C ' + JSON.stringify(SITE_ROOT) + ' remote get-url origin', { encoding: 'utf8' }).trim()
 const m = remote.match(/github\.com[:/]([^/]+)\/([^/]+?)(\.git)?$/)
 if (!m) { log('无法从 git remote 推断 owner/repo:', remote); process.exit(1) }
 const [owner, repo] = [m[1], m[2]]
-const siteBase = process.env.SITE_BASE_URL || `https://agateon.com`
+const siteBase = process.env.SITE_BASE_URL || 'https://agateon.com'
 
 // ---- 定位文章文件 ----
 function findPost(arg) {
@@ -68,7 +71,7 @@ function findPost(arg) {
 
 const postFile = findPost(postArg)
 const rel = path.relative(path.join(SITE_ROOT, 'blog'), postFile).replace(/\.md$/, '').replace(/\\/g, '/')
-const dateDir = rel.split('/').slice(0, -1).join('/') // 如 20260827（图片在日期级目录共享）
+const dateDir = rel.split('/').slice(0, -1).join('/') // 如 20261227（图片在日期级目录共享）
 const imagesDir = path.join(SITE_ROOT, 'blog', dateDir, 'images')
 const postUrl = `${siteBase}/blog/${rel}`
 log('文章:', postFile)
@@ -85,11 +88,14 @@ const fm = Object.fromEntries(
 )
 let body = src.slice(fmMatch[0].length).replace(/^\n/, '')
 
+// 清理 VitePress SSR 专用的 Vue v-pre 属性（dev.to 使用标准 Markdown/HTML）
+body = body.replace(/<code\s+v-pre>/g, '<code>')
+
 // ---- 转换：SVG 图 → raw PNG URL（dev.to 用 PNG，SVG 只在站点内联）；站内链接 → dev.to 链接 ----
 const svgNames = []
 body = body.replace(/\.\/images\/([\w.-]+)\.svg/g, (_, n) => {
   svgNames.push(n)
-  return `https://raw.githubusercontent.com/${owner}/${repo}/main/site/blog/${dateDir}/images/${n}.png`
+  return `https://raw.githubusercontent.com/${owner}/${repo}/main/${RAW_BLOG_PREFIX}/${dateDir}/images/${n}.png`
 })
 
 // 缺失的英文 PNG 用 Chrome 从 SVG 渲染（站点用 SVG 内联，PNG 仅为 dev.to raw URL 准备）
@@ -123,9 +129,9 @@ function commitPngs(pngs) {
   if (args.includes('--no-push')) { log('--no-push：已渲染但未提交（raw URL 可能 404）'); return }
   const relPngs = pngs.map((p) => path.relative(REPO_ROOT, p).replace(/\\/g, '/'))
   try {
-    execSync(`git -C ${REPO_ROOT} add ${relPngs.map((p) => `"${p}"`).join(' ')}`, { stdio: 'inherit' })
-    execSync(`git -C ${REPO_ROOT} commit -m "docs(site): 自动渲染 ${dateDir} 英文配图 PNG（dev.to 用）"`, { stdio: 'inherit' })
-    execSync(`git -C ${REPO_ROOT} push origin HEAD`, { stdio: 'inherit' })
+    execSync(`git -C ${JSON.stringify(REPO_ROOT)} add ${relPngs.map((p) => `"${p}"`).join(' ')}`, { stdio: 'inherit' })
+    execSync(`git -C ${JSON.stringify(REPO_ROOT)} commit -m "docs(site): 自动渲染 ${dateDir} 英文配图 PNG（dev.to 用）"`, { stdio: 'inherit' })
+    execSync(`git -C ${JSON.stringify(REPO_ROOT)} push origin HEAD`, { stdio: 'inherit' })
     log(`已提交并推送 ${pngs.length} 个 PNG → raw URL 现已可达`)
   } catch (e) {
     log('提交/推送 PNG 失败（dev.to 可能抓不到图）:', e.message.slice(0, 300))
@@ -136,7 +142,11 @@ function commitPngs(pngs) {
 let devtoMap = {}
 if (!dryRun || updateId) {
   try {
-    const r = http('GET', `https://dev.to/api/articles?username=${owner}&per_page=50`, { headers: { 'api-key': process.env.DEV_TO_API_KEY || '' } })
+    const key = process.env.DEV_TO_API_KEY || ''
+    const listUrl = key
+      ? 'https://dev.to/api/articles/me/published?per_page=50'
+      : `https://dev.to/api/articles?username=${owner}&per_page=50`
+    const r = http('GET', listUrl, { headers: { 'api-key': key, 'User-Agent': UA } })
     if (r.status === 200) {
       const arts = JSON.parse(r.text)
       for (const a of arts) if (a.canonical_url) devtoMap[a.canonical_url] = a.url
@@ -187,15 +197,15 @@ async function main() {
   log(updateId ? `已更新文章 ${d.id}` : `已发布文章 ${d.id}`)
   log('URL:', d.url)
   // 验证
-  const u = http('HEAD', d.url)
+  const u = http('HEAD', d.url, { headers: { 'User-Agent': UA } })
   log('文章公开可达:', u.status === 200 ? '✓' : `✗ HTTP ${u.status}`)
   const imgUrls = [...body.matchAll(/https:\/\/raw\.githubusercontent\.com\/[^)]+\.png/g)].map((x) => x[0])
   for (const img of imgUrls) {
     const proxied = `https://media2.dev.to/dynamic/image/width=800,fit=scale-down/${encodeURIComponent(img)}`
-    const ir = http('HEAD', proxied)
+    const ir = http('HEAD', proxied, { headers: { 'User-Agent': UA } })
     log(`图片代理 ${path.basename(new URL(img).pathname)}:`, ir.status === 200 ? '✓' : `✗ HTTP ${ir.status}`)
   }
   // 记住 id，方便后续 --update
-  log(`下次更新: node ${path.basename(process.argv[1])} ${postArg} --update ${d.id}`)
+  log(`下次更新: node scripts/${path.basename(process.argv[1])} ${postArg} --update ${d.id}`)
 }
 main().catch((e) => { log('出错:', e.message); process.exit(1) })
