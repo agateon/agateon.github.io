@@ -918,3 +918,60 @@ html[lang="zh-CN"] .ag-hero h1 em {
 .ag-contrast-meta {
   overflow-wrap: anywhere;
 }
+
+/* ---------- Remediation Polish: Copy Failure State, Hints & Workspace Preview ---------- */
+.ag-copy-btn.is-failed {
+  color: #ffb4a9;
+  border-color: rgba(255, 140, 125, 0.45);
+  background: rgba(185, 56, 36, 0.22);
+}
+
+.ag-cmd-hint {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: var(--ag-muted) !important;
+  margin: 0 0 8px !important;
+}
+
+.ag-console-prereq {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ag-console-muted);
+}
+
+.ag-verdict-code.is-warn {
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.14);
+}
+
+.ag-workspace-preview {
+  max-width: 960px;
+}
+
+/* Ensure long wheel/install URLs scroll cleanly inside command boxes on 390px mobile */
+.ag-product,
+.ag-console,
+.ag-console-body,
+.ag-cmd-box {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ag-cmd-box {
+  overflow: hidden;
+}
+
+.ag-cmd-box code {
+  min-width: 0;
+  flex: 1 1 0%;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.ag-product-foot,
+.ag-actions {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}

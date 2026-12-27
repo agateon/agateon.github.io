@@ -6,7 +6,76 @@ const { localeIndex } = useData()
 const zh = computed(() => localeIndex.value === 'zh')
 const prefix = computed(() => (zh.value ? '/zh' : ''))
 
+const activeScenario = ref(0)
 const activeStage = ref(0)
+
+const scenarios = computed(() =>
+  zh.value
+    ? [
+        {
+          tab: '开放域研究与决策',
+          title: '自然对话直接产出交付物，按需升级受控目标',
+          summary: '面向产品调研、技术选型与复杂个人规划：无需预先填写表单，直接对话产出结构化方案；当需要跨会话核查或设定硬边界时，一键升级为可追溯目标。',
+          userPrompt: '帮我对比三种边缘部署方案，只引用官方一手文档，最终给我一份可复核的决策简报。',
+          boundary: '显式约束已锁定：仅引用官方一手来源 · 不得虚构基准数据',
+          outcome: '直接生成带来源索引的决策简报；未核实项诚实标注为 UNKNOWN，等待人类确认而非编造补全。',
+          verdict: 'NEEDS_HUMAN_DECISION · 1 项前提待确认',
+          verdictTone: 'is-warn',
+        },
+        {
+          tab: '受控代码与文档委托',
+          title: '挂载既有 Harness，在沙箱与授权边界内交付',
+          summary: '复用你已安装的 Pi、OpenCode 或 Codex 引擎，在操作系统隔离环境中执行变更；任何试图静默放宽只读约束或越界修改的动作都会被控制面零落盘拦截。',
+          userPrompt: '在当前工作区整理配置校验逻辑并补充单测，但禁止修改生产部署脚本。',
+          boundary: '授权范围：src/config/** 与 tests/** 可写 · deploy/** 显式拒绝',
+          outcome: '独立采集测试退出码与文件摘要，明确拒绝模型口头自报“已通过”；全量证据齐备后进入可预览应用状态。',
+          verdict: 'PASS · 证据回执已核验',
+          verdictTone: 'is-pass',
+        },
+        {
+          tab: '预览应用与冲突安全撤销',
+          title: '应用前先看差异，撤销时不覆盖你的手工改动',
+          summary: '每一项落盘改动都附带基线哈希校验（CAS）与可逆记录。即便你在外部编辑器手动微调了同一文件，撤销流程也会检测漂移并保护你的人工编辑。',
+          userPrompt: '应用刚才验证通过的文档修订；如果我后面反悔，确保能安全回退。',
+          boundary: '基线校验：CAS 哈希匹配后写入 · 保留完整可逆快照',
+          outcome: '先展示变更预览再应用；若后续检测到外部手工编辑，撤销操作暂停并保留外部改动，绝不粗暴覆盖。',
+          verdict: 'REVERSIBLE · 外部编辑冲突受保护',
+          verdictTone: 'is-pass',
+        },
+      ]
+    : [
+        {
+          tab: 'Open-Domain Research',
+          title: 'Start in natural dialogue; escalate to tracked goals on demand',
+          summary: 'Built for product research, technical decisions, and complex planning: produce usable artifacts immediately without upfront forms, and escalate into traceable delegation only when work spans sessions.',
+          userPrompt: 'Compare three edge deployment options using official primary docs only, and draft a verifiable decision brief.',
+          boundary: 'Sealed constraint: primary official sources only · no fabricated benchmarks',
+          outcome: 'Produces a sourced brief directly; unverified items surface honestly as UNKNOWN rather than guessed filler.',
+          verdict: 'NEEDS_HUMAN_DECISION · 1 assumption open',
+          verdictTone: 'is-warn',
+        },
+        {
+          tab: 'Bounded Code & Docs',
+          title: 'Mount existing harnesses inside explicit authority boundaries',
+          summary: 'Reuse Pi, OpenCode, or Codex inside OS-level isolation. Attempts to silently weaken read-only rules or touch out-of-scope paths are blocked with zero disk writes.',
+          userPrompt: 'Refactor config validation and add unit tests in this workspace, without touching production deploy scripts.',
+          boundary: 'Scoped grant: src/config/** & tests/** writable · deploy/** denied',
+          outcome: 'Captures objective exit codes and file digests independently instead of trusting model self-reports.',
+          verdict: 'PASS · Objective receipts verified',
+          verdictTone: 'is-pass',
+        },
+        {
+          tab: 'Preview & Safe Undo',
+          title: 'Preview before apply; roll back without clobbering manual edits',
+          summary: 'Every applied change checks workspace baseline hashes (CAS) and remains reversible. If you edit a file manually outside Agateon, rollback detects the drift and protects your work.',
+          userPrompt: 'Apply the verified doc revision, and make sure I can cleanly undo it later.',
+          boundary: 'Baseline check: CAS hash verified before write · reversible snapshot stored',
+          outcome: 'Shows diff preview before apply; if external manual edits occur later, undo preserves them instead of overwriting.',
+          verdict: 'REVERSIBLE · External edits protected',
+          verdictTone: 'is-pass',
+        },
+      ],
+)
 
 const stages = computed(() =>
   zh.value
@@ -15,16 +84,16 @@ const stages = computed(() =>
           key: '01 · Authorization',
           short: '授权与否决账本',
           title: 'Authorization：先有清晰边界，再允许行动',
-          body: '自然对话形成共识，显式约束标记为 user_explicit 并受控制面硬保护。哪怕只读授权也经过策略评估；用户否决会写入作用域绑定 Deny Ledger，并自动阻断关联任务。',
-          protects: '防止 Agent 静默放宽权限、擅自删除或降级用户显式约束（越权直接返回 403 CONTRACT_AUTHORITY_VIOLATION，零落盘）。',
-          refuses: '拒绝“先斩后奏”以及绕过授权评估的有界修改（无合法 Grant 返回 403 AUTHORIZATION_REQUIRED）。',
+          body: '自然对话形成共识，显式约束受控制面硬保护。哪怕只读授权也经过策略评估；人类否决会写入作用域绑定的否决账本，并自动阻断关联任务。',
+          protects: '防止 Agent 静默放宽权限、擅自删除或降级用户显式约束（越权直接拒绝且零落盘）。',
+          refuses: '拒绝“先斩后奏”以及绕过授权评估的有界修改。',
         },
         {
           key: '02 · Execution',
           short: '多 Harness 沙箱执行',
           title: 'Execution：复用最强原生 Harness，隔离系统边界',
-          body: '不重复造封闭模型壳，而是通过统一注册表挂载 Pi 1.8.0、OpenCode 1.19.6、Codex 等原生引擎，并在 Linux unshare/bwrap 沙箱与 AF_UNIX EgressBroker 约束下受控执行。',
-          protects: '保护宿主机文件系统、环境变量与外联网络边界，同时保留跨会话崩溃重启的快速恢复能力。',
+          body: '不重复造封闭模型壳，而是通过统一注册表挂载 Pi、OpenCode、Codex 等原生引擎，并在操作系统隔离沙箱与受控出网代理下运行。',
+          protects: '保护宿主机文件系统、凭证与外联边界，同时保留跨会话崩溃重启的快速恢复能力。',
           refuses: '拒绝将模型密钥明文落盘或让未授权子进程越界读写项目外资产。',
         },
         {
@@ -33,7 +102,7 @@ const stages = computed(() =>
           title: 'Evidence：只认机器证据，不信口头汇报',
           body: '执行结束不等于成果可信。控制面独立采集命令退出码、产物内容哈希、差异快照与运行回执，将“做了什么”固化为可追溯的结构化证据。',
           protects: '确保每一项宣称的完成状态都可回溯到真实执行记录与文件指纹。',
-          refuses: '底层显式拒绝 model_self_report 作为验收依据，切断长上下文中的自我强化幻觉。',
+          refuses: '底层显式拒绝将模型自报（model_self_report）作为验收依据，切断长上下文中的自我强化幻觉。',
         },
         {
           key: '04 · Assurance',
@@ -47,7 +116,7 @@ const stages = computed(() =>
           key: '05 · Application',
           short: 'CAS 写入与可反悔撤销',
           title: 'Application：可预览、可验证、随时可反悔',
-          body: '最终写回工作区前执行 CAS 基线哈希校验，支持预览与可逆应用。即便用户在外部手动修改了同一文件，撤销流程也会检测并保留外部编辑冲突，不粗暴覆盖人类心血。',
+          body: '最终写回工作区前执行基线哈希校验（CAS），支持预览与可逆应用。即便用户在外部手动修改了同一文件，撤销流程也会检测并保留外部编辑冲突。',
           protects: '让委托拥有安全网——敢把复杂任务交给 AI，源于随时可以无损核对与撤回。',
           refuses: '拒绝在基线已漂移时静默覆盖用户手工改动。',
         },
@@ -57,15 +126,15 @@ const stages = computed(() =>
           key: '01 · Authorization',
           short: 'Policy, grants & deny ledger',
           title: 'Authorization: explicit boundaries before action',
-          body: 'Natural conversation builds shared understanding while explicit human constraints are sealed as user_explicit. Even read-only grants pass policy evaluation, and human denials write scope-bound entries to the deny ledger.',
-          protects: 'Prevents agents from silently deleting or weakening user_explicit constraints (blocked with 403 CONTRACT_AUTHORITY_VIOLATION and zero disk writes).',
-          refuses: 'Refuses ungranted bounded mutations (403 AUTHORIZATION_REQUIRED) and silent privilege widening.',
+          body: 'Natural conversation builds shared understanding while explicit human constraints are sealed by the control plane. Even read-only grants pass policy evaluation, and human denials write scope-bound entries to the deny ledger.',
+          protects: 'Prevents agents from silently deleting or weakening explicit user constraints (blocked with zero disk writes).',
+          refuses: 'Refuses ungranted bounded mutations and silent privilege widening.',
         },
         {
           key: '02 · Execution',
           short: 'Native harnesses in OS sandboxes',
           title: 'Execution: harness-first with OS-level isolation',
-          body: 'Rather than locking you into one proprietary agent, Agateon mounts native harnesses (Pi 1.8.0, OpenCode 1.19.6, Codex) inside Linux unshare/bwrap sandboxes mediated by an AF_UNIX EgressBroker.',
+          body: 'Rather than locking you into one proprietary agent, Agateon mounts native harnesses (Pi, OpenCode, Codex) inside OS-level sandboxes with mediated network egress.',
           protects: 'Isolates host filesystems, credentials, and network egress while keeping cross-session restart recovery fast.',
           refuses: 'Refuses plaintext key sprawl on disk or unmediated cross-project memory leakage.',
         },
@@ -75,7 +144,7 @@ const stages = computed(() =>
           title: 'Evidence: objective receipts over self-reports',
           body: 'A completed turn is not a verified outcome. The control plane captures independent exit codes, artifact digests, and execution receipts as structured provenance.',
           protects: 'Grounds every claim of completion in verifiable hashes and observed execution records.',
-          refuses: 'Explicitly rejects model_self_report as sufficient acceptance evidence.',
+          refuses: 'Explicitly rejects model self-reports (model_self_report) as sufficient acceptance evidence.',
         },
         {
           key: '04 · Assurance',
@@ -99,44 +168,56 @@ const stages = computed(() =>
 const copy = computed(() =>
   zh.value
     ? {
-        kicker: 'AGATEON · 私有研发中 · 尚未公开发布',
+        kicker: 'AGATEON · 私有研发中（内部基线 v0.1.3）· 尚未公开发行',
         h1: 'Agateon',
-        h1Sub: 'Harness-first、成果驱动、可核验且可反悔的开放式人机协作环境',
-        lead: '自然对话直接形成共识与可用产物；仅在需要跨会话推进、严格授权边界或独立核验时，按需升级为可追溯的受控委托。不是又一个让人疲于奔命的 Agent 监控大屏。',
+        h1Sub: '面向开放域任务的通用、Harness-first、可信人机协作产品',
+        lead: '从自然对话直接产出真实成果；仅在需要跨会话推进、严格授权边界或独立核验时，按需升级为可追溯、可反悔的受控委托。让人始终掌握方向与最终控制权，而不是疲于应付 Agent 监控大屏。',
         ctaForge: '先使用已开源的 Forge v0.5.15',
         ctaResearch: '了解研究与演进谱系',
+        sceneTitle: '典型使用场景与交互预览',
+        sceneSub: '以下交互演示基于内部已验收的 v0.1.3 核心能力整理，展示真实协作流程与控制边界（不含任何私有仓库源码或敏感信息）。',
+        promptLabel: '自然对话请求',
+        boundaryLabel: '控制面边界',
+        outcomeLabel: '交付与核验行为',
+        verdictLabel: '核验状态',
         stageTitle: '五阶段正交控制面',
-        stageSub: 'Agateon 将一次人机委托拆分为五个严格正交的阶段，点击每一阶段查看它保护什么、拒绝什么。',
+        stageSub: 'Agateon 将一次受控委托拆分为五个严格正交的阶段，点击每一阶段查看它保护什么、拒绝什么。',
         protectsLabel: '保护什么',
         refusesLabel: '拒绝什么',
-        pillarsTitle: '面向真实工作的架构底色',
+        pillarsTitle: '面向真实工作的产品底色',
         pillars: [
           {
             title: '不止于写代码',
             body: '覆盖深度研究与决策、复杂个人与生活规划、数字交付物创作以及软件工程协作，让日常自然对话与严肃受控交付在同一空间平滑衔接。',
-            meta: 'Conversation-Native Artifacts · 0..N Goals',
+            meta: 'Open-Domain · Conversation-Native Artifacts',
           },
           {
             title: '多 Harness 与本地主权',
-            body: '基于 Node.js 24 与内置 SQLite WAL 本地控制面，原生适配 Pi 1.8.0、OpenCode 1.19.6 与 Codex，把项目资产、记忆与配置主权留在你自己的设备上。',
-            meta: 'Pi 1.8.0 · OpenCode 1.19.6 · SQLite WAL',
+            body: '基于本地持久化控制面原生适配 Pi、OpenCode 与 Codex 等引擎，把项目资产、记忆与授权策略主权留在你自己的设备上。',
+            meta: 'Harness-First · Local-First Sovereignty',
           },
           {
             title: '克制发布，诚实边界',
-            body: 'Agateon 当前处于私有研发阶段，暂无公开发行版或公开安装包。以上架构与机制描述我们的真实研发方向，而非已全面开放的商业承诺。',
-            meta: 'Private Development · No Public Installer Yet',
+            body: 'Agateon 当前处于私有研发阶段（非 MIT 开源，暂无公开发行版或安装包）。如需在软件仓库中立即使用公开工具，请前往 MIT 开源的 Forge v0.5.15。',
+            meta: 'Private Development · Not Publicly Released',
           },
         ],
       }
     : {
-        kicker: 'AGATEON · PRIVATE DEVELOPMENT · NOT PUBLICLY RELEASED',
+        kicker: 'AGATEON · PRIVATE DEVELOPMENT (INTERNAL v0.1.3) · NOT PUBLICLY RELEASED',
         h1: 'Agateon',
-        h1Sub: 'A harness-first, verifiable, reversible collaboration environment',
-        lead: 'Start with natural conversation and usable artifacts; escalate on demand into traceable, bounded delegation only when work spans sessions or demands independent assurance. Built for calm human judgment, not agent ops clutter.',
+        h1Sub: 'A general-purpose, harness-first, trustworthy human-AI collaboration product',
+        lead: 'Start with natural conversation and real outcomes; escalate on demand into traceable, reversible delegation only when work spans sessions or demands independent assurance. Built to keep humans in control, not buried in agent ops dashboards.',
         ctaForge: 'Use open-source Forge v0.5.15 today',
         ctaResearch: 'Read research & lineage',
+        sceneTitle: 'Real usage scenarios & workflow preview',
+        sceneSub: 'Public-safe interactive walkthrough grounded in verified internal v0.1.3 capabilities — showing how natural collaboration, boundaries, and reversible apply work together.',
+        promptLabel: 'Natural request',
+        boundaryLabel: 'Control-plane boundary',
+        outcomeLabel: 'Delivery & assurance behavior',
+        verdictLabel: 'Assurance state',
         stageTitle: 'Five-stage orthogonal control plane',
-        stageSub: 'Every delegation separates five orthogonal responsibilities. Select any stage to inspect what it protects and what it refuses.',
+        stageSub: 'Every bounded delegation separates five orthogonal responsibilities. Select any stage to inspect what it protects and what it refuses.',
         protectsLabel: 'What it protects',
         refusesLabel: 'What it refuses',
         pillarsTitle: 'Designed for real work, not dashboards',
@@ -144,17 +225,17 @@ const copy = computed(() =>
           {
             title: 'Beyond coding sessions',
             body: 'Supports deep research, complex planning, digital deliverables, and software engineering — letting casual dialogue and strict controlled delegation coexist without static upfront forms.',
-            meta: 'Conversation-Native Artifacts · 0..N Goals',
+            meta: 'Open-Domain · Conversation-Native Artifacts',
           },
           {
             title: 'Harness-first & local sovereignty',
-            body: 'Built on a Node.js 24 + SQLite WAL local control plane mounting Pi 1.8.0, OpenCode 1.19.6, and Codex, keeping project memory, assets, and scoped policies under your control.',
-            meta: 'Pi 1.8.0 · OpenCode 1.19.6 · SQLite WAL',
+            body: 'Mounts Pi, OpenCode, and Codex over a local persistent control plane, keeping project memory, assets, and scoped policies under your own control.',
+            meta: 'Harness-First · Local-First Sovereignty',
           },
           {
             title: 'Honest availability',
-            body: 'Agateon is currently in private development with no public installer or general-availability release. For repositories today, use our independently released MIT protocol, Forge v0.5.15.',
-            meta: 'Private Development · No Public Installer Yet',
+            body: 'Agateon is currently in private development (not MIT open-source, no public installer yet). For software repositories today, use our independently released MIT protocol, Forge v0.5.15.',
+            meta: 'Private Development · Not Publicly Released',
           },
         ],
       },
@@ -162,13 +243,14 @@ const copy = computed(() =>
 </script>
 
 <template>
-  <main class="ag-page">
+  <main class="ag-page" data-page="product">
+    <!-- HERO -->
     <section class="ag-hero">
       <div class="ag-wrap">
         <p class="ag-kicker"><span class="ag-kicker-dot" aria-hidden="true"></span>{{ copy.kicker }}</p>
         <h1>{{ copy.h1 }}</h1>
-        <p class="ag-lead" style="max-width: 720px; font-weight: 600; color: var(--ag-ink); margin-top: 14px;">{{ copy.h1Sub }}</p>
-        <p class="ag-lead" style="max-width: 720px; margin-top: 10px;">{{ copy.lead }}</p>
+        <p class="ag-lead" style="max-width: 740px; font-weight: 600; color: var(--ag-ink); margin-top: 14px;">{{ copy.h1Sub }}</p>
+        <p class="ag-lead" style="max-width: 740px; margin-top: 10px;">{{ copy.lead }}</p>
         <div class="ag-actions">
           <a class="ag-btn primary" :href="prefix + '/forge'">{{ copy.ctaForge }} →</a>
           <a class="ag-btn secondary" :href="prefix + '/research'">{{ copy.ctaResearch }} ↗</a>
@@ -176,7 +258,64 @@ const copy = computed(() =>
       </div>
     </section>
 
+    <!-- REAL SCENARIOS & PUBLIC-SAFE WORKSPACE PREVIEW -->
     <section class="ag-section">
+      <div class="ag-wrap">
+        <div class="ag-section-head">
+          <div>
+            <h2>{{ copy.sceneTitle }}</h2>
+            <p class="ag-sub">{{ copy.sceneSub }}</p>
+          </div>
+        </div>
+
+        <div class="ag-console ag-workspace-preview" aria-live="polite">
+          <div class="ag-console-bar">
+            <div class="ag-console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="ag-console-title">Agateon · {{ scenarios[activeScenario].title }}</span>
+          </div>
+          <div class="ag-console-tabs" role="tablist">
+            <button
+              v-for="(sc, idx) in scenarios"
+              :key="sc.tab"
+              type="button"
+              role="tab"
+              :aria-selected="activeScenario === idx"
+              class="ag-console-tab"
+              :class="{ active: activeScenario === idx }"
+              @click="activeScenario = idx"
+            >
+              {{ sc.tab }}
+            </button>
+          </div>
+          <div class="ag-console-body">
+            <p class="ag-console-scenario">{{ scenarios[activeScenario].summary }}</p>
+            <ul class="ag-trace">
+              <li>
+                <span class="ag-trace-stage">{{ copy.promptLabel }}</span>
+                <span class="ag-trace-detail">“{{ scenarios[activeScenario].userPrompt }}”</span>
+              </li>
+              <li class="is-block">
+                <span class="ag-trace-stage">{{ copy.boundaryLabel }}</span>
+                <span class="ag-trace-detail">{{ scenarios[activeScenario].boundary }}</span>
+              </li>
+              <li class="is-pass">
+                <span class="ag-trace-stage">{{ copy.outcomeLabel }}</span>
+                <span class="ag-trace-detail">{{ scenarios[activeScenario].outcome }}</span>
+              </li>
+            </ul>
+            <div class="ag-console-verdict">
+              <span>{{ copy.verdictLabel }}</span>
+              <span class="ag-verdict-code" :class="scenarios[activeScenario].verdictTone">
+                {{ scenarios[activeScenario].verdict }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIVE-STAGE ORTHOGONAL CONTROL PLANE -->
+    <section class="ag-section ag-section-alt">
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>
@@ -220,7 +359,8 @@ const copy = computed(() =>
       </div>
     </section>
 
-    <section class="ag-section ag-section-alt">
+    <!-- ARCHITECTURE PILLARS -->
+    <section class="ag-section">
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>

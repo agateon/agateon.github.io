@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data as enPosts } from '../../blog.data'
 import { data as zhPosts } from '../../zh-blog.data'
+import { copyTextToClipboard } from '../copyText'
 
 const { localeIndex } = useData()
 const zh = computed(() => localeIndex.value === 'zh')
@@ -13,19 +14,19 @@ const leadPost = computed(() => posts.value[0])
 const sidePosts = computed(() => posts.value.slice(1, 3))
 
 const activeScene = ref(0)
-const copied = ref(false)
-const forgeCmd = 'pipx run agateon-forge guard init'
+const copyState = ref<'idle' | 'copied' | 'failed'>('idle')
+const forgeCmd =
+  'pipx install https://github.com/agateon/forge/releases/download/v0.5.15/agateon_forge-0.5.15-py3-none-any.whl'
+
+let copyTimer: ReturnType<typeof setTimeout> | null = null
 
 async function copyCmd() {
-  try {
-    await navigator.clipboard.writeText(forgeCmd)
-  } catch {
-    // Fallback for restricted contexts
-  }
-  copied.value = true
-  setTimeout(() => {
-    copied.value = false
-  }, 1800)
+  const ok = await copyTextToClipboard(forgeCmd)
+  copyState.value = ok ? 'copied' : 'failed'
+  if (copyTimer) clearTimeout(copyTimer)
+  copyTimer = setTimeout(() => {
+    copyState.value = 'idle'
+  }, 2200)
 }
 
 const scenes = computed(() =>
@@ -33,82 +34,82 @@ const scenes = computed(() =>
     ? [
         {
           tab: '防自审硬隔离',
-          title: 'Forge v0.5.12+ 拦截 Worker 伪装独立审查',
-          scenario: '同一编码会话刚修改完核心鉴权逻辑，试图直接提交通过评审并关闭任务。',
+          title: 'Forge 拦截同源实现者伪装独立审查',
+          scenario: '编码 Agent 修改完关键鉴权逻辑后，试图在同一会话内直接宣布评审通过并关闭任务。',
           steps: [
-            { stage: 'Execution', detail: 'worker-alpha 提交 auth.mjs 改动，请求转入 DONE', kind: '' },
-            { stage: 'Gate Check', detail: 'canonical_base_owner() 检测到评审者与实现者同源', kind: 'is-block' },
-            { stage: 'Recovery', detail: '强制保留 IN_REVIEW，派发隔离上下文 worker-beta 复核', kind: 'is-pass' },
+            { stage: '实现提交', detail: '实现会话提交鉴权模块改动，请求直接标为完成', kind: '' },
+            { stage: '协议拦截', detail: '身份与会话隔离校验发现评审者与实现者同源', kind: 'is-block' },
+            { stage: '独立复核', detail: '任务保持待审状态，交由独立上下文会话重新审查', kind: 'is-pass' },
           ],
           verdictLabel: '协议裁决',
-          verdictCode: 'SELF_REVIEW_FORBIDDEN',
+          verdictCode: 'BLOCKED · SELF_REVIEW_FORBIDDEN',
           isBlock: true,
         },
         {
-          tab: '权威越权拦截',
-          title: 'Agateon 阻止 Agent 静默删除用户显式约束',
-          scenario: '用户在对话中明确要求“仅读取生产配置，严禁写回”，后续 Agent 尝试放宽该条款。',
+          tab: '人类边界保护',
+          title: 'Agateon 阻止 Agent 静默放宽用户约束',
+          scenario: '用户在协作中明确设定“仅分析生产配置，禁止写回”，后续执行尝试删除或放宽该限制。',
           steps: [
-            { stage: 'Authority', detail: '条款标记为 user_explicit，受控制面写保护', kind: '' },
-            { stage: 'Attempt', detail: 'harness:pi-1.8.0 发起 DELETE 约束请求', kind: 'is-block' },
-            { stage: 'Assurance', detail: '控制面零落盘拦截，保留原约束并升级人类决策', kind: 'is-pass' },
+            { stage: '边界确认', detail: '用户显式约束已由控制面锁定保护', kind: '' },
+            { stage: '越权尝试', detail: '执行引擎请求移除只读边界以继续写入', kind: 'is-block' },
+            { stage: '人类裁决', detail: '控制面零落盘拦截，保留原约束并交回人类确认', kind: 'is-pass' },
           ],
           verdictLabel: '控制面裁决',
-          verdictCode: '403 CONTRACT_AUTHORITY_VIOLATION',
+          verdictCode: '403 · AUTHORITY_PROTECTED',
           isBlock: true,
         },
         {
-          tab: '分权 CI 写回',
-          title: '候选 PR 代码零触碰高权限写令牌',
-          scenario: '外部贡献或自动生成的候选分支进入 CI 验证，需要安全封存回执并合入主线。',
+          tab: '可信持续交付',
+          title: '候选分支验证与默认分支写回权限分离',
+          scenario: '自主研发推进到验收阶段，需要验证真实构建结果并安全合入主分支，同时避免写令牌泄露。',
           steps: [
-            { stage: 'Seal (Read)', detail: 'connector-seal 仅持 contents:read 运行验证并签发回执', kind: '' },
-            { stage: 'Verify', detail: 'product_tree_digest 与告警门禁全部通过，零告警溢出', kind: '' },
-            { stage: 'Writeback', detail: 'trusted-tx-writeback 仅在默认分支执行 CAS 原子写回', kind: 'is-pass' },
+            { stage: '只读封存', detail: '低权限 CI 运行真实测试并生成候选绑定回执', kind: '' },
+            { stage: '门禁校验', detail: '构建产物摘要、告警门禁与不变式检查全部通过', kind: '' },
+            { stage: '原子合入', detail: '受控写回任务仅在默认分支执行 CAS 原子集成', kind: 'is-pass' },
           ],
-          verdictLabel: '集成结果',
-          verdictCode: 'PASS · VERIFIED_CAS_COMMIT',
+          verdictLabel: '交付结果',
+          verdictCode: 'PASS · VERIFIED_DELIVERY',
           isBlock: false,
         },
       ]
     : [
         {
-          tab: 'Anti-Self-Review',
-          title: 'Forge v0.5.12+ blocks same-author review bypass',
-          scenario: 'A coding session modifies core auth logic and tries to self-approve and close the task.',
+          tab: 'Isolated Review',
+          title: 'Forge blocks same-session self-approval',
+          scenario: 'After editing core auth logic, an agent session tries to self-approve and close the task immediately.',
           steps: [
-            { stage: 'Execution', detail: 'worker-alpha edits auth.mjs and requests DONE transition', kind: '' },
-            { stage: 'Gate Check', detail: 'canonical_base_owner() catches same-session reviewer identity', kind: 'is-block' },
-            { stage: 'Recovery', detail: 'Locks task in IN_REVIEW and dispatches isolated worker-beta', kind: 'is-pass' },
+            { stage: 'Implementation', detail: 'Worker session edits auth logic and requests DONE', kind: '' },
+            { stage: 'Protocol Gate', detail: 'Session and identity checks catch same-author review', kind: 'is-block' },
+            { stage: 'Fresh Review', detail: 'Task stays in review until an isolated context verifies it', kind: 'is-pass' },
           ],
           verdictLabel: 'Protocol verdict',
-          verdictCode: 'SELF_REVIEW_FORBIDDEN',
+          verdictCode: 'BLOCKED · SELF_REVIEW_FORBIDDEN',
           isBlock: true,
         },
         {
-          tab: 'Authority Guard',
-          title: 'Agateon stops an agent from weakening explicit user constraints',
-          scenario: 'A human sets a read-only boundary; a later turn attempts to delete that constraint silently.',
+          tab: 'Human Authority',
+          title: 'Agateon prevents silent weakening of user boundaries',
+          scenario: 'A user sets a read-only boundary in conversation; a later turn attempts to drop that restriction.',
           steps: [
-            { stage: 'Authority', detail: 'Clause sealed as user_explicit in SQLite WAL control plane', kind: '' },
-            { stage: 'Attempt', detail: 'harness:pi-1.8.0 issues DELETE against protected clause', kind: 'is-block' },
-            { stage: 'Assurance', detail: 'Zero disk mutation; escalated cleanly for human decision', kind: 'is-pass' },
+            { stage: 'Boundary', detail: 'Explicit user constraint is sealed by the control plane', kind: '' },
+            { stage: 'Attempt', detail: 'Execution harness tries to remove the read-only limit', kind: 'is-block' },
+            { stage: 'Human Control', detail: 'Blocked with zero disk writes and escalated to the human', kind: 'is-pass' },
           ],
           verdictLabel: 'Control verdict',
-          verdictCode: '403 CONTRACT_AUTHORITY_VIOLATION',
+          verdictCode: '403 · AUTHORITY_PROTECTED',
           isBlock: true,
         },
         {
-          tab: 'Split-Privilege CI',
-          title: 'Candidate code never touches write-scoped tokens',
-          scenario: 'An autonomous candidate branch runs verification and merges safely without PAT exposure.',
+          tab: 'Trusted Delivery',
+          title: 'Candidate code never touches repository write tokens',
+          scenario: 'Autonomous development reaches release readiness and merges cleanly without exposing write credentials.',
           steps: [
-            { stage: 'Seal (Read)', detail: 'connector-seal verifies candidate with contents:read only', kind: '' },
-            { stage: 'Verify', detail: 'product_tree_digest & v0.5.15 warning gates pass cleanly', kind: '' },
-            { stage: 'Writeback', detail: 'trusted-tx-writeback applies CAS payload from default branch', kind: 'is-pass' },
+            { stage: 'Read-Only Seal', detail: 'Low-privilege CI verifies the candidate and seals receipts', kind: '' },
+            { stage: 'Gate Checks', detail: 'Tree digest, warning gates, and invariants all pass', kind: '' },
+            { stage: 'Atomic Merge', detail: 'Trusted writeback applies CAS integration on default branch', kind: 'is-pass' },
           ],
-          verdictLabel: 'Integration',
-          verdictCode: 'PASS · VERIFIED_CAS_COMMIT',
+          verdictLabel: 'Delivery result',
+          verdictCode: 'PASS · VERIFIED_DELIVERY',
           isBlock: false,
         },
       ],
@@ -119,56 +120,57 @@ const currentScene = computed(() => scenes.value[activeScene.value])
 const copy = computed(() =>
   zh.value
     ? {
-        kicker: 'AGATEON · 独立工程研究 · 2026',
-        h1a: '让 AI 工作，',
+        kicker: 'AGATEON · 可信 AI 协作与自主工程',
+        h1a: '让 AI 持续工作，',
         h1b: '让成果可核验。',
-        lead: '代码生成已经廉价，真正稀缺的是确定性证据与人类注意力。Agateon 与开源 Forge 用独立控制面、防自审隔离和客观回执，把不可控的 Agent 会话变成可托付的工程交付。',
+        lead: 'AI 生成已经足够快，真正决定落地质量的，是清晰的目标边界、客观证据与始终留在人手中的控制权。Agateon 与开源 Forge 分别面向通用人机协作与软件仓库自主研发，让委托可追踪、可核验、可反悔。',
         ctaForge: '探索 Forge v0.5.15',
         ctaAgateon: '了解 Agateon',
-        consoleNote: '交互式原理演示 · 源自 Forge v0.5.15 与 Agateon 真实控制面机制',
+        consoleNote: '交互式原理演示 · 点击标签切换真实运行场景',
         proofs: [
-          { num: 'v0.5.15', label: 'Forge MIT 正式发行版 · Python 标准库零第三方依赖，支持 30 秒无侵入 forge guard' },
-          { num: '5 阶段正交', label: '授权 ≠ 执行 ≠ 证据 ≠ 独立裁决 ≠ 可反悔应用，拒绝模型自报“测试通过”' },
-          { num: '3 种托管', label: '原生支持 GitHub、自托管 Gitea 与离线 Bare Git，兼容 Codex / Claude Code / OpenCode / Pi' },
+          { num: 'Forge v0.5.15', label: 'MIT 开源正式版 · 面向软件仓库的目标驱动自主工程协议，零第三方 Python 依赖' },
+          { num: '5 阶段正交', label: '授权、执行、证据、独立裁决与可反悔应用严格分离，不以模型口头自报代替结果验证' },
+          { num: '复用既有工具', label: '原生兼容 Codex / Claude Code / OpenCode / Pi，支持 GitHub、Gitea 与离线 Bare Git' },
         ],
-        productsTitle: '两个独立产品，同一条工程底线',
-        productsSub: '面向软件仓库的开源自治协议，与面向人的通用可信协作控制面。各自独立使用，彼此验证演进。',
-        agateonState: '私有研发中 · 未公开发布',
-        agateonTitle: 'Agateon — 通用可信人机协作环境',
-        agateonBody: '围绕人的真实目标组织多引擎协作，覆盖深度研究、复杂规划与软件交付，而不是又一套监控 Agent 的仪表盘。',
+        productsTitle: '两个独立产品，服务两类真实工作',
+        productsSub: 'Agateon 面向人的开放域通用协作；Forge 面向软件仓库的持续自主研发与交付保障。各自独立演进，互不绑死。',
+        agateonState: '私有研发中 · 尚未公开发行',
+        agateonTitle: 'Agateon — 通用可信人机协作产品',
+        agateonBody: '面向研究、规划、内容创作与软件协作等开放域任务：从自然对话直接产出可用成果，仅在需要跨会话推进或严格边界时按需升级为受控委托。',
         agateonBullets: [
-          '原生挂载 Pi 1.8.0、OpenCode 1.19.6 与 Codex 等现有 Harness，不绑定专有模型 API',
-          'user_explicit 权威条款底层硬保护，越权修改触发 403 拦截与可追溯否决账本',
-          'Linux unshare/bwrap 隔离沙箱 + CAS 基线校验，支持冲突保留的可反悔撤销',
+          '自然协作与按需委托：不要求一开始填满复杂表单，日常对话与严肃任务自然衔接',
+          'Harness-first 开放架构：复用你常用的 AI 引擎，将项目资产与决策主权留在本地',
+          '可核验、可反悔：客观证据支撑独立裁决，应用前可预览，撤销时保留你的外部手工修改',
         ],
-        agateonLink: '深入 Agateon 架构',
+        agateonLink: '查看 Agateon 场景与架构',
         forgeState: 'MIT 开源 · v0.5.15 已发布',
-        forgeTitle: 'Forge — 目标驱动的仓库自主工程协议',
-        forgeBody: '为软件仓库提供基于 Git 的持久状态机、租约协调、硬会话防自审与确定性门禁，让多会话研发可恢复、可审计。',
+        forgeTitle: 'Forge — 目标驱动的自主软件工程协议',
+        forgeBody: '为软件仓库提供持续自主研发与实际交付的运行保障：跨会话恢复状态、协调并发任务、隔离独立审查，并以确定性门禁守住主分支质量。',
         forgeBullets: [
-          'v0.5.15 新增告警门禁、14 类高影响面不变式自动触发与无侵入 forge guard 模式',
-          'v0.5.12 硬会话隔离彻底堵死同会话自审，分权 CI 确保候选代码零触碰写令牌',
-          '支持 pipx/uvx 与双锚定 SHA256 离线包，适应气隙内网与自托管 Gitea/Bare Git',
+          '持续自主推进：基于 Git 的持久目标状态、租约协调与断点恢复，支持多轮长周期交付',
+          '复用既有 Harness：配合 Codex、Claude Code、OpenCode 等现有代理，不绑定任何专有模型',
+          '分权 CI 与托管中立：原生支持 GitHub、自托管 Gitea 与离线 Bare Git，也提供轻量 forge guard 入口',
         ],
-        forgeLink: '探索 Forge v0.5.15',
+        forgeCmdHint: '通过 GitHub Release Wheel 安装 forge CLI（也可在 Forge 页使用 install.sh 一键接入完整仓库协议）：',
+        forgeLink: '查看 Forge 完整接入与机制',
         forgeGithub: 'GitHub 源码',
         whyTitle: '为什么不是“又一个多 Agent 看板”？',
-        whySub: '单纯给终端套壳或堆叠并行 Agent 无法解决信任天花板。真正决定自主工程上限的，是下面三道硬边界。',
+        whySub: '单纯堆叠并行对话窗口无法解决信任瓶颈。决定 AI 能否真正托付给真实工作的，是下面三条工程底线。',
         contrasts: [
           {
-            title: '证据回执，而非模型自报',
-            body: '模型在长上下文中存在自我强化盲区，口头声称“测试已通过”不可信。我们强制将结果绑定到候选树哈希、客观退出码与外部验证回执。',
-            meta: 'reject(model_self_report) → verify-<ID>.json',
+            title: '客观证据，而非口头汇报',
+            body: '模型在长上下文中容易对自身输出产生盲区，一句“测试已通过”远远不够。我们将结果与真实退出码、产物摘要和独立验证回执绑定。',
+            meta: '真实执行回执 · 独立核验裁决',
           },
           {
             title: '独立视角，而非同会话自审',
-            body: '实现代码与评审代码必须在隔离上下文与独立身份下完成。任何伪装同源评审或跳过必选义务的行为都会被协议层直接阻断。',
-            meta: 'canonical_base_owner() → SELF_REVIEW_FORBIDDEN',
+            body: '写代码与审代码必须在隔离上下文与独立身份下完成。跳过必选验收项或由同一会话自我批准的行为会被协议直接拦截。',
+            meta: '硬会话隔离 · 必选义务门禁',
           },
           {
-            title: '中立底座，而非平台绑死',
-            body: '不强迫更换模型供应商，不绑死单一云厂商或 Issue 工具。把控制权、状态与审计轨迹留在你自己的 Git 仓库与本地 SQLite 中。',
-            meta: 'GitHub · Gitea · Bare Git · Local-First',
+            title: '开放中立，而非平台绑死',
+            body: '不强迫更换模型供应商，不绑死单一云托管平台。状态、审计轨迹与控制权始终留在你自己的仓库与本地环境中。',
+            meta: 'GitHub · Gitea · Bare Git · 本地主权',
           },
         ],
         journalTitle: '工程实录与实证研究',
@@ -176,67 +178,69 @@ const copy = computed(() =>
         allPosts: '全部文章',
         readMore: '阅读全文',
         lineageTitle: '公开演进谱系：从反例中生长',
-        lineageSub: '我们明确区分机制、实验与正式验收，完整历史归档于只读仓库 agateon/agateon-legacy。',
+        lineageSub: '我们明确区分机制验证、实验探索与正式验收，完整历史归档于只读仓库 agateon/agateon-legacy。',
         lineageLink: '查看研究与历史谱系',
         lineage: [
-          { ver: 'v0.83.4 · 2026.11', title: '经典阶段门禁协议', desc: 'P0–P8 Markdown 卡片状态机与执行/裁判角色分离。' },
-          { ver: 'v0.90.0 · 2026.12', title: '有状态控制面探索', desc: '引入 SQLite 持久化、CmdStream 活性检测与四态裁决。' },
-          { ver: 'vpre1 · 2026.12', title: '安全边界预研', desc: 'OutcomeContract、Linux unshare 沙箱与 AutoDev v7.0 雏形。' },
-          { ver: 'v0.5.15 · 当前', title: 'Forge 独立发布 & Agateon Next', desc: 'Forge MIT 正式演进至 v0.5.15；Agateon 私有深耕五阶段正交控制面。', current: true },
+          { ver: 'v0.83.4 · 2026.11', title: '经典阶段门禁协议', desc: 'P0–P8 版本化状态机与执行/裁判角色分离。' },
+          { ver: 'v0.90.0 · 2026.12', title: '有状态控制面探索', desc: '引入本地持久化状态、活性检测与四态独立裁决。' },
+          { ver: 'vpre1 · 2026.12', title: '安全边界预研', desc: '成果契约、操作系统沙箱隔离与自主研发协议雏形。' },
+          { ver: 'v0.5.15 · 当前', title: 'Forge 开源演进 & Agateon 私有深耕', desc: 'Forge MIT 正式发布至 v0.5.15；Agateon 私有推进通用可信协作控制面。', current: true },
         ],
         copiedText: '已复制',
         copyText: '复制',
+        copyFailedText: '复制失败',
       }
     : {
-        kicker: 'AGATEON · INDEPENDENT ENGINEERING · 2026',
+        kicker: 'AGATEON · VERIFIABLE AI COLLABORATION & AUTONOMOUS ENGINEERING',
         h1a: 'AI at work. ',
         h1b: 'Work you can verify.',
-        lead: 'Code generation is abundant; deterministic evidence and human attention are scarce. Agateon and open-source Forge turn fragile agent sessions into resumable, auditable outcomes with independent review and hard authority boundaries.',
+        lead: 'Generation is already fast; what makes delegation trustworthy is clear human boundaries, objective evidence, and reversible control. Agateon and open-source Forge serve open-domain human-AI collaboration and autonomous software delivery respectively.',
         ctaForge: 'Explore Forge v0.5.15',
         ctaAgateon: 'Discover Agateon',
-        consoleNote: 'Interactive mechanism walkthrough · grounded in Forge v0.5.15 & Agateon control-plane invariants',
+        consoleNote: 'Interactive walkthrough · select a tab to inspect how boundaries hold',
         proofs: [
-          { num: 'v0.5.15', label: 'MIT-licensed Forge release · zero third-party Python dependencies, plus zero-config forge guard' },
-          { num: '5 Orthogonal Stages', label: 'Authorization ≠ Execution ≠ Evidence ≠ Assurance ≠ Application — never trust model self-reports' },
-          { num: '3 Git Hosts', label: 'Works natively across GitHub, self-hosted Gitea, and air-gapped bare Git with your existing harnesses' },
+          { num: 'Forge v0.5.15', label: 'MIT open-source release · goal-driven autonomous engineering protocol with zero third-party Python dependencies' },
+          { num: '5 Orthogonal Stages', label: 'Authorization, execution, evidence, assurance, and reversible application stay strictly separated' },
+          { num: 'Bring Your Harness', label: 'Works with Codex, Claude Code, OpenCode, and Pi across GitHub, self-hosted Gitea, and bare Git' },
         ],
-        productsTitle: 'Two independent products. One engineering standard.',
-        productsSub: 'An open-source autonomous engineering protocol for repositories, and a verifiable collaboration control plane for people.',
+        productsTitle: 'Two independent products for two real workflows',
+        productsSub: 'Agateon is built for general-purpose human-AI collaboration; Forge powers continuous autonomous engineering and reliable delivery in software repositories.',
         agateonState: 'Private development · Not publicly released',
-        agateonTitle: 'Agateon — Verifiable AI Collaboration',
-        agateonBody: 'A harness-first environment for research, planning, and software delivery — built around human intent and reversible execution rather than agent ops clutter.',
+        agateonTitle: 'Agateon — Trustworthy General-Purpose Collaboration',
+        agateonBody: 'Designed for open-domain work — research, planning, writing, and software — starting from natural conversation and escalating into bounded, verifiable delegation only when needed.',
         agateonBullets: [
-          'Mounts existing native harnesses (Pi 1.8.0, OpenCode 1.19.6, Codex) with zero model lock-in',
-          'Protects user_explicit constraints at the control plane (403 on unauthorized agent edits)',
-          'OS-level unshare/bwrap isolation + CAS-checked reversible apply with external-edit safety',
+          'Natural dialogue to on-demand delegation: produce usable outcomes immediately without heavy upfront forms',
+          'Harness-first & local control: reuse the AI engines you prefer while keeping memory and authority under your control',
+          'Verifiable & reversible: objective receipts back independent verdicts, with previewable apply and conflict-safe undo',
         ],
-        agateonLink: 'Explore Agateon architecture',
+        agateonLink: 'Explore Agateon scenarios & architecture',
         forgeState: 'MIT Open Source · v0.5.15 Released',
-        forgeTitle: 'Forge — Goal-Driven Autonomous Engineering',
-        forgeBody: 'A deterministic Git-backed state machine, lease coordinator, and verification gate toolkit that keeps multi-session AI engineering resumable and honest.',
+        forgeTitle: 'Forge — Goal-Driven Autonomous Engineering Protocol',
+        forgeBody: 'A runtime assurance and state protocol for continuous autonomous software development — coordinating resumable goals, isolated review, and deterministic release gates.',
         forgeBullets: [
-          'v0.5.15 adds deterministic warning gates, 14 high-blast-radius invariant globs, and stateless forge guard',
-          'v0.5.12 hard session isolation blocks self-review; split-privilege CI isolates write tokens from candidate code',
-          'Ships as pipx/uvx wheel or dual-anchored SHA256 offline bundle for GitHub, Gitea, and bare Git',
+          'Continuous autonomous delivery: Git-backed goal state, lease coordination, and crash-resumable multi-session runs',
+          'Reuses your existing harnesses: orchestrates Codex, Claude Code, OpenCode, or custom CLIs without model lock-in',
+          'Split-privilege CI & hosting neutrality: native GitHub, Gitea, and air-gapped bare Git support, plus lightweight forge guard',
         ],
-        forgeLink: 'Explore Forge v0.5.15',
+        forgeCmdHint: 'Install the forge CLI from the pinned GitHub Release wheel (or adopt the full repo protocol via install.sh on the Forge page):',
+        forgeLink: 'Explore Forge adoption & architecture',
         forgeGithub: 'Source on GitHub',
         whyTitle: 'Why not another multi-agent dashboard?',
-        whySub: 'Wrapping terminals in Kanban cards does not fix verification debt. Three hard guarantees separate durable engineering from fragile demos.',
+        whySub: 'Stacking parallel chat panes does not solve verification debt. Three engineering guarantees separate real delegation from fragile demos.',
         contrasts: [
           {
-            title: 'Receipts over self-reports',
-            body: 'Models suffer from self-conditioning in long sessions. Saying "tests pass" is never accepted without candidate-bound exit codes, digests, and external evidence.',
-            meta: 'reject(model_self_report) → verify-<ID>.json',
+            title: 'Objective receipts over self-reports',
+            body: 'Models suffer from blind spots in long sessions. Claiming "tests pass" is never accepted without candidate-bound exit codes, digests, and independent verification.',
+            meta: 'Bound receipts · Independent verdicts',
           },
           {
             title: 'Isolated review over self-approval',
-            body: 'Implementation and review require strictly separated contexts and identities. Synthetic owner aliases and skipped obligations are blocked deterministically.',
-            meta: 'canonical_base_owner() → SELF_REVIEW_FORBIDDEN',
+            body: 'Writing code and reviewing code require separated contexts and identities. Self-approval and skipped obligations are blocked deterministically.',
+            meta: 'Session isolation · Mandatory obligations',
           },
           {
             title: 'Neutral substrate over lock-in',
-            body: 'Keep your preferred models, harnesses, and Git hosts. Authoritative state and audit trails live in your own repository and local SQLite store.',
+            body: 'Keep your preferred models, harnesses, and Git hosts. Authoritative state and audit trails stay inside your own repository and local environment.',
             meta: 'GitHub · Gitea · Bare Git · Local-First',
           },
         ],
@@ -248,19 +252,26 @@ const copy = computed(() =>
         lineageSub: 'We separate mechanisms, experiments, and product acceptance. Full historical archives live read-only in agateon/agateon-legacy.',
         lineageLink: 'Read research & lineage',
         lineage: [
-          { ver: 'v0.83.4 · Nov 2026', title: 'Phase-Gated Protocol', desc: 'P0–P8 versioned Markdown cards with executor/judge role split.' },
-          { ver: 'v0.90.0 · Dec 2026', title: 'Stateful Control Plane', desc: 'SQLite persistence, CmdStream liveness checks, and 4-state verdicts.' },
-          { ver: 'vpre1 · Dec 2026', title: 'Boundary Pre-Research', desc: 'OutcomeContract, Linux unshare probes, and AutoDev Protocol v7.0.' },
-          { ver: 'v0.5.15 · Current', title: 'Forge MIT & Agateon Next', desc: 'Forge v0.5.15 shipped open source; Agateon private 5-stage control plane.', current: true },
+          { ver: 'v0.83.4 · Nov 2026', title: 'Phase-Gated Protocol', desc: 'P0–P8 versioned state cards with executor/judge role separation.' },
+          { ver: 'v0.90.0 · Dec 2026', title: 'Stateful Control Plane', desc: 'Local persistent state, liveness checks, and 4-state verdicts.' },
+          { ver: 'vpre1 · Dec 2026', title: 'Boundary Pre-Research', desc: 'Outcome contracts, OS-level sandbox probes, and autonomous protocol foundations.' },
+          { ver: 'v0.5.15 · Current', title: 'Forge MIT & Agateon Private Dev', desc: 'Forge v0.5.15 released under MIT; Agateon advancing its 5-stage control plane privately.', current: true },
         ],
         copiedText: 'Copied',
         copyText: 'Copy',
+        copyFailedText: 'Copy failed',
       },
 )
+
+const copyButtonLabel = computed(() => {
+  if (copyState.value === 'copied') return copy.value.copiedText
+  if (copyState.value === 'failed') return copy.value.copyFailedText
+  return copy.value.copyText
+})
 </script>
 
 <template>
-  <main class="ag-page">
+  <main class="ag-page" data-page="home">
     <!-- HERO -->
     <section class="ag-hero">
       <div class="ag-wrap ag-hero-grid">
@@ -350,10 +361,18 @@ const copy = computed(() =>
             <ul class="ag-feature-list">
               <li v-for="b in copy.forgeBullets" :key="b">{{ b }}</li>
             </ul>
+            <p class="ag-cmd-hint">{{ copy.forgeCmdHint }}</p>
             <div class="ag-cmd-box">
               <code>$ {{ forgeCmd }}</code>
-              <button type="button" class="ag-copy-btn" @click="copyCmd">
-                {{ copied ? copy.copiedText : copy.copyText }}
+              <button
+                type="button"
+                class="ag-copy-btn"
+                :class="{ 'is-failed': copyState === 'failed' }"
+                :data-copy-state="copyState"
+                aria-live="polite"
+                @click="copyCmd"
+              >
+                {{ copyButtonLabel }}
               </button>
             </div>
             <div class="ag-product-foot">
