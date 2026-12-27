@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="900" height="520" fill="#FAF9F4"/>
+
+  <text x="48" y="48" font-size="14" font-weight="700" letter-spacing="1.5" fill="#D85A30">改造前 · 单 job 陷阱（写令牌直接暴露给待测代码）</text>
+  <rect x="48" y="64" width="804" height="146" rx="8" fill="#FAF9F4" stroke="#D85A30" stroke-width="2.5"/>
+
+  <rect x="74" y="92" width="220" height="90" rx="6" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2"/>
+  <text x="184" y="124" font-size="15" font-weight="700" fill="#1A1A18" text-anchor="middle">检出候选分支</text>
+  <text x="184" y="150" font-size="13" fill="#1A1A18" text-anchor="middle">不可信源码与测试脚本</text>
+  <text x="184" y="170" font-size="12" fill="#D85A30" text-anchor="middle">persist-credentials: true</text>
+
+  <line x1="294" y1="137" x2="344" y2="137" stroke="#D85A30" stroke-width="2.5"/>
+  <polygon points="344,137 334,131 334,143" fill="#D85A30"/>
+
+  <rect x="344" y="92" width="240" height="90" rx="6" fill="#D85A30"/>
+  <text x="464" y="124" font-size="15" font-weight="700" fill="#FAF9F4" text-anchor="middle">同一个 Runner 进程</text>
+  <text x="464" y="148" font-size="13" fill="#FAF9F4" text-anchor="middle">运行 pytest / npm test</text>
+  <text x="464" y="168" font-size="13" font-weight="700" fill="#FAF9F4" text-anchor="middle">同时持有 contents: write</text>
+
+  <line x1="584" y1="137" x2="634" y2="137" stroke="#D85A30" stroke-width="2.5"/>
+  <polygon points="634,137 624,131 624,143" fill="#D85A30"/>
+
+  <rect x="634" y="92" width="192" height="90" rx="6" fill="#FAF9F4" stroke="#D85A30" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="730" y="128" font-size="15" font-weight="700" fill="#D85A30" text-anchor="middle">门禁被绕过</text>
+  <text x="730" y="154" font-size="13" fill="#D85A30" text-anchor="middle">测试脚本直接 push 改历史</text>
+
+  <!-- AFTER -->
+  <text x="48" y="264" font-size="14" font-weight="700" letter-spacing="1.5" fill="#1D9E75">改造后 · 两阶段分权 CI（跑代码与写仓库彻底隔离）</text>
+  <rect x="48" y="280" width="804" height="196" rx="8" fill="#FAF9F4" stroke="#1D9E75" stroke-width="2.5"/>
+
+  <!-- Left: Seal -->
+  <rect x="74" y="308" width="270" height="140" rx="6" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2"/>
+  <rect x="74" y="308" width="270" height="32" rx="6" fill="#1A1A18"/>
+  <text x="209" y="329" font-size="13" font-weight="700" fill="#FAF9F4" text-anchor="middle">JOB 1: SEAL（仅 contents: read）</text>
+  <text x="209" y="368" font-size="14" font-weight="700" fill="#1A1A18" text-anchor="middle">运行候选代码与单测</text>
+  <text x="209" y="394" font-size="13" fill="#1A1A18" text-anchor="middle">persist-credentials: false</text>
+  <text x="209" y="420" font-size="13" fill="#1A1A18" text-anchor="middle">无法推送，也改不动任何分支</text>
+
+  <!-- Artifact bridge -->
+  <line x1="344" y1="378" x2="500" y2="378" stroke="#7F77DD" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <polygon points="500,378 490,372 490,384" fill="#7F77DD"/>
+  <rect x="366" y="350" width="112" height="26" rx="4" fill="#7F77DD"/>
+  <text x="422" y="368" font-size="12" font-weight="700" fill="#FAF9F4" text-anchor="middle">JSON 回执</text>
+  <text x="422" y="402" font-size="12" fill="#1A1A18" text-anchor="middle">只传数据，不传代码</text>
+
+  <!-- Right: Writeback -->
+  <rect x="500" y="308" width="326" height="140" rx="6" fill="#FAF9F4" stroke="#1D9E75" stroke-width="2.5"/>
+  <rect x="500" y="308" width="326" height="32" rx="6" fill="#1D9E75"/>
+  <text x="663" y="329" font-size="13" font-weight="700" fill="#FAF9F4" text-anchor="middle">JOB 2: WRITEBACK（contents: write）</text>
+  <text x="663" y="368" font-size="14" font-weight="700" fill="#1D9E75" text-anchor="middle">只检出锚定的 default_branch</text>
+  <text x="663" y="394" font-size="13" fill="#1A1A18" text-anchor="middle">git fetch 候选 SHA（纯对象，零执行）</text>
+  <text x="663" y="420" font-size="13" font-weight="700" fill="#1D9E75" text-anchor="middle">核验摘要 → 预期 head CAS 推送</text>
+</svg>
