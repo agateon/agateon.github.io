@@ -253,3 +253,30 @@
 
 事故复盘（post-01）/ 项目介绍（post-02）/ 证据阶梯（post-03）/ 注意力经济学（post-04）/
 对抗性测试·验证验证者（post-05）/ 愿景北极星·信任税（post-06）/ 测量·飞行记录仪（post-07）。
+
+
+## 2026-12-27 新增选题入库（用户确认：全量入库，优先发 11）
+
+11. **【正式选题·2026-12-27 用户确认，立即发布】候选 PR 的代码永远不该碰写令牌：面向自主 Agent 的分权 CI 模式（`post-01-split-privilege-ci-for-autonomous-agents`）**
+    - **补哪一层**：CI 权限边界与交付安全层（与已发 13 篇零重叠）。
+    - **§1.1 四问**：
+      1. **读者是谁**：正在把 coding agent 接入 GitHub Actions / GitLab CI / Gitea 做自动修 bug、自动发 PR 或自动合入的工程团队。
+      2. **痛点**：为了省事给单个 CI job 同时授予 `contents: write`（或 PAT）并执行候选分支的代码/测试命令；一旦候选分支改动了测试脚本、hook 或遭提示词注入，写令牌就暴露在不可信代码进程中。
+      3. **行为改变**：立即把 CI 拆成两阶段——只读 `seal` job 执行候选代码并产出绑定 commit SHA 与树摘要的结构化回执，高权限 `writeback` job 仅检出默认分支代码、纯 Git 对象校验后通过预期 head CAS 写回。
+      4. **脱离 Agateon/Forge 成立吗**：成立——这是任何自主 CI 流水线都适用的通用权限隔离架构（`permissions: contents: read` + `persist-credentials: false` 与默认分支 `contents: write` 解耦），Forge `v0.5.15` 只是其中一种零依赖参考实现。
+    - **可公开证据**：`agateon/forge@v0.5.15` 中 `templates/.github/workflows/ci.yml`（`connector-seal` → `trusted-tx-writeback`）与 `runtime/scripts/connector_turn.py`（`seal` / `apply-cas`）。
+
+12. **【候选·高优先级】Exit Code 0 不等于没出事：给 AI 编码流水线加上告警门禁与高影响面不变式**
+    - **补哪一层**：静默退化检测与回归防线层。
+    - **§1.1 四问**：读者=用 AI 跑完单测看到绿灯就合并的团队；痛点=构建告警堆积、chunk 膨胀或改了 `package.json`/构建配置却只跑局部单测导致主线损坏；行为改变=增加 ANSI 剥离后的告警正则阻断与高影响面路径 glob 自动升级全量不变式；脱离 Forge 成立（纯 shell/Python 确定性规则）。
+    - **素材**：`agateon/forge@v0.5.15` `verify_signals.py` 与 14 类 monorepo-safe 高影响面 glob。
+
+13. **【候选】别把 AI 的撤销做成 `git reset`：为什么安全回滚必须保护人的手工修改**
+    - **补哪一层**：人机控制权与可反悔应用层。
+    - **§1.1 四问**：读者=构建或重度使用 AI 编码/协作工具的开发者；痛点=AI 改完文件、人又手工微调两行，撤销 AI 改动时把人的编辑一并抹掉；行为改变=在应用与撤销链路引入基线内容哈希（CAS）与外部漂移冲突保护；脱离 Agateon 成立（通用文件事务模式）。
+    - **素材**：公开可述的 CAS 应用与冲突保留撤销模型（严禁泄露私仓源码）。
+
+14. **【候选·升级衔接 #3】什么时候把 Agent 状态放在 Git 文件里，什么时候必须上数据库**
+    - **补哪一层**：状态存储架构选型层（衔接原 backlog #3）。
+    - **§1.1 四问**：读者=设计多会话/长周期 Agent 运行时的团队；痛点=在“纯 Git 文件无常驻进程”与“SQLite/Postgres 控制面”之间摇摆；行为改变=按并发度、查询复杂度与离线/托管约束做显式选型；脱离 Agateon/Forge 成立。
+    - **素材**：Git Ref CAS 租约 + 只追加 JSONL 与本地 SQLite WAL 两条真实路线的并排边界对照。
