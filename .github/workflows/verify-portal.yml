@@ -1,7 +1,9 @@
 name: Verify portal refresh
 on:
   push:
-    branches: [site/product-portal-refresh]
+    branches: ['site/**']
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:

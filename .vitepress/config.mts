@@ -11,6 +11,15 @@ export default withMermaid(
       ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
       ['link', { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
       ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+      ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+      ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+      [
+        'link',
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap',
+        },
+      ],
       [
         'script',
         {
@@ -31,15 +40,16 @@ export default withMermaid(
         label: 'English',
         lang: 'en-US',
         title: 'Agateon',
-        description: 'Verifiable AI work and autonomous engineering.',
+        description:
+          'Home of Agateon (trustworthy human-AI collaboration, in private development) and Forge v0.5.15 (MIT open-source autonomous software engineering protocol).',
         head: [
-          ['meta', { property: 'og:title', content: 'Agateon' }],
+          ['meta', { property: 'og:title', content: 'Agateon — AI at work. Work you can verify.' }],
           [
             'meta',
             {
               property: 'og:description',
               content:
-                'Building the next generation of verifiable AI collaboration, trusted execution, and goal-driven autonomous engineering.',
+                'Home of Agateon (general-purpose verifiable AI collaboration, in private development) and Forge v0.5.15 (MIT open-source goal-driven autonomous engineering protocol).',
             },
           ],
           ['meta', { property: 'og:image', content: '/social-preview.png' }],
@@ -63,7 +73,7 @@ export default withMermaid(
             ],
           },
           footer: {
-            message: 'Verifiable AI work and goal-driven autonomous engineering.',
+            message: 'Verifiable AI collaboration and goal-driven autonomous engineering.',
             copyright: 'Agateon',
           },
         },
@@ -72,15 +82,16 @@ export default withMermaid(
         label: '中文',
         lang: 'zh-CN',
         title: 'Agateon',
-        description: '可验证的 AI 协作与目标驱动自主工程。',
+        description:
+          'Agateon（私有研发中的通用可信人机协作产品）与 Forge v0.5.15（MIT 开源的目标驱动自主软件工程协议）官方网站。',
         head: [
-          ['meta', { property: 'og:title', content: 'Agateon' }],
+          ['meta', { property: 'og:title', content: 'Agateon — 让 AI 工作，让成果可核验。' }],
           [
             'meta',
             {
               property: 'og:description',
               content:
-                '建设新一代可信 AI 协作、可验证交付与目标驱动自主工程体系。',
+                'Agateon（私有研发中的通用可信人机协作产品）与 Forge v0.5.15（MIT 开源的目标驱动自主软件工程协议）官方网站。',
             },
           ],
           ['meta', { property: 'og:image', content: '/social-preview.png' }],
@@ -104,7 +115,7 @@ export default withMermaid(
             ],
           },
           footer: {
-            message: '可验证的 AI 协作与目标驱动自主工程。',
+            message: '可核验的 AI 协作与目标驱动自主工程。',
             copyright: 'Agateon',
           },
         },

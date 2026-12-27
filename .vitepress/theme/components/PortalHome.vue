@@ -1,80 +1,481 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data as enPosts } from '../../blog.data'
 import { data as zhPosts } from '../../zh-blog.data'
+import { copyTextToClipboard } from '../copyText'
+
 const { localeIndex } = useData()
 const zh = computed(() => localeIndex.value === 'zh')
-const prefix = computed(() => zh.value ? '/zh' : '')
-const latest = computed(() => (zh.value ? zhPosts : enPosts)[0])
-const copy = computed(() => zh.value ? {
-  eyebrow: 'AGATEON / 独立工程研究',
-  line1: '让 AI 工作，', line2: '让成果可信。',
-  intro: '从人的真实目标出发，让智能、工具与工程机制协同工作。把注意力留给真正需要人的决定。',
-  explore: '了解 Agateon', forge: '探索 Forge',
-  diagram: '工程理念示意 · 非产品界面',
-  intent: '目标与授权', work: '智能与执行', evidence: '观察与验证', outcome: '可信成果',
-  products: '两种产品，共同理念', productIntro: '面向人的智能协作，面向仓库的自主工程。各自独立，彼此促进。',
-  aStatus: '私有研发中', aTitle: '让复杂委托更自然', aBody: 'Agateon 围绕用户目标组织智能协作与原生 Harness，追求更少的人工协调和更可靠的成果。尚未公开发布。',
-  aLink: '了解 Agateon', fStatus: 'MIT 开源 · 已发布', fTitle: '让自主研发可持续', fBody: 'Forge 为软件仓库提供目标驱动、可恢复、可验证的工程协议与确定性工具。复用已有智能资源，而非替代它们。',
-  fLink: '探索 Forge', principles: '我们相信', p1: '目标优先', d1: '不是完成更多步骤，而是解决真正的问题。', p2: '证据优先', d2: '运行成功不等于成果合格。', p3: '人的注意力优先', d3: '自动处理可自动化的事务，必要时才请人决定。',
-  research: '研究不是承诺，而是验证。', researchBody: '从工程反例、真实运行与独立评价中学习。公开研究保留其证据边界；尚未交付的能力不会被包装成现有功能。', researchLink: '研究与历史', journal: '工程实录', all: '全部文章', read: '阅读全文'
-} : {
-  eyebrow: 'AGATEON / INDEPENDENT ENGINEERING',
-  line1: 'AI at work.', line2: 'Work you can trust.',
-  intro: 'Start with human intent. Bring intelligence, tools and engineering together. Keep human attention for decisions that matter.',
-  explore: 'Discover Agateon', forge: 'Explore Forge',
-  diagram: 'Engineering philosophy · conceptual illustration',
-  intent: 'Intent & authority', work: 'Intelligence & action', evidence: 'Observe & verify', outcome: 'Trusted outcome',
-  products: 'Two products. One conviction.', productIntro: 'Collaboration for people. Autonomous engineering for repositories. Independent products, a shared purpose.',
-  aStatus: 'Private development', aTitle: 'Delegate with confidence', aBody: 'Agateon brings native harnesses and intelligent collaboration around your goals, aiming for less manual coordination and more reliable outcomes. Not publicly released.',
-  aLink: 'About Agateon', fStatus: 'Released · MIT open source', fTitle: 'Engineering that continues', fBody: 'Forge gives software repositories a goal-driven, resumable, verifiable engineering protocol and deterministic tools. Build on the intelligence you already use.',
-  fLink: 'Discover Forge', principles: 'What we believe', p1: 'Goals before steps', d1: 'Solve the real problem, not just complete a checklist.', p2: 'Evidence before claims', d2: 'A successful run is not necessarily a successful outcome.', p3: 'Attention is precious', d3: 'Automate routine coordination; involve people where it matters.',
-  research: 'Research is a practice, not a promise.', researchBody: 'We learn from counterexamples, real execution and independent evaluation. Research is explicit about its limits; unshipped capabilities are not presented as available.', researchLink: 'Research & lineage', journal: 'Engineering journal', all: 'All articles', read: 'Read article'
+const prefix = computed(() => (zh.value ? '/zh' : ''))
+
+const posts = computed(() => (zh.value ? zhPosts : enPosts))
+const leadPost = computed(() => posts.value[0])
+const sidePosts = computed(() => posts.value.slice(1, 3))
+
+const activeScene = ref(0)
+const copyState = ref<'idle' | 'copied' | 'failed'>('idle')
+const forgeCmd =
+  'pipx install https://github.com/agateon/forge/releases/download/v0.5.15/agateon_forge-0.5.15-py3-none-any.whl'
+
+let copyTimer: ReturnType<typeof setTimeout> | null = null
+
+async function copyCmd() {
+  const ok = await copyTextToClipboard(forgeCmd)
+  copyState.value = ok ? 'copied' : 'failed'
+  if (copyTimer) clearTimeout(copyTimer)
+  copyTimer = setTimeout(() => {
+    copyState.value = 'idle'
+  }, 2200)
+}
+
+const scenes = computed(() =>
+  zh.value
+    ? [
+        {
+          tab: '防自审硬隔离',
+          title: 'Forge 拦截同源实现者伪装独立审查',
+          scenario: '编码 Agent 修改完关键鉴权逻辑后，试图在同一会话内直接宣布评审通过并关闭任务。',
+          steps: [
+            { stage: '实现提交', detail: '实现会话提交鉴权模块改动，请求直接标为完成', kind: '' },
+            { stage: '协议拦截', detail: '身份与会话隔离校验发现评审者与实现者同源', kind: 'is-block' },
+            { stage: '独立复核', detail: '任务保持待审状态，交由独立上下文会话重新审查', kind: 'is-pass' },
+          ],
+          verdictLabel: '协议裁决',
+          verdictCode: 'BLOCKED · SELF_REVIEW_FORBIDDEN',
+          isBlock: true,
+        },
+        {
+          tab: '人类边界保护',
+          title: 'Agateon 阻止 Agent 静默放宽用户约束',
+          scenario: '用户在协作中明确设定“仅分析生产配置，禁止写回”，后续执行尝试删除或放宽该限制。',
+          steps: [
+            { stage: '边界确认', detail: '用户显式约束已由控制面锁定保护', kind: '' },
+            { stage: '越权尝试', detail: '执行引擎请求移除只读边界以继续写入', kind: 'is-block' },
+            { stage: '人类裁决', detail: '控制面零落盘拦截，保留原约束并交回人类确认', kind: 'is-pass' },
+          ],
+          verdictLabel: '控制面裁决',
+          verdictCode: '403 · AUTHORITY_PROTECTED',
+          isBlock: true,
+        },
+        {
+          tab: '可信持续交付',
+          title: '候选分支验证与默认分支写回权限分离',
+          scenario: '自主研发推进到验收阶段，需要验证真实构建结果并安全合入主分支，同时避免写令牌泄露。',
+          steps: [
+            { stage: '只读封存', detail: '低权限 CI 运行真实测试并生成候选绑定回执', kind: '' },
+            { stage: '门禁校验', detail: '构建产物摘要、告警门禁与不变式检查全部通过', kind: '' },
+            { stage: '原子合入', detail: '受控写回任务仅在默认分支执行 CAS 原子集成', kind: 'is-pass' },
+          ],
+          verdictLabel: '交付结果',
+          verdictCode: 'PASS · VERIFIED_DELIVERY',
+          isBlock: false,
+        },
+      ]
+    : [
+        {
+          tab: 'Isolated Review',
+          title: 'Forge blocks same-session self-approval',
+          scenario: 'After editing core auth logic, an agent session tries to self-approve and close the task immediately.',
+          steps: [
+            { stage: 'Implementation', detail: 'Worker session edits auth logic and requests DONE', kind: '' },
+            { stage: 'Protocol Gate', detail: 'Session and identity checks catch same-author review', kind: 'is-block' },
+            { stage: 'Fresh Review', detail: 'Task stays in review until an isolated context verifies it', kind: 'is-pass' },
+          ],
+          verdictLabel: 'Protocol verdict',
+          verdictCode: 'BLOCKED · SELF_REVIEW_FORBIDDEN',
+          isBlock: true,
+        },
+        {
+          tab: 'Human Authority',
+          title: 'Agateon prevents silent weakening of user boundaries',
+          scenario: 'A user sets a read-only boundary in conversation; a later turn attempts to drop that restriction.',
+          steps: [
+            { stage: 'Boundary', detail: 'Explicit user constraint is sealed by the control plane', kind: '' },
+            { stage: 'Attempt', detail: 'Execution harness tries to remove the read-only limit', kind: 'is-block' },
+            { stage: 'Human Control', detail: 'Blocked with zero disk writes and escalated to the human', kind: 'is-pass' },
+          ],
+          verdictLabel: 'Control verdict',
+          verdictCode: '403 · AUTHORITY_PROTECTED',
+          isBlock: true,
+        },
+        {
+          tab: 'Trusted Delivery',
+          title: 'Candidate code never touches repository write tokens',
+          scenario: 'Autonomous development reaches release readiness and merges cleanly without exposing write credentials.',
+          steps: [
+            { stage: 'Read-Only Seal', detail: 'Low-privilege CI verifies the candidate and seals receipts', kind: '' },
+            { stage: 'Gate Checks', detail: 'Tree digest, warning gates, and invariants all pass', kind: '' },
+            { stage: 'Atomic Merge', detail: 'Trusted writeback applies CAS integration on default branch', kind: 'is-pass' },
+          ],
+          verdictLabel: 'Delivery result',
+          verdictCode: 'PASS · VERIFIED_DELIVERY',
+          isBlock: false,
+        },
+      ],
+)
+
+const currentScene = computed(() => scenes.value[activeScene.value])
+
+const copy = computed(() =>
+  zh.value
+    ? {
+        kicker: 'AGATEON · 可信 AI 协作与自主工程',
+        h1a: '让 AI 持续工作，',
+        h1b: '让成果可核验。',
+        lead: 'AI 生成已经足够快，真正决定落地质量的，是清晰的目标边界、客观证据与始终留在人手中的控制权。Agateon 与开源 Forge 分别面向通用人机协作与软件仓库自主研发，让委托可追踪、可核验、可反悔。',
+        ctaForge: '探索 Forge v0.5.15',
+        ctaAgateon: '了解 Agateon',
+        consoleNote: '交互式原理演示 · 点击标签切换真实运行场景',
+        proofs: [
+          { num: 'Forge v0.5.15', label: 'MIT 开源正式版 · 面向软件仓库的目标驱动自主工程协议，零第三方 Python 依赖' },
+          { num: '5 阶段正交', label: '授权、执行、证据、独立裁决与可反悔应用严格分离，不以模型口头自报代替结果验证' },
+          { num: '复用既有工具', label: '原生兼容 Codex / Claude Code / OpenCode / Pi，支持 GitHub、Gitea 与离线 Bare Git' },
+        ],
+        productsTitle: '两个独立产品，服务两类真实工作',
+        productsSub: 'Agateon 面向人的开放域通用协作；Forge 面向软件仓库的持续自主研发与交付保障。各自独立演进，互不绑死。',
+        agateonState: '私有研发中 · 尚未公开发行',
+        agateonTitle: 'Agateon — 通用可信人机协作产品',
+        agateonBody: '面向研究、规划、内容创作与软件协作等开放域任务：从自然对话直接产出可用成果，仅在需要跨会话推进或严格边界时按需升级为受控委托。',
+        agateonBullets: [
+          '自然协作与按需委托：不要求一开始填满复杂表单，日常对话与严肃任务自然衔接',
+          'Harness-first 开放架构：复用你常用的 AI 引擎，将项目资产与决策主权留在本地',
+          '可核验、可反悔：客观证据支撑独立裁决，应用前可预览，撤销时保留你的外部手工修改',
+        ],
+        agateonLink: '查看 Agateon 场景与架构',
+        forgeState: 'MIT 开源 · v0.5.15 已发布',
+        forgeTitle: 'Forge — 目标驱动的自主软件工程协议',
+        forgeBody: '为软件仓库提供持续自主研发与实际交付的运行保障：跨会话恢复状态、协调并发任务、隔离独立审查，并以确定性门禁守住主分支质量。',
+        forgeBullets: [
+          '持续自主推进：基于 Git 的持久目标状态、租约协调与断点恢复，支持多轮长周期交付',
+          '复用既有 Harness：配合 Codex、Claude Code、OpenCode 等现有代理，不绑定任何专有模型',
+          '分权 CI 与托管中立：原生支持 GitHub、自托管 Gitea 与离线 Bare Git，也提供轻量 forge guard 入口',
+        ],
+        forgeCmdHint: '通过 GitHub Release Wheel 安装 forge CLI（也可在 Forge 页使用 install.sh 一键接入完整仓库协议）：',
+        forgeLink: '查看 Forge 完整接入与机制',
+        forgeGithub: 'GitHub 源码',
+        whyTitle: '为什么不是“又一个多 Agent 看板”？',
+        whySub: '单纯堆叠并行对话窗口无法解决信任瓶颈。决定 AI 能否真正托付给真实工作的，是下面三条工程底线。',
+        contrasts: [
+          {
+            title: '客观证据，而非口头汇报',
+            body: '模型在长上下文中容易对自身输出产生盲区，一句“测试已通过”远远不够。我们将结果与真实退出码、产物摘要和独立验证回执绑定。',
+            meta: '真实执行回执 · 独立核验裁决',
+          },
+          {
+            title: '独立视角，而非同会话自审',
+            body: '写代码与审代码必须在隔离上下文与独立身份下完成。跳过必选验收项或由同一会话自我批准的行为会被协议直接拦截。',
+            meta: '硬会话隔离 · 必选义务门禁',
+          },
+          {
+            title: '开放中立，而非平台绑死',
+            body: '不强迫更换模型供应商，不绑死单一云托管平台。状态、审计轨迹与控制权始终留在你自己的仓库与本地环境中。',
+            meta: 'GitHub · Gitea · Bare Git · 本地主权',
+          },
+        ],
+        journalTitle: '工程实录与实证研究',
+        journalSub: '来自真实运行日志、反例复盘与定量测量的公开笔记。',
+        allPosts: '全部文章',
+        readMore: '阅读全文',
+        lineageTitle: '公开演进谱系：从反例中生长',
+        lineageSub: '我们明确区分机制验证、实验探索与正式验收，完整历史归档于只读仓库 agateon/agateon-legacy。',
+        lineageLink: '查看研究与历史谱系',
+        lineage: [
+          { ver: 'v0.83.4 · 2026.11', title: '经典阶段门禁协议', desc: 'P0–P8 版本化状态机与执行/裁判角色分离。' },
+          { ver: 'v0.90.0 · 2026.12', title: '有状态控制面探索', desc: '引入本地持久化状态、活性检测与四态独立裁决。' },
+          { ver: 'vpre1 · 2026.12', title: '安全边界预研', desc: '成果契约、操作系统沙箱隔离与自主研发协议雏形。' },
+          { ver: 'v0.5.15 · 当前', title: 'Forge 开源演进 & Agateon 私有深耕', desc: 'Forge MIT 正式发布至 v0.5.15；Agateon 私有推进通用可信协作控制面。', current: true },
+        ],
+        copiedText: '已复制',
+        copyText: '复制',
+        copyFailedText: '复制失败',
+      }
+    : {
+        kicker: 'AGATEON · VERIFIABLE AI COLLABORATION & AUTONOMOUS ENGINEERING',
+        h1a: 'AI at work. ',
+        h1b: 'Work you can verify.',
+        lead: 'Generation is already fast; what makes delegation trustworthy is clear human boundaries, objective evidence, and reversible control. Agateon and open-source Forge serve open-domain human-AI collaboration and autonomous software delivery respectively.',
+        ctaForge: 'Explore Forge v0.5.15',
+        ctaAgateon: 'Discover Agateon',
+        consoleNote: 'Interactive walkthrough · select a tab to inspect how boundaries hold',
+        proofs: [
+          { num: 'Forge v0.5.15', label: 'MIT open-source release · goal-driven autonomous engineering protocol with zero third-party Python dependencies' },
+          { num: '5 Orthogonal Stages', label: 'Authorization, execution, evidence, assurance, and reversible application stay strictly separated' },
+          { num: 'Bring Your Harness', label: 'Works with Codex, Claude Code, OpenCode, and Pi across GitHub, self-hosted Gitea, and bare Git' },
+        ],
+        productsTitle: 'Two independent products for two real workflows',
+        productsSub: 'Agateon is built for general-purpose human-AI collaboration; Forge powers continuous autonomous engineering and reliable delivery in software repositories.',
+        agateonState: 'Private development · Not publicly released',
+        agateonTitle: 'Agateon — Trustworthy General-Purpose Collaboration',
+        agateonBody: 'Designed for open-domain work — research, planning, writing, and software — starting from natural conversation and escalating into bounded, verifiable delegation only when needed.',
+        agateonBullets: [
+          'Natural dialogue to on-demand delegation: produce usable outcomes immediately without heavy upfront forms',
+          'Harness-first & local control: reuse the AI engines you prefer while keeping memory and authority under your control',
+          'Verifiable & reversible: objective receipts back independent verdicts, with previewable apply and conflict-safe undo',
+        ],
+        agateonLink: 'Explore Agateon scenarios & architecture',
+        forgeState: 'MIT Open Source · v0.5.15 Released',
+        forgeTitle: 'Forge — Goal-Driven Autonomous Engineering Protocol',
+        forgeBody: 'A runtime assurance and state protocol for continuous autonomous software development — coordinating resumable goals, isolated review, and deterministic release gates.',
+        forgeBullets: [
+          'Continuous autonomous delivery: Git-backed goal state, lease coordination, and crash-resumable multi-session runs',
+          'Reuses your existing harnesses: orchestrates Codex, Claude Code, OpenCode, or custom CLIs without model lock-in',
+          'Split-privilege CI & hosting neutrality: native GitHub, Gitea, and air-gapped bare Git support, plus lightweight forge guard',
+        ],
+        forgeCmdHint: 'Install the forge CLI from the pinned GitHub Release wheel (or adopt the full repo protocol via install.sh on the Forge page):',
+        forgeLink: 'Explore Forge adoption & architecture',
+        forgeGithub: 'Source on GitHub',
+        whyTitle: 'Why not another multi-agent dashboard?',
+        whySub: 'Stacking parallel chat panes does not solve verification debt. Three engineering guarantees separate real delegation from fragile demos.',
+        contrasts: [
+          {
+            title: 'Objective receipts over self-reports',
+            body: 'Models suffer from blind spots in long sessions. Claiming "tests pass" is never accepted without candidate-bound exit codes, digests, and independent verification.',
+            meta: 'Bound receipts · Independent verdicts',
+          },
+          {
+            title: 'Isolated review over self-approval',
+            body: 'Writing code and reviewing code require separated contexts and identities. Self-approval and skipped obligations are blocked deterministically.',
+            meta: 'Session isolation · Mandatory obligations',
+          },
+          {
+            title: 'Neutral substrate over lock-in',
+            body: 'Keep your preferred models, harnesses, and Git hosts. Authoritative state and audit trails stay inside your own repository and local environment.',
+            meta: 'GitHub · Gitea · Bare Git · Local-First',
+          },
+        ],
+        journalTitle: 'Engineering journal',
+        journalSub: 'Field notes from real runs, counterexamples, and quantitative measurements.',
+        allPosts: 'All articles',
+        readMore: 'Read article',
+        lineageTitle: 'Research lineage: forged from counterexamples',
+        lineageSub: 'We separate mechanisms, experiments, and product acceptance. Full historical archives live read-only in agateon/agateon-legacy.',
+        lineageLink: 'Read research & lineage',
+        lineage: [
+          { ver: 'v0.83.4 · Nov 2026', title: 'Phase-Gated Protocol', desc: 'P0–P8 versioned state cards with executor/judge role separation.' },
+          { ver: 'v0.90.0 · Dec 2026', title: 'Stateful Control Plane', desc: 'Local persistent state, liveness checks, and 4-state verdicts.' },
+          { ver: 'vpre1 · Dec 2026', title: 'Boundary Pre-Research', desc: 'Outcome contracts, OS-level sandbox probes, and autonomous protocol foundations.' },
+          { ver: 'v0.5.15 · Current', title: 'Forge MIT & Agateon Private Dev', desc: 'Forge v0.5.15 released under MIT; Agateon advancing its 5-stage control plane privately.', current: true },
+        ],
+        copiedText: 'Copied',
+        copyText: 'Copy',
+        copyFailedText: 'Copy failed',
+      },
+)
+
+const copyButtonLabel = computed(() => {
+  if (copyState.value === 'copied') return copy.value.copiedText
+  if (copyState.value === 'failed') return copy.value.copyFailedText
+  return copy.value.copyText
 })
 </script>
+
 <template>
-  <main class="ag-home">
+  <main class="ag-page" data-page="home">
+    <!-- HERO -->
     <section class="ag-hero">
       <div class="ag-wrap ag-hero-grid">
         <div>
-          <p class="ag-kicker">{{ copy.eyebrow }}</p>
-          <h1>{{ copy.line1 }}<br><span>{{ copy.line2 }}</span></h1>
-          <p class="ag-lead">{{ copy.intro }}</p>
-          <div class="ag-actions"><a class="ag-button primary" :href="prefix + '/product'">{{ copy.explore }} ↗</a><a class="ag-button secondary" :href="prefix + '/forge'">{{ copy.forge }} →</a></div>
+          <p class="ag-kicker"><span class="ag-kicker-dot" aria-hidden="true"></span>{{ copy.kicker }}</p>
+          <h1>{{ copy.h1a }}<br><em>{{ copy.h1b }}</em></h1>
+          <p class="ag-lead">{{ copy.lead }}</p>
+          <div class="ag-actions">
+            <a class="ag-btn primary" :href="prefix + '/forge'">{{ copy.ctaForge }} →</a>
+            <a class="ag-btn secondary" :href="prefix + '/product'">{{ copy.ctaAgateon }} ↗</a>
+          </div>
         </div>
-        <figure class="ag-figure">
-          <svg viewBox="0 0 440 342" role="img" :aria-label="copy.diagram">
-            <defs><pattern id="ag-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#647b70" stroke-opacity=".19"/></pattern></defs>
-            <rect x="1" y="1" width="438" height="340" rx="10" fill="#14241f" stroke="#42594d"/>
-            <rect x="14" y="14" width="412" height="314" rx="4" fill="url(#ag-grid)"/>
-            <path d="M220 57V91M220 132V164M220 208V248" stroke="#79b49b" stroke-width="1.7" stroke-dasharray="3 5"/>
-            <path d="M220 152H75V185H126M220 152H365V185H314" stroke="#537c69" fill="none" stroke-width="1.2"/>
-            <rect x="129" y="25" width="182" height="34" rx="4" fill="#243a30" stroke="#547563"/>
-            <text x="220" y="46" text-anchor="middle" fill="#e2eae1" font-size="12">{{ copy.intent }}</text>
-            <rect x="105" y="90" width="230" height="44" rx="5" fill="#253c33" stroke="#6a8b7b"/>
-            <text x="220" y="116" text-anchor="middle" fill="#e2eae1" font-size="13">{{ copy.work }}</text>
-            <circle cx="75" cy="185" r="13" fill="#233b32" stroke="#7a9b89"/><path d="M70 185h10M75 180v10" stroke="#a8c9b9"/>
-            <circle cx="365" cy="185" r="13" fill="#233b32" stroke="#7a9b89"/><path d="m360 185 3 3 6-6" stroke="#a8c9b9" fill="none"/>
-            <rect x="126" y="164" width="188" height="45" rx="4" fill="#1b392e" stroke="#54c99c" stroke-width="1.8"/>
-            <text x="220" y="191" text-anchor="middle" fill="#b5e9d3" font-size="13">{{ copy.evidence }}</text>
-            <path d="M165 250V310M275 250V310M165 250H275" stroke="#dbede4" stroke-width="9" fill="none"/>
-            <path d="m183 278 21 18 47-44" stroke="#4cc393" stroke-width="8" fill="none" stroke-linecap="square"/>
-            <text x="220" y="325" text-anchor="middle" fill="#b5e9d3" font-size="11">{{ copy.outcome }}</text>
-          </svg>
-          <figcaption>{{ copy.diagram }}</figcaption>
-        </figure>
+
+        <div>
+          <div class="ag-console" aria-live="polite">
+            <div class="ag-console-bar">
+              <div class="ag-console-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="ag-console-title">{{ currentScene.title }}</span>
+            </div>
+
+            <div class="ag-console-tabs" role="tablist">
+              <button
+                v-for="(scene, idx) in scenes"
+                :key="scene.tab"
+                type="button"
+                role="tab"
+                :aria-selected="activeScene === idx"
+                class="ag-console-tab"
+                :class="{ active: activeScene === idx }"
+                @click="activeScene = idx"
+              >
+                {{ scene.tab }}
+              </button>
+            </div>
+
+            <div class="ag-console-body">
+              <p class="ag-console-scenario">{{ currentScene.scenario }}</p>
+              <ul class="ag-trace">
+                <li v-for="step in currentScene.steps" :key="step.stage" :class="step.kind">
+                  <span class="ag-trace-stage">{{ step.stage }}</span>
+                  <span class="ag-trace-detail">{{ step.detail }}</span>
+                </li>
+              </ul>
+              <div class="ag-console-verdict">
+                <span>{{ currentScene.verdictLabel }}</span>
+                <span class="ag-verdict-code" :class="{ 'is-block': currentScene.isBlock }">
+                  {{ currentScene.verdictCode }}
+                </span>
+              </div>
+            </div>
+          </div>
+          <p class="ag-console-note">{{ copy.consoleNote }}</p>
+        </div>
       </div>
     </section>
-    <section class="ag-wrap ag-section">
-      <p class="ag-kicker">01 / PRODUCTS</p><h2>{{ copy.products }}</h2><p class="ag-sub">{{ copy.productIntro }}</p>
-      <div class="ag-products">
-        <article class="ag-product"><div class="ag-product-top"><span>AGATEON</span><span class="ag-status">{{ copy.aStatus }}</span></div><div class="ag-art ag-art-a" aria-hidden="true"><svg viewBox="0 0 440 150"><g fill="none" stroke="currentColor" stroke-width="1.1"><path d="M80 75H157M283 75H360M220 47V24M220 103V126"/><circle cx="220" cy="75" r="64" stroke-dasharray="2 5"/><rect x="157" y="47" width="126" height="56" rx="8"/><circle cx="66" cy="75" r="14"/><circle cx="374" cy="75" r="14"/><circle cx="220" cy="18" r="6"/><circle cx="220" cy="132" r="6"/><path d="M175 64h42m-42 12h86m-86 12h60"/></g><circle cx="66" cy="75" r="5" fill="currentColor"/><path d="m368 75 4 4 8-9" stroke="currentColor" stroke-width="2" fill="none"/></svg></div><h3>{{ copy.aTitle }}</h3><p>{{ copy.aBody }}</p><a :href="prefix + '/product'">{{ copy.aLink }} →</a></article>
-        <article class="ag-product"><div class="ag-product-top"><span>FORGE</span><span class="ag-status">{{ copy.fStatus }}</span></div><div class="ag-art ag-art-f" aria-hidden="true"><svg viewBox="0 0 440 150"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M38 75H402M113 75V36H280V75M195 75V114H335V75"/><circle cx="38" cy="75" r="6"/><circle cx="113" cy="75" r="6"/><circle cx="195" cy="75" r="6"/><circle cx="280" cy="75" r="6"/><circle cx="335" cy="75" r="6"/><circle cx="402" cy="75" r="10"/><rect x="175" y="24" width="43" height="24" rx="3" fill="#192b23"/><rect x="250" y="102" width="43" height="24" rx="3" fill="#192b23"/><path d="m187 36 5 5 12-11m58 84 5 5 12-11m119-44 3 3 6-7" stroke-width="2"/></g></svg></div><h3>{{ copy.fTitle }}</h3><p>{{ copy.fBody }}</p><a :href="prefix + '/forge'">{{ copy.fLink }} →</a></article>
+
+    <!-- PROOF STRIP -->
+    <section class="ag-proof-band">
+      <div class="ag-wrap ag-proof-grid">
+        <div v-for="item in copy.proofs" :key="item.num" class="ag-proof-item">
+          <span class="ag-proof-num">{{ item.num }}</span>
+          <span class="ag-proof-label">{{ item.label }}</span>
+        </div>
       </div>
     </section>
-    <section class="ag-principles"><div class="ag-wrap ag-section"><p class="ag-kicker">02 / PRINCIPLES</p><h2>{{ copy.principles }}</h2><div class="ag-three"><div v-for="(p,i) in [[copy.p1,copy.d1],[copy.p2,copy.d2],[copy.p3,copy.d3]]" :key="i"><span class="ag-number">0{{ i+1 }}</span><h3>{{ p[0] }}</h3><p>{{ p[1] }}</p></div></div></div></section>
-    <section class="ag-wrap ag-section ag-research"><div><p class="ag-kicker">03 / RESEARCH</p><h2>{{ copy.research }}</h2><p class="ag-sub">{{ copy.researchBody }}</p></div><a class="ag-button secondary" :href="prefix + '/research'">{{ copy.researchLink }} →</a></section>
-    <section class="ag-wrap ag-section ag-journal"><div class="ag-section-head"><div><p class="ag-kicker">04 / JOURNAL</p><h2>{{ copy.journal }}</h2></div><a :href="prefix + '/blog/'">{{ copy.all }} →</a></div><a v-if="latest" class="ag-article" :href="withBase(latest.url)"><img v-if="latest.cover" :src="withBase(latest.cover)" alt=""><div><p class="ag-kicker">{{ latest.date }} · {{ latest.readingMinutes }} min</p><h3>{{ latest.title }}</h3><p>{{ latest.description }}</p><span>{{ copy.read }} →</span></div></a></section>
+
+    <!-- TWO PRODUCTS -->
+    <section class="ag-section">
+      <div class="ag-wrap">
+        <div class="ag-section-head">
+          <div>
+            <h2>{{ copy.productsTitle }}</h2>
+            <p class="ag-sub">{{ copy.productsSub }}</p>
+          </div>
+        </div>
+
+        <div class="ag-products">
+          <article class="ag-product">
+            <div class="ag-product-top">
+              <span class="ag-product-name">FORGE</span>
+              <span class="ag-product-state">{{ copy.forgeState }}</span>
+            </div>
+            <h3>{{ copy.forgeTitle }}</h3>
+            <p>{{ copy.forgeBody }}</p>
+            <ul class="ag-feature-list">
+              <li v-for="b in copy.forgeBullets" :key="b">{{ b }}</li>
+            </ul>
+            <p class="ag-cmd-hint">{{ copy.forgeCmdHint }}</p>
+            <div class="ag-cmd-box">
+              <code>$ {{ forgeCmd }}</code>
+              <button
+                type="button"
+                class="ag-copy-btn"
+                :class="{ 'is-failed': copyState === 'failed' }"
+                :data-copy-state="copyState"
+                aria-live="polite"
+                @click="copyCmd"
+              >
+                {{ copyButtonLabel }}
+              </button>
+            </div>
+            <div class="ag-product-foot">
+              <a class="ag-link" :href="prefix + '/forge'">{{ copy.forgeLink }} →</a>
+              <a class="ag-link" href="https://github.com/agateon/forge" target="_blank" rel="noopener">{{ copy.forgeGithub }} ↗</a>
+            </div>
+          </article>
+
+          <article class="ag-product">
+            <div class="ag-product-top">
+              <span class="ag-product-name">AGATEON</span>
+              <span class="ag-product-state is-private">{{ copy.agateonState }}</span>
+            </div>
+            <h3>{{ copy.agateonTitle }}</h3>
+            <p>{{ copy.agateonBody }}</p>
+            <ul class="ag-feature-list">
+              <li v-for="b in copy.agateonBullets" :key="b">{{ b }}</li>
+            </ul>
+            <div class="ag-product-foot">
+              <a class="ag-link" :href="prefix + '/product'">{{ copy.agateonLink }} →</a>
+              <a class="ag-link" :href="prefix + '/research'">{{ copy.lineageLink }} ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY DETERMINISTIC CONTROL -->
+    <section class="ag-section ag-section-alt">
+      <div class="ag-wrap">
+        <div class="ag-section-head">
+          <div>
+            <h2>{{ copy.whyTitle }}</h2>
+            <p class="ag-sub">{{ copy.whySub }}</p>
+          </div>
+        </div>
+        <div class="ag-contrast-grid">
+          <div v-for="item in copy.contrasts" :key="item.title" class="ag-contrast-col">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.body }}</p>
+            <span class="ag-contrast-meta">{{ item.meta }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING JOURNAL -->
+    <section v-if="leadPost" class="ag-section">
+      <div class="ag-wrap">
+        <div class="ag-section-head">
+          <div>
+            <h2>{{ copy.journalTitle }}</h2>
+            <p class="ag-sub">{{ copy.journalSub }}</p>
+          </div>
+          <a class="ag-link" :href="prefix + '/blog/'">{{ copy.allPosts }} →</a>
+        </div>
+
+        <div class="ag-journal-grid">
+          <a class="ag-lead-post" :href="withBase(leadPost.url)">
+            <img v-if="leadPost.cover" :src="withBase(leadPost.cover)" :alt="leadPost.title" />
+            <div class="ag-lead-post-body">
+              <p class="ag-post-meta">{{ leadPost.date }} · {{ leadPost.readingMinutes }} min</p>
+              <h3>{{ leadPost.title }}</h3>
+              <p>{{ leadPost.description }}</p>
+              <span class="ag-link">{{ copy.readMore }} →</span>
+            </div>
+          </a>
+
+          <div class="ag-side-posts">
+            <a v-for="post in sidePosts" :key="post.url" class="ag-side-post" :href="withBase(post.url)">
+              <p class="ag-post-meta">{{ post.date }} · {{ post.readingMinutes }} min</p>
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.description }}</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH LINEAGE -->
+    <section class="ag-section ag-section-alt">
+      <div class="ag-wrap">
+        <div class="ag-section-head">
+          <div>
+            <h2>{{ copy.lineageTitle }}</h2>
+            <p class="ag-sub">{{ copy.lineageSub }}</p>
+          </div>
+          <a class="ag-link" :href="prefix + '/research'">{{ copy.lineageLink }} →</a>
+        </div>
+
+        <div class="ag-lineage-row">
+          <div
+            v-for="step in copy.lineage"
+            :key="step.ver"
+            class="ag-lineage-step"
+            :class="{ 'is-current': step.current }"
+          >
+            <span class="ag-lineage-ver">{{ step.ver }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </template>
