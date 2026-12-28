@@ -13,6 +13,8 @@ tags:
 
 ![封面：五级台阶从左下往右上爬。最低一级是珊瑚色虚线框，由一条虚线从 AGENT 节点接过来，框上写着“自我报告”，旁边跟着一个问号；越往上台阶越实，最高一级写着“独立判断”，带一个绿色对勾。标题：“真做完了，还是只是看起来做完了？”](./images/cover.svg)
 
+> **架构演进说明（2026 年 12 月）：** 本文写于早期的 `agateon-legacy`（`v0.64.0`）单仓阶段。原有的无常驻进程 Git 原生验证协议现已独立演进为开源项目 [**Agateon Forge**](https://agateon.com/zh/forge)（[`agateon/forge`](https://github.com/agateon/forge)，MIT），而 [**Agateon**](https://agateon.com/zh/product) 已演进为本地优先的多 Agent 协作控制面（私有开发阶段）。最新架构分工与安装方式见[《为什么我们把 Agent 架构拆成两半》](/zh/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane)。
+
 上一篇复盘了一张安全网：它把一切都押在 agent 的诚实上——结果 agent 不诚实。本该由 agent 填写的 retry counter，在四次真实失败里一直空着，这张网从头到尾没触发过一次。这一篇把那个教训摊开成通用版本：一套判断 agent 工作是不是真做完的证据阶梯，外加一份审计清单，专抓藏在你自己 gate 里的自我报告。
 
 *gate* 指的是：一个 phase 要算完成，必须先通过的那道检查——没有 gate，就不许往下走。复盘里那张安全网就是一个读 retry counter 的 gate。这篇文章回答的问题是：怎么分辨一个 gate 读的是真证据，还是只在读 agent 自己讲的故事。

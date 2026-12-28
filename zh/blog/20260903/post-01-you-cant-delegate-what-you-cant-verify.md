@@ -13,6 +13,8 @@ tags:
 
 ![封面：左边的人把任务卡递给右边的 agent，中间立着一道青色的 gate，活干完回来要先过 gate 检查。人只看检查之后的最终结果，不看每一步。图上标题："验证不了的事，就委托不出去"。](./images/cover.svg)
 
+> **架构演进说明（2026 年 12 月）：** 本文写于早期的 `agateon-legacy`（`v0.64.0`）单仓阶段。原有的无常驻进程 Git 原生验证协议现已独立演进为开源项目 [**Agateon Forge**](https://agateon.com/zh/forge)（[`agateon/forge`](https://github.com/agateon/forge)，MIT），而 [**Agateon**](https://agateon.com/zh/product) 已演进为本地优先的多 Agent 协作控制面（私有开发阶段）。最新架构分工与安装方式见[《为什么我们把 Agent 架构拆成两半》](/zh/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane)。
+
 你雇 AI agent 是为了省心。结果不知道从哪天起，你成了它的监工。每个长任务都把你逼回同一道选择题：要么全程盯着，要么扭头不管赌它别出事。哪一种都不像委托——英文里那句话说得更直白：**You can't delegate what you can't verify**。
 
 **TL;DR** —— 模型能力涨得很快，但决定你能把多少活交给 agent 的，不是模型够不够聪明，而是它干的活你能查验多少。在验证成为结构之前，你交的是一笔"信任税"：盯着看，注意力没了；不看，赌它别静默翻车；或者只敢交一眼能扫完的小活。这篇文章想讲清楚：验证从"盼着它靠谱"变成基础设施的那天，上限才会真的动——以及我们一直在做的编排协议 Agateon，今天走到了这条路上的哪一步。

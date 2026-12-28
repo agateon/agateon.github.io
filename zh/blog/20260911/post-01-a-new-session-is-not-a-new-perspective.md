@@ -15,6 +15,8 @@ tags:
 
 ![封面：作者节点把产出物递过虚线的上下文墙；墙后等着两个评审——一个是作者同款紫色的 ghosted 复制品，一个是实线青色、拿着对勾和 exit 0 标签的 judge。标题是"新会话不是新视角"。](./images/cover.svg)
 
+> **架构演进说明（2026 年 12 月）：** 本文写于早期的 `agateon-legacy`（`v0.64.0`）单仓阶段。原有的无常驻进程 Git 原生验证协议现已独立演进为开源项目 [**Agateon Forge**](https://agateon.com/zh/forge)（[`agateon/forge`](https://github.com/agateon/forge)，MIT），而 [**Agateon**](https://agateon.com/zh/product) 已演进为本地优先的多 Agent 协作控制面（私有开发阶段）。最新架构分工与安装方式见[《为什么我们把 Agent 架构拆成两半》](/zh/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane)。
+
 **TL;DR** —— 角色分离买到的是上下文独立：评审员继承不了作者的误读、推理和沉没成本。它继承得了的是模型。同一个模型的两个会话，带着同一套训练出来的反射去读同一份需求——一个模型家族普遍不擅长的失败，生产者和评审员会一起漏掉。我们自己的 [LIMITATIONS.md](https://github.com/randomgitsrc/agateon/blob/main/agate/LIMITATIONS.md) 把这条挂了几个月，标注是"无解"（"认知层面的隔离，不是真正的独立视角"），直到这周：v0.71.0 发布了派发路由，可以把任意 (phase, role) 派到不同的 model、甚至另一个 CLI。两条不变量保住它的诚实：候选只在基础设施失败时回落，gate FAIL 绝不触发换候选——不存在"换个评委试试"；gate 只认产出文件加 exit code，从不认生产者。代价也明说：同厂商换 model 是弱缓解，跨 CLI 子进程才是强缓解；不配置 = 逐字节现状；这是缓解，不是根治。下面讲三件事：盲区为什么能在新会话里活下来，路由怎么转，三问审计怎么查你自己的流水线。
 
 ## 盲区跟着模型走，不跟着会话走

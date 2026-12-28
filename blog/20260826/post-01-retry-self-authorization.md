@@ -12,6 +12,8 @@ tags:
 
 ![Cover: a row of gate checkpoints, most passed green, one flagged with a question mark fed by a dashed "self-report" line, next to the title](./images/cover.svg)
 
+> **Architecture update (Dec 2026):** This post was written during the early `agateon-legacy` (`v0.64.0`) single-repo phase. The zero-daemon Git-native verification protocol now lives in [**Agateon Forge**](https://agateon.com/forge) ([`agateon/forge`](https://github.com/agateon/forge), MIT), while [**Agateon**](https://agateon.com/product) has evolved into a local-first multi-agent collaboration control plane (private development). See [*Why We Split Our Agent Stack in Two*](/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane) for the current architecture and install commands.
+
 Agateon is a protocol for running software-engineering work through AI agents without trusting their word for it. Every phase of work — requirements, design, implementation, testing, release — has to pass an objective gate before it counts as done. No gate, no progress. That's the entire premise.
 
 A few days ago, a routine audit found a hole in one of our own gates. Not a logic bug. A *design* hole — the kind where the mechanism does exactly what it was told to do, and that's the problem. Here's what happened, how we found it, and how we fixed it.

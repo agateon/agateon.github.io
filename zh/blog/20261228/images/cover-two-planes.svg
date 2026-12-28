@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#FAF9F4"/>
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="1200" height="10" fill="#1A1A18"/>
+  <rect x="0" y="0" width="420" height="10" fill="#7F77DD"/>
+  <rect x="420" y="0" width="380" height="10" fill="#1D9E75"/>
+
+  <!-- Left column -->
+  <rect x="72" y="84" width="210" height="36" rx="18" fill="#1A1A18"/>
+  <text x="177" y="108" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#FAF9F4" text-anchor="middle">架构演进复盘</text>
+
+  <text x="72" y="204" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="48" font-weight="800" fill="#1A1A18">为什么我们把</text>
+  <text x="72" y="272" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="48" font-weight="800" fill="#1D9E75">Agent 架构拆成两半</text>
+
+  <text x="72" y="338" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#1A1A18">无常驻进程的 Git 原生验证协议（Forge）</text>
+  <text x="72" y="374" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#1A1A18">与有状态的本地多 Agent 协作控制面（Agateon）</text>
+
+  <!-- Two product badges -->
+  <rect x="72" y="432" width="248" height="78" rx="10" fill="#1D9E75"/>
+  <text x="96" y="462" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#FAF9F4">验证协议 · MIT 开源</text>
+  <text x="96" y="492" font-family="Inter, sans-serif" font-size="23" font-weight="800" fill="#FAF9F4">Forge v0.5.16</text>
+
+  <rect x="340" y="432" width="250" height="78" rx="10" fill="#7F77DD"/>
+  <text x="364" y="462" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#FAF9F4">协作控制面 · 私有开发</text>
+  <text x="364" y="492" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="800" fill="#FAF9F4">Agateon（本地优先）</text>
+
+  <text x="72" y="576" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="600" fill="#1A1A18">agateon.com</text>
+
+  <!-- Right diagram: Two Planes -->
+  <rect x="650" y="84" width="478" height="466" rx="18" fill="#1A1A18"/>
+
+  <!-- Top Plane: Collaboration -->
+  <rect x="686" y="118" width="406" height="148" rx="12" fill="#7F77DD"/>
+  <text x="710" y="152" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="800" fill="#FAF9F4">有状态协作控制面</text>
+  <text x="710" y="186" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="800" fill="#FAF9F4">Agateon 控制面</text>
+  <text x="710" y="218" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#FAF9F4">SQLite WAL · 收件箱审批 · CAS 撤销 · 记忆</text>
+  <text x="710" y="244" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600" fill="#FAF9F4">职责：组织多会话协作并提出候选改动</text>
+
+  <!-- One-way handoff boundary -->
+  <line x1="889" y1="272" x2="889" y2="318" stroke="#D85A30" stroke-width="4"/>
+  <polygon points="880,316 889,332 898,316" fill="#D85A30"/>
+  <rect x="752" y="282" width="274" height="32" rx="6" fill="#D85A30"/>
+  <text x="889" y="303" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="800" fill="#FAF9F4" text-anchor="middle">单向提交关口 · 候选分支交接</text>
+
+  <!-- Bottom Plane: Verification -->
+  <rect x="686" y="338" width="406" height="176" rx="12" fill="#1D9E75"/>
+  <text x="710" y="372" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="800" fill="#FAF9F4">无常驻进程验证面</text>
+  <text x="710" y="406" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="800" fill="#FAF9F4">Agateon Forge（MIT）</text>
+  <text x="710" y="438" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#FAF9F4">Git 原生门禁 · 分权 CI · 支持离线部署</text>
+  <text x="710" y="464" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600" fill="#FAF9F4">职责：独立核验、签封并 CAS 推进主线</text>
+  <rect x="710" y="476" width="220" height="24" rx="5" fill="#1A1A18"/>
+  <text x="820" y="493" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#FAF9F4" text-anchor="middle">零运行时 / 零常驻进程</text>
+</svg>

@@ -13,6 +13,8 @@ tags:
 
 ![Cover: a human on the left hands a task card to an agent on the right; between them stands a teal gate that checks the work before it comes back. The human reviews only the final checked result, not every step. Title reads "You can't delegate what you can't verify."](./images/cover.svg)
 
+> **Architecture update (Dec 2026):** This post was written during the early `agateon-legacy` (`v0.64.0`) single-repo phase. The zero-daemon Git-native verification protocol now lives in [**Agateon Forge**](https://agateon.com/forge) ([`agateon/forge`](https://github.com/agateon/forge), MIT), while [**Agateon**](https://agateon.com/product) has evolved into a local-first multi-agent collaboration control plane (private development). See [*Why We Split Our Agent Stack in Two*](/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane) for the current architecture and install commands.
+
 You hired an AI agent to save your attention, and somewhere along the way you became its supervisor. Every long task leaves you the same choice: watch it the whole way, or look away and hope. Neither feels like delegation.
 
 **TL;DR** — Model capability is climbing fast, but the thing that decides how much you can hand to an agent isn't the model's IQ. It's how much of its work you can check. Until verification is structural, you pay a trust tax: supervise (attention gone), don't supervise (risk silent failure), or only delegate small things you can eyeball. This post argues the ceiling moves when verification stops being a hope and becomes infrastructure — and where Agateon, an orchestration protocol we've been building, stands on that path today.

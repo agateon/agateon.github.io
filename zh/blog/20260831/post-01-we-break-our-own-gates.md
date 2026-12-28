@@ -15,6 +15,8 @@ tags:
 
 ![封面：标着 GATE 的青色盾牌被三支箭射中，箭上分别写着坏掉的测试、假红灯、自查；标题是我们总在想办法攻破自己的 gate](./images/cover-breakgates.svg)
 
+> **架构演进说明（2026 年 12 月）：** 本文写于早期的 `agateon-legacy`（`v0.64.0`）单仓阶段。原有的无常驻进程 Git 原生验证协议现已独立演进为开源项目 [**Agateon Forge**](https://agateon.com/zh/forge)（[`agateon/forge`](https://github.com/agateon/forge)，MIT），而 [**Agateon**](https://agateon.com/zh/product) 已演进为本地优先的多 Agent 协作控制面（私有开发阶段）。最新架构分工与安装方式见[《为什么我们把 Agent 架构拆成两半》](/zh/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane)。
+
 ## TL;DR
 
 - 会读 agent 自述的 gate 不算 gate——那只是把 post-01 的复盘又播了一遍。

@@ -9,6 +9,8 @@ tags:
   - verification
 ---
 
+> **Architecture update (Dec 2026):** This post was written during the early `agateon-legacy` (`v0.64.0`) single-repo phase. The zero-daemon Git-native verification protocol now lives in [**Agateon Forge**](https://agateon.com/forge) ([`agateon/forge`](https://github.com/agateon/forge), MIT), while [**Agateon**](https://agateon.com/product) has evolved into a local-first multi-agent collaboration control plane (private development). See [*Why We Split Our Agent Stack in Two*](/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane) for the current architecture and install commands.
+
 # When is the review done? A stopping rule for LLM review loops
 
 If you route work through an LLM reviewer, you have probably hit this: the first round finds real problems, you fix them, the second round finds more, you fix those, and the third finds more again — none of them wrong, and the loop never saying "clean." So the question stops being "is the work good?" and becomes "how many rounds do we pay for?", which most teams answer with an inherited number — two rounds, three rounds — and then treat whatever the last round said as the verdict.
