@@ -1,0 +1,34 @@
+name: Verify blog candidate
+on:
+  pull_request:
+    branches: [main]
+    paths: ['blog/**', 'zh/blog/**', 'scripts/verify-blog.mjs', '.github/workflows/verify-blog.yml']
+  push:
+    branches: [blog/pinned-installation-identity]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y fonts-noto-cjk
+      - name: Verify published article paths and visual evidence
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/blog-preview.log 2>&1 &
+          node scripts/verify-blog.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blog-browser-evidence
+          path: .tmp/blog-evidence
+          retention-days: 14
