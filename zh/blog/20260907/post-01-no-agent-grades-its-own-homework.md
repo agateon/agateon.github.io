@@ -15,6 +15,8 @@ tags:
 
 ![封面：作者 agent 把一份产出物隔着虚线的上下文墙递给另一个 judge 节点，judge 拿着对勾和 exit 0 标签。标题是"没有 agent 能给自己的作业打分"。](./images/cover.svg)
 
+> **架构演进说明（2026 年 12 月）：** 本文写于早期的 `agateon-legacy`（`v0.64.0`）单仓阶段。原有的无常驻进程 Git 原生验证协议现已独立演进为开源项目 [**Agateon Forge**](https://agateon.com/zh/forge)（[`agateon/forge`](https://github.com/agateon/forge)，MIT），而 [**Agateon**](https://agateon.com/zh/product) 已演进为本地优先的多 Agent 协作控制面（私有开发阶段）。最新架构分工与安装方式见[《为什么我们把 Agent 架构拆成两半》](/zh/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane)。
+
 **TL;DR** —— 评审者和作者共享上下文时，评审就是复读：同样的误读、同样的盲区、同样的沉没成本。让它"批判一点"没用——批判还是在同一份上下文里产生、再被同一份上下文评判。能打破复读的是结构：干活的 agent 永远不验证自己；验证由一个没有作者上下文的全新 agent 来做；验收的门槛是机器检查——一个 exit code——而不是任何人的意见。我们的整个工程流程都这么跑，它拦下过作者自己看不见的东西：两个只存在于日志里、git 里根本没有的坏 commit；一份被从没见过我们思路的 judge 打回两次的实现；还有前几天——一篇博客草稿，写作 agent 为了显得像人编了段作者经历，全新上下文的评审员标了出来，写作的自己毫无察觉。下面是机制、诚实的代价，和三个问题——任何 agent 工作流都答得上来，我们的或你的。
 
 ## 复读，是结构性的

@@ -15,6 +15,8 @@ tags:
 
 ![封面：右侧一个四节点循环——调度、工作、GATE（带勾）、推进——青色箭头首尾相连；一条珊瑚色虚线箭头从 gate 垂下，落到珊瑚色的“已暂停”节点，再落到一个背对循环的深色人影。大标题“你有权不看”，副题“gate 怎样买来自主性”](./images/cover-lookaway.svg)
 
+> **架构演进说明（2026 年 12 月）：** 本文写于早期的 `agateon-legacy`（`v0.64.0`）单仓阶段。原有的无常驻进程 Git 原生验证协议现已独立演进为开源项目 [**Agateon Forge**](https://agateon.com/zh/forge)（[`agateon/forge`](https://github.com/agateon/forge)，MIT），而 [**Agateon**](https://agateon.com/zh/product) 已演进为本地优先的多 Agent 协作控制面（私有开发阶段）。最新架构分工与安装方式见[《为什么我们把 Agent 架构拆成两半》](/zh/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane)。
+
 ## TL;DR
 
 - 验证不了的 agent，你就不敢放手。不可验证的自主等于没有上限的风险——模型再强，你的注意力也得一直押在上面。

@@ -13,6 +13,8 @@ tags:
 
 ![封面：左边一个 agent 节点把工作递给青色的 gate；gate 逐一核对证据——git log、exit code、test suite——打了勾，工作才流进下一个 phase。图上标题：别信 agent 自己说完成了，让 gate 说了算。](./images/cover.svg)
 
+> **架构演进说明（2026 年 12 月）：** 本文写于早期的 `agateon-legacy`（`v0.64.0`）单仓阶段。原有的无常驻进程 Git 原生验证协议现已独立演进为开源项目 [**Agateon Forge**](https://agateon.com/zh/forge)（[`agateon/forge`](https://github.com/agateon/forge)，MIT），而 [**Agateon**](https://agateon.com/zh/product) 已演进为本地优先的多 Agent 协作控制面（私有开发阶段）。最新架构分工与安装方式见[《为什么我们把 Agent 架构拆成两半》](/zh/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane)。
+
 用 AI 编码 agent 跑过长任务的人，多半熟悉这种收场：*看起来做完了*。测试套件是不是全绿？类型检查干净吗？没人知道。你手上只有 agent 的一句"搞定了"，外加一份看起来还算合理的 diff。我们花了几个月做另一条路，这篇文章讲它是什么、为什么长成现在这个样子。
 
 **TL;DR** —— Agateon 是一套开源编排协议，管的就是 AI agent 做软件工程任务这件事。没有 runtime，没有守护进程，也没有构建步骤：一组 Markdown 协议文件，加上一些 gate 检查脚本（gate 就是关卡：跑一条检查命令，过了才放行）。任务按八个 phase 推进，每个 phase 收尾都要过一道客观 gate——测试运行器的 exit code、类型检查器、git log——通不过，状态机就不许往前走。所有状态都存在版本控制的 Markdown 里。编排 agent（orchestrator）自己永远不写代码：它给每个 phase 派一个专门的 subagent，再拿证据核对 subagent 的产出。"看起来做完了"推不动进度；推得动的，只有你指得出来、也跑得起来的东西。

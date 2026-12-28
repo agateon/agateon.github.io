@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <rect width="900" height="520" fill="#FAF9F4"/>
+
+  <!-- Header -->
+  <text x="40" y="46" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="800" fill="#1A1A18">Where State Lives: Collaboration Plane vs. Verification Plane</text>
+
+  <!-- Left Column: Stateful Collaboration Plane -->
+  <rect x="40" y="72" width="386" height="416" rx="14" fill="#FAF9F4" stroke="#7F77DD" stroke-width="3"/>
+  <rect x="40" y="72" width="386" height="44" rx="10" fill="#7F77DD"/>
+  <text x="233" y="100" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#FAF9F4" text-anchor="middle">STATEFUL COLLABORATION (AGATEON)</text>
+
+  <rect x="64" y="136" width="338" height="72" rx="10" fill="#1A1A18"/>
+  <text x="233" y="166" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#FAF9F4" text-anchor="middle">Local SQLite WAL Store</text>
+  <text x="233" y="190" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#7F77DD" text-anchor="middle">High-churn UI &amp; session state</text>
+
+  <rect x="64" y="224" width="338" height="72" rx="10" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2"/>
+  <text x="233" y="254" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#1A1A18" text-anchor="middle">Desktop &amp; Mobile Inbox</text>
+  <text x="233" y="278" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#1A1A18" text-anchor="middle">Approve · Bounded Apply · CAS Undo</text>
+
+  <rect x="64" y="312" width="338" height="72" rx="10" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2"/>
+  <text x="233" y="342" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#1A1A18" text-anchor="middle">Project-Scoped Continuity</text>
+  <text x="233" y="366" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#1A1A18" text-anchor="middle">Cross-harness memory · 0 cross-project leak</text>
+
+  <rect x="64" y="404" width="338" height="60" rx="10" fill="#7F77DD"/>
+  <text x="233" y="439" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="800" fill="#FAF9F4" text-anchor="middle">Role: Propose &amp; Coordinate</text>
+
+  <!-- Center Arrow -->
+  <line x1="432" y1="280" x2="466" y2="280" stroke="#D85A30" stroke-width="5"/>
+  <polygon points="462,270 478,280 462,290" fill="#D85A30"/>
+
+  <!-- Right Column: Zero-Daemon Verification Plane -->
+  <rect x="484" y="72" width="376" height="416" rx="14" fill="#FAF9F4" stroke="#1D9E75" stroke-width="3"/>
+  <rect x="484" y="72" width="376" height="44" rx="10" fill="#1D9E75"/>
+  <text x="672" y="100" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#FAF9F4" text-anchor="middle">ZERO-DAEMON VERIFICATION (FORGE)</text>
+
+  <rect x="508" y="136" width="328" height="72" rx="10" fill="#1A1A18"/>
+  <text x="672" y="166" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#FAF9F4" text-anchor="middle">Git Files &amp; Ref CAS Only</text>
+  <text x="672" y="190" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#1D9E75" text-anchor="middle">No daemon · Air-gap &amp; CI native</text>
+
+  <rect x="508" y="224" width="328" height="72" rx="10" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2"/>
+  <text x="672" y="254" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#1A1A18" text-anchor="middle">Objective Repo Gates</text>
+  <text x="672" y="278" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#1A1A18" text-anchor="middle">Exit codes · Warning gates · SHA receipts</text>
+
+  <rect x="508" y="312" width="328" height="72" rx="10" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2"/>
+  <text x="672" y="342" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#1A1A18" text-anchor="middle">Split-Privilege Delivery</text>
+  <text x="672" y="366" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#1A1A18" text-anchor="middle">Read-only seal -&gt; Default-branch CAS push</text>
+
+  <rect x="508" y="404" width="328" height="60" rx="10" fill="#1D9E75"/>
+  <text x="672" y="439" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="800" fill="#FAF9F4" text-anchor="middle">Role: Verify &amp; Seal Commits</text>
+</svg>

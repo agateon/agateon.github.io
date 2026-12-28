@@ -9,6 +9,8 @@ tags:
   - engineering-practices
 ---
 
+> **Architecture update (Dec 2026):** This post was written during the early `agateon-legacy` (`v0.64.0`) single-repo phase. The zero-daemon Git-native verification protocol now lives in [**Agateon Forge**](https://agateon.com/forge) ([`agateon/forge`](https://github.com/agateon/forge), MIT), while [**Agateon**](https://agateon.com/product) has evolved into a local-first multi-agent collaboration control plane (private development). See [*Why We Split Our Agent Stack in Two*](/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane) for the current architecture and install commands.
+
 # No agent grades its own homework
 
 Ask the agent that just fixed the bug whether it's really fixed, and it will say: "Fixed and verified — I double-checked." That sentence carries zero information: the thing doing the checking is the same brain, inside the same context, wearing the same misunderstanding of the spec. This post is about why that's structural rather than an attitude problem, how we stopped depending on it, and the three questions that find every place your own agent loop quietly does the same thing.

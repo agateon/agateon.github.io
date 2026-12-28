@@ -9,6 +9,8 @@ tags:
   - automation
 ---
 
+> **Architecture update (Dec 2026):** This post was written during the early `agateon-legacy` (`v0.64.0`) single-repo phase. The zero-daemon Git-native verification protocol now lives in [**Agateon Forge**](https://agateon.com/forge) ([`agateon/forge`](https://github.com/agateon/forge), MIT), while [**Agateon**](https://agateon.com/product) has evolved into a local-first multi-agent collaboration control plane (private development). See [*Why We Split Our Agent Stack in Two*](/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane) for the current architecture and install commands.
+
 You hired an agent to do the work. Now you spend the day watching it work — not because it needs you, but because you don't dare look away. That vigilance is a tax, and most agent setups levy it at one hundred percent.
 
 By *gate* I mean any check that a phase of work must pass before it counts as done — no gate, no progress. This post is not about whether gates make work correct; the previous one covered that. It is about what a working gate buys on top of correctness: the ability to stop watching.

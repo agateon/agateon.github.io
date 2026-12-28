@@ -13,6 +13,8 @@ tags:
 
 ![Cover: a five-rung staircase of evidence. The bottom rung, dashed and coral, is fed by a dashed line from an agent node and shows a question mark — 'self-report'. Higher rungs are solid, rising to a green checkmark on the top rung — 'independent'. Title reads "Is it done, or does it just look done?"](./images/cover.svg)
 
+> **Architecture update (Dec 2026):** This post was written during the early `agateon-legacy` (`v0.64.0`) single-repo phase. The zero-daemon Git-native verification protocol now lives in [**Agateon Forge**](https://agateon.com/forge) ([`agateon/forge`](https://github.com/agateon/forge), MIT), while [**Agateon**](https://agateon.com/product) has evolved into a local-first multi-agent collaboration control plane (private development). See [*Why We Split Our Agent Stack in Two*](/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane) for the current architecture and install commands.
+
 Our previous post was a postmortem about a safety net that depended on the agent being honest — and wasn't. The retry counter, a field the agent was supposed to fill, sat empty across four real failures, so the net never fired. This post is the general version of that lesson: a ladder of evidence for deciding when agent work is actually done, and a checklist for catching the self-reports hiding in your own gates.
 
 By *gate* I mean any check that a phase of work must pass before it counts as done — no gate, no progress. The safety net from the postmortem was a gate that read the retry counter; the question this post answers is how to tell a gate that reads real evidence from a gate that reads the agent's own story.

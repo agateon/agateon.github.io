@@ -12,6 +12,8 @@ tags:
 
 ![封面：一排 gate 检查点，前两个绿灯通过，第三个标着问号、由一条标注“自我报告”的虚线接入，下方是文章标题](./images/cover.svg)
 
+> **架构演进说明（2026 年 12 月）：** 本文写于早期的 `agateon-legacy`（`v0.64.0`）单仓阶段。原有的无常驻进程 Git 原生验证协议现已独立演进为开源项目 [**Agateon Forge**](https://agateon.com/zh/forge)（[`agateon/forge`](https://github.com/agateon/forge)，MIT），而 [**Agateon**](https://agateon.com/zh/product) 已演进为本地优先的多 Agent 协作控制面（私有开发阶段）。最新架构分工与安装方式见[《为什么我们把 Agent 架构拆成两半》](/zh/blog/20261228/post-02-why-we-split-agateon-into-forge-and-control-plane)。
+
 Agateon 是一套让 AI agent 承担软件工程工作的协议，核心原则只有一条：不信 agent 的自我陈述，只信客观验证。每个 phase——需求、设计、实现、测试、发布——都得过一道 gate（阶段收尾前必过的一道检查）才算完成。没有 gate，就不许往前走。前提就这么简单。
 
 几天前，一次例行审计在我们自己的 gate 里挖出一个洞。不是逻辑 bug，是*设计*上的洞——机制一丝不苟地干着分派给它的事，问题恰恰出在这儿。下面讲清楚：出了什么事，我们怎么发现的，又是怎么修的。
