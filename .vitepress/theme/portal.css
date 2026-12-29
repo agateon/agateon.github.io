@@ -1505,15 +1505,15 @@ html[lang="zh-CN"] .ag-section h2 {
 
 .ag-hero-v2-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 52px;
   align-items: center;
 }
 
 .ag-hero-v2-left h1 {
   margin: 0 0 22px;
   font-family: var(--ag-font-display);
-  font-size: clamp(36px, 4.3vw, 58px);
+  font-size: clamp(32px, 3.4vw, 46px);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.032em;
@@ -1540,10 +1540,51 @@ html[lang="zh-CN"] .ag-section h2 {
   color: var(--ag-ink-2);
 }
 
+
+.ag-hero-v2 .ag-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ag-hero-v2 .ag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font: 500 14px/1 var(--ag-font-body);
+  text-decoration: none;
+  transition: transform 0.2s var(--ag-ease), opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ag-hero-v2 .ag-btn-primary {
+  background: var(--ag-ink);
+  color: var(--ag-paper);
+  border: 1px solid transparent;
+}
+
+.ag-hero-v2 .ag-btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.ag-hero-v2 .ag-btn-ghost {
+  background: transparent;
+  color: var(--ag-ink);
+  border: 1px solid var(--ag-rule-strong);
+}
+
+.ag-hero-v2 .ag-btn-ghost:hover {
+  background: var(--ag-surface-subtle);
+  border-color: var(--ag-ink-2);
+}
+
 /* Stage: Foreground Open-Domain Workspace + Tucked Forge Chip */
 .ag-hero-v2-stage {
   position: relative;
-  padding-bottom: 44px;
+  padding-bottom: 86px;
 }
 
 .ag-workspace {
