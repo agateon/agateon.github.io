@@ -3,7 +3,7 @@
 `site/` 是 Agateon 的产品 Web 层（VitePress 站点：首页 + 博客），**在协议 gate 治理之外**。
 本文档只讲 site 的维护；协议开发见根 `AGENTS.md` 与 `agate/AGENTS.md`。
 
-> **文档结构**：site 的开发者文档**全部在 `guides/`**——本文件（机械流程）+ `BLOG-STANDARDS.md`（质量标准）是**接任务先读**；
+> **文档结构**：site 的开发者文档**全部在 `guides/`**——`MAINTENANCE-WORKFLOW.md`（合头分尾长期维护流）+ 本文件（机械流程）+ `BLOG-STANDARDS.md`（质量标准）是**接任务先读**；
 > 操作手册（dev.to 发布等）同目录，**总索引见 [`README.md`](README.md)**。
 
 ## 核心原则
@@ -12,13 +12,10 @@
 - **唯一硬校验 = `npm run build` 通过**。构建失败：PR 上 `site-build` 检查变红（informational），合并到 main 后 `deploy-pages.yml` 构建不过就不部署（线上保持上一版）。
 - **main 分支受保护，不能直推**——"轻量"≠"绕过 PR"，而是"不跑全量 CI、不被无关测试卡死"。site 改动被 `detect-docs-only` 判定为 docs-only，required 的 pytest/shellcheck 秒级 fast-pass。
 
-## 改动分级
+## 改动分级（已统一至 `MAINTENANCE-WORKFLOW.md`）
 
-| 层 | 改什么 | 流程 |
-|----|--------|------|
-| L0 内容小改 | 文案 / typo / 链接 / 日期 / 博客文章 | 直接改 → commit（`docs:` 前缀）→ git-to-pr → git-to-main |
-| L1 内容新增 | 新博客文章 / 新页面 | 写稿 → 本地 `npm run dev` 预览 → commit → PR → 轻 review（图片路径 / mermaid / frontmatter / 链接）→ 合并 |
-| L2 站点工程 | config.mts / 主题 / 插件 / 依赖 / 构建 | 声明性→同 L0；行为逻辑 / 机制交叉（i18n、构建管线、新插件）→ 按 ADR-005 走 Agateon（至少裁剪版） |
+- **官网演进流（流 A）**：统一采用 **L1 内容与信息同步 / L2 模块与体验升级 / L3 视觉主题与风格演进** 三级轨道，均走独立分支与 PR，具体验收标准见 [`MAINTENANCE-WORKFLOW.md`](MAINTENANCE-WORKFLOW.md) §3。
+- **博客生产流（流 B）**：所有新博客均走独立分支、`BLOG-STANDARDS.md §7` 独立盲审硬门禁、PR 合并与 `dev.to` 同步，见 [`MAINTENANCE-WORKFLOW.md`](MAINTENANCE-WORKFLOW.md) §4。
 
 ## 品牌资产同步
 
@@ -66,14 +63,14 @@ npm run build    # 产物在 site/.vitepress/dist/，CI 与部署都以此为准
    ```
 
 3. **无需手工登记**：索引、sidebar、主页「最新文章」全部由 `site/.vitepress/posts.ts` 自动扫描生成，发博客不用改 `blog/index.md` 或 `config.mts`。
-4. **生成中文版（可选但推荐）**：`bash -lc 'cd site && node scripts/i18n-translate.mjs'`——用 Gemini 免费档（`GOOGLE_API_KEY_FREE`，限速 15 RPM、上限 40 次/run、远低于 500 RPD）自动翻译成 `site/zh/`（文章 + 首页 + 配图 SVG/PNG 中文化），只处理过期/缺失的；`--all` 强制全量。引擎配置见 `site/scripts/i18n-translate.mjs` 头部注释。
-5. **本地验证（必做）**：`cd site && npm run build`。重点检查：
+4. **中文版与配图**：正文必须按 `BLOG-STANDARDS.md §9` 人工原生重写（禁止机翻）；`i18n-translate.mjs` 仅做存在性检查与配图短标签/索引处理，绝不生成或覆盖中文正文。新文章在 frontmatter 下方须显式包含 `# H1` 标题。
+5. **本地验证（必做）**：运行 `npm run build`，启动 `npx vitepress preview --host 127.0.0.1 --port 4173` 后执行 `PORTAL_ORIGIN=http://127.0.0.1:4173 node scripts/verify-blog.mjs`（官网改动运行 `verify-portal.mjs`）。重点检查：
    - 新页面出现在 `site/.vitepress/dist/blog/YYYYMMDD/post-XX-slug.html`（英文）与 `site/.vitepress/dist/zh/blog/YYYYMMDD/post-XX-slug.html`（中文，若跑了第 4 步）
    - mermaid 块没报语法错（build 有 warning 也要看）
    - 图片路径解析（dist 里能找到图片：>4KB 的是独立文件，<4KB 内联成 data URI，都正常）
 6. **提交**：commit（`docs:` 前缀）→ `/home/kity/bin/git-to-pr` → `/home/kity/bin/git-to-main` → 合并后自动部署。
 7. **cross-post（合并后）**：
-   - dev.to：一条命令搞定——`bash -lc 'cd site && DEV_TO_API_KEY=... node scripts/crosspost-devto.mjs post-XX-slug'`（`--dry-run` 预览 body，`--update <id>` 更新已发布文章；缺失的英文 PNG 会自动从 SVG 渲染并 commit+push）。**详细实测步骤、已失效的端点、UA 坑、验证清单见 [`devto-crosspost-playbook.md`](devto-crosspost-playbook.md)**——一句话版：图用 GitHub raw PNG URL（新版 dev.to 已移除 `POST /api/image_uploads`）、POST 必须带浏览器 User-Agent（否则 403）、tag 用 `ai, llm, opensource, discuss`。需要 dev.to API key（Settings → Extensions → API Keys；本机存在 `~/.bashrc` 的 `DEV_TO_API_KEY`，取用须 `bash -lc`）。⚠ 脚本走 `site/scripts/http.mjs`（curl 封装）而非 Node fetch：本机有 `HTTPS_PROXY`，undici fetch 不走代理会超时（UND_ERR_CONNECT_TIMEOUT）。
+   - dev.to：先用 `rsvg-convert` 预渲染 EN 版 PNG 并随文章 PR 合入 `main`（避免脚本触发 headless Chrome 挂起），确认已设置 `DEV_TO_API_KEY` 且当日未发过其他 cross-post 后，执行 `node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --no-push`（`--dry-run` 预览 body，`--update <id>` 更新已发布文章）。**详细实测步骤、已失效的端点、UA 坑、验证清单见 [`devto-crosspost-playbook.md`](devto-crosspost-playbook.md)**——一句话版：图用 GitHub raw PNG URL（新版 dev.to 已移除 `POST /api/image_uploads`）、POST 必须带浏览器 User-Agent（否则 403）、tag 用 `ai, llm, opensource, discuss`。需要 dev.to API key（Settings → Extensions → API Keys；本机存在 `~/.bashrc` 的 `DEV_TO_API_KEY`，取用须 `bash -lc`）。⚠ 脚本走 `site/scripts/http.mjs`（curl 封装）而非 Node fetch：本机有 `HTTPS_PROXY`，undici fetch 不走代理会超时（UND_ERR_CONNECT_TIMEOUT）。
    - HN：普通链接提交（不加 Show HN），title 用文章标题，url 用 dev.to 链接。
    - 微信群：短文案（见 2026-08 的版本 A/B/C 模板思路，痛点开场 + 求讨论）。
 

@@ -28,10 +28,11 @@
 | post-11 (10-09) | The switches in your agent workflow that nobody reads | 配置有效性层（校验≠消费：三步审计法、四类命中判据、口径决定答案） |
 | post-12 (11-04) | When is the review done? A stopping rule for LLM review loops | 停止判据层（采样器≠校验器：缺陷分两类、按类别定停止、升级条款） |
 | post-13 (11-23) | Where does your agent actually spend its time? | 效率实测层（三条直觉被推翻：上下文非瓶颈、工具非大头、派发弱相关；share-first 规则） |
-| post-14 (12-27) | Candidate PR Code Should Never Touch Your Write Token: Split-Privilege CI for Autonomous Agents | CI 权限边界与交付安全层（只读 seal + 独立 writeback CAS） |
-| post-15 (12-28) | Context Compaction Without Amnesia: Preserving Hard Constraints and Evidence Anchors in Long Agent Sessions | 长程会话记忆保真与压缩护栏层（双桶压缩 + 确定性保真校验） |
-| post-16 (12-28) | Why We Split Our Agent Architecture in Two: Stateless Verification Protocol vs. Stateful Control Plane | 架构演进与状态存储选型层（无常驻协议 Forge vs. 有状态控制面） |
-| post-17 (12-29) | Exit Code 0 Isn't Green: Adding Warning Gates and High-Impact Invariants to AI Coding Pipelines | 静默退化检测与回归防线层（ANSI 剥离告警门禁 + 14 类高影响面不变式） |
+| post-14 (12-13) | A pinned Git commit is not a pinned installation | 供应链与可复现安装层（固定 commit ≠ 固定依赖安装） |
+| post-15 (12-27) | Never Let Candidate Code Touch a Write Token: Split-Privilege CI for Autonomous Agents | CI 权限边界与交付安全层（只读 seal + 独立 writeback CAS） |
+| post-16 (12-28) | Context Compaction Without Amnesia: Preserving Hard Constraints Across Long Agent Runs | 长程会话记忆保真与压缩护栏层（双桶压缩 + 确定性保真校验） |
+| post-17 (12-28) | Why We Split Our Agent Stack in Two: Zero-Daemon Verification vs. Stateful Collaboration | 架构演进与状态存储选型层（无常驻协议 Forge vs. 有状态控制面） |
+| post-18 (12-29) | Exit Code 0 Isn't Green: Adding Warning Gates and High-Impact Invariants to AI Coding Pipelines | 静默退化检测与回归防线层（ANSI 剥离告警门禁 + 14 类高影响面不变式） |
 
 ## post-04（已发布 2026-08-30，本节留档）
 
@@ -216,14 +217,14 @@
    - **与已发篇分工**：post-07 讲"不埋点=没发生"（要不要量），post-13 讲"量出来和直觉相反"（量出来是什么）；post-12 讲评审何时停（判据），本篇讲成本花在哪（效率）。
    - **需核实（写稿前事实批）**：三条数字定稿当天重跑（会话日志计数只增不减）；工具占比两口径的算法差异写清；`agate-summary.py` 当前是否已报 token/步数。
 
-7c. **【正式选题·2026-11-23 用户确认，post-13 之后】多轮不如并行：评审批次的预算该花在哪（post-15）**
+7c. **【待排期·原 2026-11-23 候选】多轮不如并行：评审批次的预算该花在哪**
    - **来源**：外部论文 [arXiv:2603.16244《More Rounds, More Noise》](https://arxiv.org/abs/2603.16244)（2026-03-17，已独立核实 arXiv 官方页）+ 本仓已有"专家组并行评审"机制（`agate/role-system.md:177`）但**从未测量其 vs 串行的效果**。
    - **核心论点**：① 多轮评审**系统性变差**而非仅边际递减：单轮 F1 0.376 vs 多轮 0.303/0.293/0.263（全部 p<0.001）；② 机制 1 **假阳性压力**（第一轮挑完真错误后第二轮制造发现：1 新真阳换 9 新假阳；仅 15/30 产物第二轮有新真阳）；③ 机制 2 **Review Target Drift**（给了问答记录后，评审从审产物漂移到审对话）；④ **并行优于串行**：3 份独立并行多数投票 F1 = 0.393，反超单轮（p<0.001）。
    - **§1.1 四问**：读者=用多轮 LLM 评审的团队；痛点=第三轮还能挑出问题但可能只是噪声；行为改变=把预算从"再来一轮"改为"再开一路"；脱离 Agateon 成立（纯方法论）。
    - **诚实边界**：论文为单模型（Opus 4.6）、韩语、注入错误；**我们自己的评审记录无假阳性统计**，无法验证其核心机制——必须写明"我们只引外部证据，未自证"。
    - **与 post-12 分工**：post-12 讲"何时停"（按类别定停止），本篇讲"停之前那次评审该怎么花预算"（并行 vs 串行）。
 
-7d. **【正式选题·2026-11-04 用户确认，顺延至 post-14】承载测试：证明你的 harness 里那一层不是摆设（post-14）**
+7d. **【待排期·原 2026-11-04 候选】承载测试：证明你的 harness 里那一层不是摆设**
    - **来源**：外部前沿（Anthropic harness 设计、LangChain 只优化 harness 把 Terminal Bench 2.0 从 30 名提到 5 名）+ 本仓评估报告 + 两位独立判断（编辑视角 / 领域专家）。
    - **§1.1 四问**：
      1. **读者是谁**：已经在搭 agent harness 的团队（有验证循环、有评审、有 gate，但说不清哪层在出力）。
