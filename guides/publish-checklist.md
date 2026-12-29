@@ -8,13 +8,12 @@
 
 ## A. 写稿与配图
 
-- [ ] 1. 建目录 `site/blog/YYYYMMDD/post-XX-slug.md`（`YYYYMMDD`=发布日期，`XX`=当日序号）
-- [ ] 2. frontmatter 四件套齐全：`title` / `date`（=目录日期）/ `description` / `tags`（3-4 个），正文首行显式包含 `# H1` 标题
+- [ ] 1. 建目录 `blog/YYYYMMDD/post-XX-slug.md`（`YYYYMMDD`=发布日期，`XX`=当日序号）
+- [ ] 2. frontmatter 四件套齐全：`title` / `date`（=目录日期）/ `description` / `tags`（3-4 个），推荐显式填写 `pillar`（`product | architecture | protocol | engineering`），正文首行显式包含 `# H1` 标题
 - [ ] 3. 开头 hook ≤3 句；长文（>800 词）有 TL;DR
 - [ ] 4. 关键概念一图一意：封面（1200×630，必须）+ 正文插图（~900×520）/ mermaid；EN 版 PNG 须用 `rsvg-convert` 预渲染并随 PR 一并入库
-- [ ] 5. 每张图过了 vision OCR 质检（文字完整、无错字、无溢出、色板内）：
-  `python3 ~/.dsh/skills/vision-engine/scripts/vision-analyze.py -i <png> -r ocr -f text`
-- [ ] 6. 每个外链 / 内链实测存在（`curl -s -o /dev/null -w "%{http_code}" -L <url>` → 200；内链对应文件存在）
+- [ ] 5. 每张图过了视觉与文字 OCR 质检（文字完整、无错字、无溢出、符合 `DESIGN.md` 色板、400px 宽仍可读）
+- [ ] 6. 每个外链 / 内链实测存在（外链 HTTP 200；内链对应文件存在）
 
 ## B. 本地与评审
 
@@ -22,10 +21,9 @@
 - [ ] 8. 术语首现必解释（gate / rung / BDD 等，对齐同系列文章的措辞）
 - [ ] 9. 风格自检：诚实、无营销腔、主动暴露局限（对照 BLOG-STANDARDS §2）+
        **voice pass**（§2.1 活人感硬规则：警句 ≤2、节奏起伏、第一人称现场、列表克制）
-- [ ] 10. 中文版：**zh 正文人工重写**（§9——i18n 脚本已不机翻正文，只处理配图与索引：
-       `bash -lc 'node scripts/i18n-translate.mjs'`），zh 配图文案人工过词感
+- [ ] 10. 中文版：**zh 正文人工重写**到 `zh/blog/YYYYMMDD/post-XX-slug.md`（§9——i18n 脚本不机翻正文，仅运行 `node scripts/i18n-translate.mjs` 处理配图短标签与检查），zh 配图文案人工过词感
 - [ ] 11. 中文版 build 通过（`zh/` 页面产出、`html lang="zh-CN"`）+
-       zh 重写稿按 §9.2 自查（无翻译腔、数字与 EN 一致、站内链接指 /zh/blog/）
+       zh 重写稿按 §9.2 自查（无翻译腔、数字与 EN 一致、站内链接指 `/zh/blog/`）
 
 ## C. 评审 gate（硬 gate）
 
@@ -34,7 +32,7 @@
 
 ## D. 上线
 
-- [ ] 13. `git add site/` → `/home/kity/bin/git-to-pr -m "docs(site): ..."` → `/home/kity/bin/git-to-main`
+- [ ] 13. 独立分支提交（`docs(blog): ...`）→ 开 PR → 等 CI（含 `verify-blog.mjs`）绿灯并确认后合并到 `main`
 - [ ] 14. 线上验证：en 与 zh 页面 URL 均 HTTP 200 且标题/关键内容正确
 
 ## E. cross-post（合并后，可选但流程默认做）

@@ -30,7 +30,7 @@
 
 ## 3. 下游流 A：官网有序演进流（分尾）
 
-官网不应长期停留在原地，也不能只靠零敲碎打改关键词。按影响面将官网迭代统一分为 **L1 / L2 / L3 三级轨道**（取代原 `CONTRIBUTING.md` 中的旧分层）：
+官网不应长期停留在原地，也不能只靠零敲碎打改关键词。按影响面将官网迭代统一分为 **L1 / L2 / L3 三级轨道**：
 
 | 级别 | 关注维度 | 典型改动 | 触发条件与前置要求 |
 | :--- | :--- | :--- | :--- |
@@ -40,12 +40,15 @@
 
 ### 流 A 执行、验收与回滚标准
 
-1. **分支与开发**：从最新 `origin/main` 切出独立分支（`site/l1-...`、`site/l2-...`、`site/l3-...`），同步完成 EN + ZH 双语页面与组件改造；结构变更时同步更新 `scripts/verify-portal.mjs`。
+1. **分支与开发**：从最新 `origin/main` 切出独立分支（`site/l1-...`、`site/l2-...`、`site/l3-...`），同步完成 EN + ZH 双语页面与组件改造；结构变更时同步更新 `scripts/verify-portal.mjs`。若改动涉及设计系统 token 或组件规范，须同步更新根目录 `DESIGN.md` 与 `guides/SITE-ARCHITECTURE.md`。
 2. **自动化校验**：
    - 运行 `npm run build` 验证零构建错误。
    - 启动本地预览 `npx vitepress preview --host 127.0.0.1 --port 4173`，随后运行 `PORTAL_ORIGIN=http://127.0.0.1:4173 node scripts/verify-portal.mjs`。
+   - 若改动了根目录 `DESIGN.md`，运行 `npx -y -p @google/design.md designmd lint DESIGN.md` 确认 `0 errors, 0 warnings`。
    - 检查非 `blog/` / `zh/blog/` / `guides/` 路径中未引入易漂移的补丁版本号。
-3. **L2/L3 真实浏览器视觉验收**：在无头浏览器中渲染改前基线与改后关键页 PNG（桌面浅色 + 桌面深色 `1440×900`、移动端 `390×844`），人工肉眼核验：首屏呼吸感、视觉层级、零横向溢出、零控制台报错、中英文排版与折行自然、无悬浮层遮挡。
+3. **L2/L3 真实浏览器视觉验收（强制下载截图核查）**：
+   - **禁止只看 CI 绿灯盲合**。合并前必须下载并逐张肉眼核对 Playwright CI 产出的真实渲染截图（`portal-browser-evidence` 与 `blog-browser-evidence`，覆盖桌面浅色 + 桌面深色 `1440×900` 及移动端 `390×844`）。
+   - 重点核验：首屏呼吸感、双主题 Logo 04 对比度、四栏页脚完整性、亮色窗影与暗色纹理质感、博客索引与文章 TOC 宽度/滚动、零横向溢出、零控制台报错、中英文排版折行自然。
 4. **PR 合并与回滚**：开具独立 PR 并附改动摘要与截图核验结果（**拍板点 ②**），确认后合并并核查 GitHub Pages 部署绿灯与线上路由 HTTP 200。若线上出现回归，直接通过新 PR `git revert` 该独立合并提交完成秒级回滚。
 
 ## 4. 下游流 B：博客内容生产与分发流（分尾）
@@ -59,8 +62,8 @@
 
 ### 流 B 执行与验收步骤
 
-1. **分支与写作**：从最新 `origin/main` 切出独立分支（`blog/<yyyymmdd>-<slug>`），核实可公开代码/实测/外部引用，完成 EN 母稿与原生中文重写稿（`BLOG-STANDARDS.md §9`）。**所有新文章**在 frontmatter 下方显式保留 `# H1` 标题（满足 `verify-blog.mjs` 对 `.vp-doc h1` 的检查）。
-2. **配图与 PNG 预渲染**：制作严格 5 色品牌 SVG 配图（封面 1200×630 + 正文插图 ~900×520），并使用 `rsvg-convert` 预渲染 EN 版 PNG 随同一 PR 入库（避免后续 `crosspost-devto.mjs` 触发 headless Chrome 挂起）。
+1. **分支与写作**：从最新 `origin/main` 切出独立分支（`blog/<yyyymmdd>-<slug>`），核实可公开代码/实测/外部引用，完成 EN 母稿与原生中文重写稿（`BLOG-STANDARDS.md §9`）。**所有新文章**在 frontmatter 下方显式保留 `# H1` 标题（满足 `verify-blog.mjs` 对 `.vp-doc h1` 的检查），并推荐声明 `pillar`。
+2. **配图与 PNG 预渲染**：制作符合 `DESIGN.md` 规范色板的几何矢量 SVG 配图（封面 1200×630 + 正文插图 ~900×520），并使用 `rsvg-convert` 预渲染 EN 版 PNG 随同一 PR 入库（避免后续 `crosspost-devto.mjs` 触发 headless Chrome 挂起）。
 3. **独立盲审硬门禁（`BLOG-STANDARDS.md §7`）**：由无写作上下文的独立评审逐项核查读者收益（`§1.1`）、支柱与品牌认知（`§1.2`）、活人感（`§2.1`）、事实与链接、配图可读性及中文去翻译腔，未 PASS 不得合并。
 4. **本地构建与脚本验证**：运行 `npm run build`，启动 `npx vitepress preview --host 127.0.0.1 --port 4173`，执行 `PORTAL_ORIGIN=http://127.0.0.1:4173 node scripts/verify-blog.mjs`。
 5. **PR 合并上线（拍板点 ②）**：开具独立 PR，等待 CI 绿灯与确认后合并，核查 GitHub Pages 线上 EN/ZH 路由均返回 HTTP 200。
@@ -75,4 +78,4 @@
 | :--- | :--- | :--- |
 | **拍板点 ①（必经）** | 上游巡检提案完成后 | 决定本轮官网是否迭代及等级（无/L1/L2/L3）；决定博客是否发布及选定哪篇 |
 | **L3 方向确认（仅 L3 触发）** | L3 视觉大改版正式编码前 | 对照基线截图确认视觉主题、交互原型方向与改动范围 |
-| **拍板点 ②（必经）** | 各自下游 PR 绿灯后 | 审阅改动摘要与验收结果，确认合并上线 |
+| **拍板点 ②（必经）** | 各自下游 PR 绿灯且截图核查后 | 审阅改动摘要与验收结果，确认合并上线 |

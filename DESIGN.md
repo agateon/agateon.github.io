@@ -20,7 +20,7 @@ colors:
     cta-bg-hover: "#FFFFFF"
     error: "#F87171"
   light:
-    canvas: "#F5F3EE"
+    canvas: "#FAF8F4"
     surface: "#FFFFFF"
     surface-elevated: "#FAF9F6"
     surface-subtle: "#EFECE4"
@@ -35,55 +35,55 @@ colors:
 
 typography:
   headline-display:
-    fontFamily: "'Space Grotesk Local', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+    fontFamily: "'Space Grotesk', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
     fontSize: 56px
     fontWeight: "600"
     lineHeight: "1.1"
     letterSpacing: -0.03em
   headline-lg:
-    fontFamily: "'Space Grotesk Local', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+    fontFamily: "'Space Grotesk', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
     fontSize: 38px
     fontWeight: "600"
     lineHeight: "1.18"
     letterSpacing: -0.025em
   headline-editorial:
-    fontFamily: "'Source Serif 4 Local', 'Songti SC', 'Noto Serif SC', Georgia, serif"
+    fontFamily: "'Source Serif 4', 'Songti SC', 'Noto Serif SC', Georgia, serif"
     fontSize: 40px
     fontWeight: "600"
     lineHeight: "1.22"
     letterSpacing: -0.02em
   headline-md:
-    fontFamily: "'Space Grotesk Local', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontFamily: "'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', sans-serif"
     fontSize: 22px
     fontWeight: "600"
     lineHeight: "1.32"
     letterSpacing: -0.015em
   body-lg:
-    fontFamily: "'IBM Plex Sans Local', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+    fontFamily: "'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
     fontSize: 18px
     fontWeight: "400"
     lineHeight: "1.68"
     letterSpacing: 0em
   body-md:
-    fontFamily: "'IBM Plex Sans Local', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+    fontFamily: "'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
     fontSize: 16px
     fontWeight: "400"
     lineHeight: "1.72"
     letterSpacing: 0em
   body-sm:
-    fontFamily: "'IBM Plex Sans Local', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontFamily: "'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif"
     fontSize: 14px
     fontWeight: "400"
     lineHeight: "1.58"
     letterSpacing: 0em
   label-md:
-    fontFamily: "'IBM Plex Sans Local', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontFamily: "'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif"
     fontSize: 13px
     fontWeight: "500"
     lineHeight: "1.4"
     letterSpacing: 0.02em
   mono-md:
-    fontFamily: "'JetBrains Mono Local', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
+    fontFamily: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
     fontSize: 13px
     fontWeight: "500"
     lineHeight: "1.55"
@@ -226,48 +226,49 @@ Emerald-jade (`#34D399` in dark, `#0F7653` in light) is treated like a **preciou
 All color pairings must maintain WCAG AA contrast (`>= 4.5:1` for body text and UI labels, `>= 3:1` for large display headlines and geometric marks).
 
 - **Obsidian Agate (Dark Mode)**
-  - `canvas` (`#070A08`): Deep obsidian base with subtle mineral-banded agate edge framing on hero surfaces.
+  - `canvas` (`#070A08`): Deep obsidian base with subtle mineral-banded agate edge framing (`agate-tl.webp` / `agate-br.webp`) across pages.
   - `surface` (`#101512`) and `surface-elevated` (`#151C18`): Layered architectural panels separated by `1px` hairlines (`rgba(243, 246, 244, 0.10)`) and a restrained top specular emerald rim on primary workbenches.
   - `ink` (`#F3F6F4`) on `canvas`: `18.3:1` contrast. `ink-secondary` (`#9CA6A0`) on `surface`: `7.4:1` contrast.
   - `cta-bg` (`#F3F4F2`) with `cta-ink` (`#0C100E`): `17.5:1` contrast.
   - `accent` (`#34D399`) on `accent-surface` (`#0F2920`): `8.1:1` contrast.
 - **Sunlit Alabaster (Light Mode)**
-  - `canvas` (`#F5F3EE`): Warm alabaster plaster paper, accented on hero canvases by soft diagonal daylight shadow rather than heavy gradients.
+  - `canvas` (`#FAF8F4`): Luminous warm alabaster paper, accented by a soft architectural diagonal window-shadow texture (`window-light.svg`) rather than muddy gray gradients.
   - `surface` (`#FFFFFF`) and `surface-subtle` (`#EFECE4`): Crisp paper cards and warm linen constraint strips separated by `1px` hairlines (`rgba(20, 23, 21, 0.10)`).
-  - `ink` (`#141715`) on `canvas`: `16.2:1` contrast. `ink-secondary` (`#525854`) on `surface`: `7.1:1` contrast.
+  - `ink` (`#141715`) on `canvas`: `17.0:1` contrast. `ink-secondary` (`#525854`) on `surface`: `7.1:1` contrast.
   - `cta-bg` (`#141715`) with `cta-ink` (`#FAF9F6`): `16.9:1` contrast.
   - `accent` (`#0F7653`) on `accent-surface` (`#E6F4EE`): `5.2:1` contrast.
 - **Brand Mark (Logo 04) Dual-Theme Contrast Rule**
   - On dark surfaces (`#070A08` / `#101512`), render the dark-bg SVG variant (`#F3F6F4` folded `A` body and wordmark + `#34D399` emerald wedge).
-  - On light surfaces (`#F5F3EE` / `#FFFFFF`), render the light-bg SVG variant (`#111613` folded `A` body and wordmark + `#0F7653` emerald wedge).
+  - On light surfaces (`#FAF8F4` / `#FFFFFF`), render the light-bg SVG variant (`#111613` folded `A` body and wordmark + `#0F7653` emerald wedge).
   - Never rely on CSS opacity hacks or `filter: invert(1)` to adapt Logo 04 across themes; swap explicit theme-bound SVG assets so the emerald wedge stays color-accurate and razor-sharp in both modes.
 
 ## Typography
 
-Agateon uses a **100% locally self-hosted bilingual typographic system** (zero external Google Fonts or third-party font CDNs). All WOFF2 font subsets are bundled locally inside the site assets and loaded via `@font-face` with `font-display: swap`.
+Agateon uses a **100% locally self-hosted bilingual typographic system** (zero external Google Fonts or third-party font CDNs). All WOFF2 font subsets are bundled locally via `@fontsource/*` packages imported in `.vitepress/theme/index.ts`.
 
-- **Display & UI Headings (`Space Grotesk Local`)**: Geometric precision for Latin headlines, product labels, and numerical titles (`-0.03em` to `-0.015em` tracking). Paired with crisp CJK sans-serif (`PingFang SC`, `Hiragino Sans GB`, `Microsoft YaHei`) at balanced optical weight (`600`, never faux-bold `800+`).
-- **Editorial Blog Headlines (`Source Serif 4 Local` + CJK Songti/Serif)**: Used specifically for long-form blog mastheads and article H1s (`40px`, `1.22` line-height) to create an unmistakable editorial calm distinct from marketing hero pages.
-- **Body & Interface Copy (`IBM Plex Sans Local`)**: Neutral, high-legibility neo-grotesque for English prose and UI metadata (`16px` body, `1.72` line-height for long-form reading; `1.68` for hero copy; CJK body gets `+0.02em` breathing room via `:lang(zh)`).
-- **Technical & Numerical Telemetry (`JetBrains Mono Local`)**: Strictly for CLI commands, hashes, branch leases, dates, reading time, and budget figures with `font-variant-numeric: tabular-nums` (`'tnum' 1, 'zero' 1`) so columns and counters align without horizontal jitter.
+- **Display & UI Headings (`Space Grotesk`)**: Geometric precision for Latin headlines, product labels, and numerical titles (`-0.03em` to `-0.015em` tracking). Paired with crisp CJK sans-serif (`PingFang SC`, `Hiragino Sans GB`, `Microsoft YaHei`) at balanced optical weight (`600`, never faux-bold `800+`).
+- **Editorial Blog Headlines (`Source Serif 4` + CJK Songti/Serif)**: Used specifically for long-form blog mastheads and article H1s (`40px`, `1.22` line-height) to create an unmistakable editorial calm distinct from marketing hero pages.
+- **Body & Interface Copy (`IBM Plex Sans`)**: Neutral, high-legibility neo-grotesque for English prose and UI metadata (`16px` body, `1.72` line-height for long-form reading; `1.68` for hero copy; CJK body gets `+0.02em` breathing room via `:lang(zh)`).
+- **Technical & Numerical Telemetry (`JetBrains Mono`)**: Strictly for CLI commands, hashes, branch leases, dates, reading time, and budget figures with `font-variant-numeric: tabular-nums` (`'tnum' 1, 'zero' 1`) so columns and counters align without horizontal jitter.
 
 ## Layout
 
-- **Max Container Width**: `1200px` centered with `24px` mobile / `40px` desktop horizontal gutters.
+- **Max Container Width**: `1200px` centered (`1160px` on Blog Index, `1280px` on Blog Article shell) with `24px` mobile / `40px` desktop horizontal gutters.
 - **Navigation Bar**: Fixed `64px` height, `1px` bottom hairline, backdrop blur (`12px`). Left: Logo 04 lockup. Right: 5 primary routes (`Agateon / 产品`, `Forge`, `Research / 研究与历史`, `Blog / 博客`, `About / 关于`), native Globe locale dropdown, clean OS-agnostic Search trigger (`搜索` / `Search`), Theme toggle, and GitHub link.
-- **Home Hero Grid**: Asymmetric 2-column split (`5fr` narrative left, `7fr` interactive Delegation Workbench + Forge sibling bar right) with `48px`–`64px` gap; collapses cleanly to single column below `1024px`.
+- **Home Hero Grid**: Asymmetric 2-column split (`5fr` narrative left, `7fr` interactive Delegation Workbench + full-width Forge sibling bar below) with `48px`–`64px` gap; collapses cleanly to single column below `1024px`.
 - **Product 3-Pillar Grid**: Centered `720px` header above a 3-column architectural card row (`1fr 1fr 1fr`, `24px` gap), each card pairing a numbered claim (`01`, `02`, `03`) with a concrete embedded micro-UI specimen.
 - **Blog Index & Article Reading Geometry**:
-  - Remove the forced left navigation sidebar on `/blog/` and `/zh/blog/` so the editorial page breathes.
-  - Index page: Masthead (`JOURNAL & NOTES` + title + 4 pillar filter pills + `RSS`) -> 1 Featured Asymmetric Lead -> De-carded Hairline Archive Ledger (scales cleanly from 18 to 100+ posts).
-  - Article page: Top `2px` emerald reading progress bar, centered `680px` prose measure (`840px` breakout for wide diagrams/tables), and a sticky `200px` right Table of Contents with an emerald active indicator bar.
+  - No forced left navigation sidebar on `/blog/` or `/zh/blog/` so editorial pages breathe.
+  - Index page (`layout: page`, `1160px` max width): Editorial masthead (`JOURNAL & NOTES` + serif title + 4 pillar filter pills + entry counter) -> 50/50 Featured Cover Lead -> 3-column Recent SVG Card Grid -> De-carded Hairline Archive Ledger (scales cleanly from 18 to 100+ posts).
+  - Article page: Top `2px` emerald reading progress bar, `ArticleMeta` header inside `doc-before` above a `760px` prose measure, sticky `296px` right Table of Contents with multi-line wrapping, independent vertical scroll, and emerald active indicator bar, plus `PostNav.vue` prev/next cards at the bottom.
+- **Site Footer**: 4-column architectural footer (`SiteFooter.vue`) with theme-aware Logo 04 lockup, product/resource/community columns, and MIT / copyright baseline.
 
 ## Elevation & Depth
 
 Depth is expressed through **surface luminance stepping, hairline borders, and subtle physical light**—never heavy neon glows or muddy shadows.
 
-- **Dark Mode**: `canvas` (`#070A08`) -> `surface` (`#101512`) -> `surface-elevated` (`#151C18`), bounded by `1px` subtle hairlines. Primary hero workbenches carry a single `1px` top-edge emerald specular highlight and subtle obsidian-agate mineral textures in outer viewport corners.
-- **Light Mode**: `canvas` (`#F5F3EE`) -> `surface` (`#FFFFFF`), bounded by `1px` hairline and a single soft architectural drop shadow (`0 24px 60px -20px rgba(20, 23, 21, 0.10)`). Outer hero space carries a faint diagonal daylight cast (`rgba(20, 23, 21, 0.035)`).
+- **Dark Mode**: `canvas` (`#070A08`) -> `surface` (`#101512`) -> `surface-elevated` (`#151C18`), bounded by `1px` subtle hairlines. Primary hero workbenches carry a single `1px` top-edge emerald specular highlight and subtle obsidian-agate mineral textures (`agate-tl.webp` / `agate-br.webp`) in outer viewport corners.
+- **Light Mode**: `canvas` (`#FAF8F4`) -> `surface` (`#FFFFFF`), bounded by `1px` hairline and a single soft architectural drop shadow (`0 24px 60px -20px rgba(20, 23, 21, 0.10)`). Outer viewport space carries a warm diagonal architectural window-shadow cast (`window-light.svg`).
 - **Dark-Mode SVG Covers**: Never apply `filter: invert(1)` to light-ground `1200x630` architectural SVG blog covers. Frame them inside a soft alabaster-tinted matte plate (`#EFECE4`) with a `1px` dark hairline and `8px` radius so emerald ink strokes stay crisp and faithful.
 
 ## Shapes
@@ -300,13 +301,13 @@ Motion is crisp, physical, and strictly functional—zero floating loops, zero b
 - **Delegation Workbench (Home Hero)**: Two-pane window featuring neutral window controls, breadcrumb + document title, emerald verification badge (`3/3 Constraints Verified` / `已核验 3/3 约束`), left numbered outline (`01`–`04`) with emerald active bar, right locked-constraints strip, `tabular-nums` primary metric + 3-segment `6px` emerald allocation bar, verified checkmarks, and bottom action bar (`Reversible anytime after apply`, `Review changes (3)`, primary `Apply to Workspace`).
 - **Forge Sibling Strip**: Full-width subtle architectural bar anchored below the Home Workbench linking to `Agateon Forge · MIT Open Source` with one-line description and `GitHub ->` link.
 - **Forge Verification Pipeline**: 4 sequential stacked stages (`01 Branch Lease (CAS)` -> `02 Independent Gate` -> `03 Signed Receipt` -> `04 Mainline Advance`) connected by emerald directional arrows, ending with an offline integrity telemetry footer (`0 daemons · 100% offline verifiable`).
-- **Blog Masthead & Archive Ledger**: Uppercase eyebrow (`JOURNAL & NOTES`), editorial serif title, 4 pillar filter pills (`产品与协作`, `架构与验证`, `开源协议`, `工程实践` + `全部`) aligned with `RSS` link, asymmetric featured lead card + hairline-separated archive rows with mono dates, pillar tags, and reading time.
-- **Blog Article TL;DR & TOC**: Emerald `3px` left-border TL;DR callout box at top of article; sticky right-hand TOC with `01 /` numbered items and emerald active vertical indicator; quiet notice strip for legacy archive posts (`agateon-legacy`).
+- **Blog Masthead & Archive Ledger**: Uppercase eyebrow (`JOURNAL & NOTES`), editorial serif title, 4 pillar filter pills (`产品与协作`, `架构与验证`, `开源协议`, `工程实践` + `全部`) aligned with entry count, 50/50 featured cover lead + 3-column recent card grid + hairline-separated archive rows with mono dates, pillar tags, and reading time.
+- **Blog Article Header, TOC & PostNav**: `ArticleMeta` editorial header in `doc-before` with date, reading time, pillar badge, and legacy notice strip when tagged `agateon-legacy`; emerald `3px` left-border TL;DR callout box; sticky `296px` right-hand TOC with multi-line wrapping and independent scroll; bottom prev/next navigation cards (`PostNav.vue`).
 
 ## Do's and Don'ts
 
 - **Do** self-host every font (`.woff2`), icon, SVG, and background texture locally inside the repository (`public/` or Vite bundle) so the site works cleanly with zero third-party CDN requests.
-- **Do** keep Dark and Light CSS selectors strictly mutually exclusive and verify both modes in a headless browser before shipping—especially Logo 04 contrast and text readability.
+- **Do** keep Dark and Light CSS selectors strictly mutually exclusive and visually inspect actual Playwright screenshots of both modes before merging—especially Logo 04 contrast, footer layout, and text readability.
 - **Do** use monochrome high-contrast primary buttons (`#F3F4F2` dark / `#141715` light) and reserve emerald-jade strictly for verification states, active hairlines, and the Logo 04 wedge.
 - **Don't** put macOS-only keyboard shortcut symbols such as `⌘K` anywhere in the UI, search button, or documentation—use clean, OS-agnostic `搜索` / `Search` labels.
 - **Don't** load external font CDNs (`fonts.googleapis.com`, `fonts.gstatic.com`) or external icon/CSS CDNs in `.vitepress/config.mts` or HTML templates.
