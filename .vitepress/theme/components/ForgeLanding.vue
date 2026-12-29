@@ -246,7 +246,7 @@ const copy = computed(() =>
       <div class="ag-wrap ag-hero-grid">
         <div class="ag-hero-copy">
           <p class="ag-kicker"><span class="ag-kicker-dot" aria-hidden="true"></span>{{ copy.kicker }}</p>
-          <h1>{{ copy.h1 }}</h1>
+          <h1>{{ zh ? '在 Git 里推进可核验的自主研发。' : 'Goal-driven engineering, right inside Git.' }}</h1>
           <p class="ag-hero-sub">{{ copy.h1Sub }}</p>
           <p class="ag-lead ag-lead-tight">{{ copy.lead }}</p>
           <div class="ag-actions">
@@ -302,6 +302,68 @@ const copy = computed(() =>
               <p class="ag-console-prereq">{{ installModes[activeInstall].prereq }}</p>
             </div>
           </Transition>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFICATION PIPELINE VISUAL (Faithful to Mockup 04) -->
+    <section class="ag-section ag-forge-pipeline-sec" data-reveal>
+      <div class="ag-wrap">
+        <div class="ag-forge-pipe-card">
+          <div class="ag-forge-pipe-head">
+            <div class="ag-wb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="ag-forge-pipe-title">AGATEON FORGE // VERIFICATION PIPELINE</span>
+            <span class="ag-forge-pipe-state">ACTIVE · OFFLINE VERIFIED</span>
+          </div>
+          <div class="ag-forge-pipe-steps">
+            <div class="ag-forge-step">
+              <div class="ag-forge-step-left">
+                <span class="ag-forge-step-num">01</span>
+                <div>
+                  <strong>Branch Lease (CAS)</strong>
+                  <span>hash: sha256:7b2f... · lease: leasehold</span>
+                </div>
+              </div>
+              <span class="ag-forge-step-badge">✓ VERIFIED</span>
+            </div>
+            <div class="ag-forge-step-arrow" aria-hidden="true">↓</div>
+            <div class="ag-forge-step">
+              <div class="ag-forge-step-left">
+                <span class="ag-forge-step-num">02</span>
+                <div>
+                  <strong>Independent Gate</strong>
+                  <span>Deterministic gate evaluation · separate reviewer session</span>
+                </div>
+              </div>
+              <span class="ag-forge-step-badge">✓ PASSED</span>
+            </div>
+            <div class="ag-forge-step-arrow" aria-hidden="true">↓</div>
+            <div class="ag-forge-step">
+              <div class="ag-forge-step-left">
+                <span class="ag-forge-step-num">03</span>
+                <div>
+                  <strong>Signed Receipt</strong>
+                  <span>Candidate-bound verify receipt · tree digest sealed</span>
+                </div>
+              </div>
+              <span class="ag-forge-step-badge">✓ SIGNED</span>
+            </div>
+            <div class="ag-forge-step-arrow" aria-hidden="true">↓</div>
+            <div class="ag-forge-step">
+              <div class="ag-forge-step-left">
+                <span class="ag-forge-step-num">04</span>
+                <div>
+                  <strong>Mainline Advance</strong>
+                  <span>Atomic CAS merge into main · neutral branch invariant</span>
+                </div>
+              </div>
+              <span class="ag-forge-step-badge">✓ COMMITTED</span>
+            </div>
+          </div>
+          <div class="ag-forge-pipe-foot">
+            <span><span class="ag-dot-green"></span>0 daemons · <span class="ag-dot-green"></span>100% offline verifiable</span>
+            <span class="ag-forge-pipe-meta">LATENCY: 0ms | AIR-GAPPED: YES | INTEGRITY: 100%</span>
+          </div>
         </div>
       </div>
     </section>

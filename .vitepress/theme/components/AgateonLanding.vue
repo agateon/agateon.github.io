@@ -272,14 +272,111 @@ const copy = computed(() =>
 
 <template>
   <main class="ag-page" data-page="product">
-    <!-- HERO -->
-    <section class="ag-hero">
+    <!-- HERO: Faithful to Mockup 03 (Centered Editorial Header + 3-Column Embedded UI Showcase) -->
+    <section class="ag-hero ag-product-hero-v3">
       <div class="ag-wrap">
-        <p class="ag-kicker"><span class="ag-kicker-dot" aria-hidden="true"></span>{{ copy.kicker }}</p>
-        <h1>{{ copy.h1 }}</h1>
-        <p class="ag-hero-sub ag-hero-sub-wide">{{ copy.h1Sub }}</p>
-        <p class="ag-lead ag-lead-wide">{{ copy.lead }}</p>
-        <div class="ag-actions">
+        <div class="ag-product-hero-head">
+          <p class="ag-kicker"><span class="ag-kicker-dot" aria-hidden="true"></span>{{ copy.kicker }}</p>
+          <h1>{{ zh ? '从日常对话，到可核验的长期委托。' : 'From natural conversation to verifiable delegation.' }}</h1>
+          <p class="ag-lead ag-product-lead-center">
+            {{
+              zh
+                ? '覆盖调研决策、复杂规划、文档成果与软件协作。平时轻量自然，复杂时稳健托底。'
+                : 'Research, planning, deliverables, and software—effortless for everyday tasks, rock-solid when stakes rise.'
+            }}
+          </p>
+        </div>
+
+        <div class="ag-triptych">
+          <!-- Card 01 -->
+          <article class="ag-trip-card">
+            <div class="ag-trip-num">01</div>
+            <h3>{{ zh ? '自然起步，按需升维' : 'Start natural, escalate on demand' }}</h3>
+            <p class="ag-trip-sub">
+              {{ zh ? '从日常轻量对话渐进式升格为长期委托目标。' : 'Move seamlessly from quick dialogue to durable tracked goals.' }}
+            </p>
+            <div class="ag-mini-ui">
+              <div class="ag-mini-bubble">
+                {{
+                  zh
+                    ? '帮我调研一下华东智能制造供应链的现状，并制定一个长期采购规划'
+                    : 'Research East China smart-manufacturing suppliers and build a long-term sourcing plan'
+                }}
+              </div>
+              <div class="ag-mini-arrow" aria-hidden="true">↓</div>
+              <div class="ag-mini-goal">
+                <div class="ag-mini-goal-title">{{ zh ? '长期委托目标 · 供应链调研与规划' : 'Tracked Goal · Supply Chain Brief' }}</div>
+                <div class="ag-mini-goal-status"><span class="ag-dot-green"></span>{{ zh ? '进行中 · 目标已锁定' : 'Active · Goal Sealed' }}</div>
+                <ul>
+                  <li>{{ zh ? '市场供需调研 (1/1)' : 'Market supply scan (1/1)' }}</li>
+                  <li>{{ zh ? '核心供应商评估 (进行中)' : 'Tier-1 supplier audit (running)' }}</li>
+                  <li>{{ zh ? '风险控制与账期方案 (待启动)' : 'Risk & payment terms (queued)' }}</li>
+                </ul>
+                <span class="ag-mini-chip">{{ zh ? '自然起步 · 升维托管' : 'Chat → Bounded Goal' }}</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="ag-trip-card">
+            <div class="ag-trip-num">02</div>
+            <h3>{{ zh ? '你的要求不被悄悄改写' : 'Your constraints stay intact' }}</h3>
+            <p class="ag-trip-sub">
+              {{ zh ? '硬性约束严格锁死，每一步执行均可回溯校验。' : 'Explicit rules are sealed by the control plane and checked at every step.' }}
+            </p>
+            <div class="ag-mini-ui">
+              <div class="ag-mini-table-head">{{ zh ? '硬性约束列表 (Locked Constraints)' : 'Locked Constraints' }}</div>
+              <ul class="ag-mini-rules">
+                <li>
+                  <span>✓ {{ zh ? '约束 01：预算总额不超过 1,500 万元' : 'Rule 01: Total budget ≤ $1.5M' }}</span>
+                  <em>{{ zh ? '已锁定' : 'Sealed' }}</em>
+                </li>
+                <li>
+                  <span>✓ {{ zh ? '约束 02：仅选择 ISO 9001 一级供应商' : 'Rule 02: ISO 9001 Tier-1 only' }}</span>
+                  <em>{{ zh ? '已锁定' : 'Sealed' }}</em>
+                </li>
+                <li>
+                  <span>✓ {{ zh ? '约束 03：必须包含风险评估与账期分析' : 'Rule 03: Include risk & terms' }}</span>
+                  <em>{{ zh ? '已锁定' : 'Sealed' }}</em>
+                </li>
+                <li>
+                  <span>✓ {{ zh ? '约束 04：数据源仅限官方一手文档' : 'Rule 04: Primary official docs' }}</span>
+                  <em>{{ zh ? '已锁定' : 'Sealed' }}</em>
+                </li>
+              </ul>
+              <div class="ag-mini-table-foot">
+                {{ zh ? '约束合规率: 100% · 语义完整性已锁定' : 'Compliance: 100% · Semantic integrity sealed' }}
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="ag-trip-card">
+            <div class="ag-trip-num">03</div>
+            <h3>{{ zh ? '核验后再落盘，随时可撤回' : 'Verified before write, reversible anytime' }}</h3>
+            <p class="ag-trip-sub">
+              {{ zh ? '成果预生成预览，关键落盘核验确认，随时无损撤回。' : 'Preview diffs first, verify receipts, and roll back without losing manual edits.' }}
+            </p>
+            <div class="ag-mini-ui">
+              <div class="ag-mini-doc-title">{{ zh ? '交付物预览：《供应链调研与规划报告.pdf》' : 'Preview: Supply_Chain_Strategy_Brief.pdf' }}</div>
+              <div class="ag-mini-progress-row">
+                <div class="ag-mini-progress"><span style="width: 92%"></span></div>
+                <span>92%</span>
+              </div>
+              <div class="ag-mini-skeleton">
+                <div><strong>1.</strong> {{ zh ? '区域供需格局分析...' : 'Regional supply & demand map...' }}</div>
+                <div><strong>2.</strong> {{ zh ? '供应链风险矩阵...' : 'Supplier risk matrix...' }}</div>
+                <div><strong>3.</strong> {{ zh ? '核心节点与替代方案...' : 'Critical nodes & fallback paths...' }}</div>
+              </div>
+              <div class="ag-mini-doc-foot">
+                <span><span class="ag-dot-green"></span>{{ zh ? '已写入 · 快照已归档' : 'Applied · Snapshot saved' }}</span>
+                <span class="ag-mini-undo-pill">↺ {{ zh ? '一键撤回' : 'One-click Undo' }}</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="ag-actions ag-actions-center">
           <a class="ag-btn primary" :href="prefix + '/forge'">{{ copy.ctaForge }} <span class="ag-arrow" aria-hidden="true">→</span></a>
           <a class="ag-btn secondary" :href="prefix + '/research'">{{ copy.ctaResearch }} <span class="ag-arrow" aria-hidden="true">↗</span></a>
         </div>

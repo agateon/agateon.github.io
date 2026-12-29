@@ -53,132 +53,134 @@ const domains = computed(() =>
   zh.value
     ? [
         {
-          tab: '策略与调研',
-          breadcrumb: 'Agateon / 项目 / Q3 市场拓展简报',
-          title: '产品策略与调研简报',
-          meta: '已交叉核对 14 份一手资料 · 刚刚更新',
-          sections: [
-            {
-              heading: '01. 核心结论',
-              body: '梳理了 14 份区域市场报告与客户访谈，识别出三条高确定性增长路径，并标注了每条结论的原始出处。',
-            },
-            {
-              heading: '02. 方案对比',
-              body: '从交付周期、投入成本与合规边界三个维度对比 6 个候选方案，优先收敛到低风险分阶段推进。',
-            },
-          ],
-          boundaryTitle: '更新预算前需要你的确认',
-          boundaryBody: 'Agateon 建议将试点预算调整为 ¥145,000，已保留你刚才的手工批注。',
-          approvedText: '已应用修订 · 已保存回退快照，你的手工批注完好无损',
-          undoneText: '已安全撤销 AI 改动 · 你在外部编辑的内容已完整保留',
-          footerChecks: ['14 份资料已核对', '独立复核通过', '等待预算批准'],
+          num: '01',
+          tab: '摘要与目标',
+          breadcrumb: '战略规划 / 市场进入',
+          title: 'Q4 市场进入策略与预算方案',
+          badge: '已核验 3/3 约束',
+          constraint: '锁定约束 · 总预算 ≤ ¥1,250,000 · 保留 20% 研发预备金',
+          summary: '聚焦亚太核心区域 SaaS 渗透，目标 Q4 新增 ARR ¥4.2M',
+          metric: '¥1,250,000',
+          segments: [45, 35, 20],
+          legend: '市场推广 45% · 渠道合作 35% · 研发预备 20%',
+          checks: ['预算总额未超上限', '研发预备 20% 已按原始要求锁定'],
+          footerNote: '写入后可随时一键撤回',
+          approvedText: '已写入工作区 · 快照已归档，可随时一键撤回',
+          undoneText: '已安全撤回 AI 改动 · 你的手工批注完整保留',
         },
         {
-          tab: '项目规划',
-          breadcrumb: 'Agateon / 规划 / 季度发布排期',
-          title: '季度发布计划与风险清单',
-          meta: '已同步 3 个团队依赖 · 刚刚更新',
-          sections: [
-            {
-              heading: '01. 里程碑排期',
-              body: '将原定 6 周串行流程拆分为两阶段并行交付，关键路径缩短至 3.5 周。',
-            },
-            {
-              heading: '02. 依赖与缓冲',
-              body: '自动标记出外部合规审批与文档定稿两处阻塞点，预留 4 天独立验收窗口。',
-            },
-          ],
-          boundaryTitle: '修改对外发布日期前需要你的确认',
-          boundaryBody: '拟将公开上线窗口提前 5 天，等待你确认是否同步给协作成员。',
-          approvedText: '已更新排期表 · 随时可一键恢复上一版本',
-          undoneText: '已恢复原定发布日期 · 你的日程备注未受影响',
-          footerChecks: ['排期冲突检查通过', '依赖项已核实', '等待最终拍板'],
+          num: '02',
+          tab: '渠道路径',
+          breadcrumb: '战略规划 / 渠道扩张',
+          title: '区域合作伙伴与直销分工',
+          badge: '已核验 3/3 约束',
+          constraint: '锁定约束 · 直销占比 ≥ 55% · 合规审查零跳过',
+          summary: '优先复用 6 家认证区域伙伴覆盖制造业客户，直销团队聚焦头部标杆。',
+          metric: '6 认证渠道',
+          segments: [55, 30, 15],
+          legend: '头部直销 55% · 认证伙伴 30% · 联合活动 15%',
+          checks: ['6 份伙伴资质已交叉核验', '合规条款未擅自放宽'],
+          footerNote: '写入后可随时一键撤回',
+          approvedText: '已更新渠道矩阵 · 原文基线已保存',
+          undoneText: '已恢复原渠道分配 · 外部编辑未受影响',
         },
         {
-          tab: '文稿修订',
-          breadcrumb: 'Agateon / 文档 / 年度客户复盘',
-          title: '年度复盘与决策备忘录',
-          meta: '已核对 8 组数据口径 · 刚刚更新',
-          sections: [
-            {
-              heading: '01. 口径校验',
-              body: '发现第三季度留存率引用了旧表口径，已对照最新财务归档给出修订建议。',
-            },
-            {
-              heading: '02. 批注保留',
-              body: '你的全部旁注与保留措辞均已锁定，AI 仅在授权段落内提出增补。',
-            },
-          ],
-          boundaryTitle: '替换正文数据前需要你的确认',
-          boundaryBody: '仅替换核验后的 2 处数据引用，绝不改动你的结论措辞。',
-          approvedText: '已落盘修订 · 原文快照已归档，可随时撤销',
-          undoneText: '已回退至修订前版本 · 你的手工修改完整保留',
-          footerChecks: ['数据口径一致', '手工批注已保护', '等待应用确认'],
+          num: '03',
+          tab: '预算分配',
+          breadcrumb: '战略规划 / 财务边界',
+          title: '分阶段拨付与风险缓冲表',
+          badge: '已核验 3/3 约束',
+          constraint: '锁定约束 · 单月峰值 ≤ ¥450,000 · 预备金不可挪用',
+          summary: '按 M1 试点、M2 放量、M3 复盘三阶段拨付，超出阈值自动挂起等待拍板。',
+          metric: '¥250,000 预备',
+          segments: [38, 42, 20],
+          legend: 'M1 试点 38% · M2 放量 42% · 锁定预备金 20%',
+          checks: ['单月现金流峰值在授权线内', '预备金硬边界已控制面锁死'],
+          footerNote: '写入后可随时一键撤回',
+          approvedText: '已落盘预算表 · 支持无损回退',
+          undoneText: '已撤销预算调整 · 手工批注完好无损',
+        },
+        {
+          num: '04',
+          tab: '执行里程碑',
+          breadcrumb: '战略规划 / 交付排期',
+          title: 'Q4 关键节点与验收门禁',
+          badge: '已核验 3/3 约束',
+          constraint: '锁定约束 · 法务验收不少于 4 个工作日 · 零静默改期',
+          summary: '将 6 周串行流程拆为双轨并行，关键路径压缩至 3.5 周并保留完整复核窗。',
+          metric: '3.5 周路径',
+          segments: [40, 40, 20],
+          legend: '调研定稿 40% · 试点上线 40% · 独立验收 20%',
+          checks: ['3 组跨团队依赖零冲突', '对外发布日期改动需人类确认'],
+          footerNote: '写入后可随时一键撤回',
+          approvedText: '已同步里程碑排期 · 随时可撤回',
+          undoneText: '已回退至原排期 · 你的备注未受影响',
         },
       ]
     : [
         {
-          tab: 'Research',
-          breadcrumb: 'Agateon / Projects / Q3 Strategy Brief',
-          title: 'Product Strategy & Research Brief',
-          meta: '14 primary sources verified · Updated 2m ago',
-          sections: [
-            {
-              heading: '01. Executive Summary',
-              body: 'Synthesized 14 regional market sources and customer interviews into three concrete expansion paths with direct citations.',
-            },
-            {
-              heading: '02. Option Benchmarking',
-              body: 'Compared 6 approaches across timeline, cost, and compliance boundaries—converging on a low-risk phased rollout.',
-            },
-          ],
-          boundaryTitle: 'Permission requested before updating budget',
-          boundaryBody: 'Agateon proposes adjusting the Q3 pilot budget to $145,000 while keeping your margin notes intact.',
-          approvedText: 'Applied with snapshot · Your manual edits remain untouched',
-          undoneText: 'Reverted AI changes safely · Your manual edits were preserved',
-          footerChecks: ['14 sources checked', 'Separate review passed', 'Awaiting approval'],
+          num: '01',
+          tab: 'Overview',
+          breadcrumb: 'Strategy / Market Entry',
+          title: 'Q4 Market Entry & Budget Brief',
+          badge: '3/3 Constraints Verified',
+          constraint: 'Locked constraints · Budget ≤ $1.25M · Keep 20% R&D reserve',
+          summary: 'Focus on APAC SaaS expansion; target $4.2M net-new ARR in Q4.',
+          metric: '$1,250,000',
+          segments: [45, 35, 20],
+          legend: 'GTM 45% · Channels 35% · R&D Reserve 20%',
+          checks: ['Total budget within $1.25M cap', '20% R&D reserve locked to your request'],
+          footerNote: 'Reversible anytime after apply',
+          approvedText: 'Applied with snapshot · One-click undo ready anytime',
+          undoneText: 'Reverted AI changes cleanly · Your manual edits stayed intact',
         },
         {
-          tab: 'Planning',
-          breadcrumb: 'Agateon / Plans / Launch Roadmap',
-          title: 'Quarterly Launch Plan & Risk Log',
-          meta: '3 team dependencies synced · Updated just now',
-          sections: [
-            {
-              heading: '01. Phased Milestones',
-              body: 'Restructured a 6-week sequential schedule into two parallel tracks, trimming critical path to 3.5 weeks.',
-            },
-            {
-              heading: '02. Blockers & Buffers',
-              body: 'Flagged legal sign-off and final docs as critical dependencies with a dedicated 4-day review buffer.',
-            },
-          ],
-          boundaryTitle: 'Permission requested before shifting launch date',
-          boundaryBody: 'Proposing to move public launch 5 days earlier; confirm before updating shared milestones.',
-          approvedText: 'Schedule updated · Previous baseline saved for one-click undo',
-          undoneText: 'Restored original launch date · Your personal notes kept intact',
-          footerChecks: ['Zero date conflicts', 'Dependencies verified', 'Awaiting sign-off'],
+          num: '02',
+          tab: 'Channels',
+          breadcrumb: 'Strategy / Distribution',
+          title: 'Regional Partners & Direct Sales Split',
+          badge: '3/3 Constraints Verified',
+          constraint: 'Locked constraints · Direct ≥ 55% · Zero unvetted partners',
+          summary: 'Route mid-market accounts through 6 verified regional partners while keeping enterprise direct.',
+          metric: '6 Verified Partners',
+          segments: [55, 30, 15],
+          legend: 'Enterprise Direct 55% · Certified Partners 30% · Co-Marketing 15%',
+          checks: ['All 6 partner credentials cross-checked', 'Compliance rules preserved intact'],
+          footerNote: 'Reversible anytime after apply',
+          approvedText: 'Channel plan applied · Baseline snapshot archived',
+          undoneText: 'Restored original split · External notes preserved',
         },
         {
-          tab: 'Writing',
-          breadcrumb: 'Agateon / Docs / Decision Memo',
-          title: 'Annual Review & Decision Memo',
-          meta: '8 figures cross-checked · Updated just now',
-          sections: [
-            {
-              heading: '01. Figure Verification',
-              body: 'Caught an outdated Q3 retention figure and prepared an updated citation matched against the signed ledger.',
-            },
-            {
-              heading: '02. Margin Note Protection',
-              body: 'All of your phrasing and inline annotations stay locked; proposed edits stay strictly inside approved blocks.',
-            },
-          ],
-          boundaryTitle: 'Permission requested before replacing figures',
-          boundaryBody: 'Updating 2 verified numbers only without rewriting your conclusions.',
-          approvedText: 'Revision applied · Snapshot stored for clean rollback',
-          undoneText: 'Reverted cleanly · Your own edits remain untouched',
-          footerChecks: ['Numbers verified', 'Your notes protected', 'Ready to apply'],
+          num: '03',
+          tab: 'Budget',
+          breadcrumb: 'Strategy / Financial Guardrails',
+          title: 'Phased Allocation & Risk Reserve',
+          badge: '3/3 Constraints Verified',
+          constraint: 'Locked constraints · Monthly cap ≤ $450k · Reserve sealed',
+          summary: 'Release funds across pilot, scale, and review milestones; pause automatically before crossing caps.',
+          metric: '$250,000 Reserve',
+          segments: [38, 42, 20],
+          legend: 'Pilot 38% · Scale 42% · Sealed Reserve 20%',
+          checks: ['Monthly burn stays inside approved ceiling', 'Reserve constraint sealed by control plane'],
+          footerNote: 'Reversible anytime after apply',
+          approvedText: 'Budget sheet updated · Clean rollback available',
+          undoneText: 'Reverted budget draft · Manual annotations untouched',
+        },
+        {
+          num: '04',
+          tab: 'Timeline',
+          breadcrumb: 'Strategy / Delivery Schedule',
+          title: 'Q4 Milestones & Verification Gates',
+          badge: '3/3 Constraints Verified',
+          constraint: 'Locked constraints · 4-day legal buffer · No silent date shifts',
+          summary: 'Parallelize research and pilot tracks to cut critical path to 3.5 weeks without shrinking review.',
+          metric: '3.5 Weeks Path',
+          segments: [40, 40, 20],
+          legend: 'Research 40% · Pilot Rollout 40% · Independent Review 20%',
+          checks: ['Zero cross-team dependency conflicts', 'Launch date changes require explicit sign-off'],
+          footerNote: 'Reversible anytime after apply',
+          approvedText: 'Milestones synced · Previous baseline stored',
+          undoneText: 'Restored original dates · Personal notes intact',
         },
       ],
 )
@@ -191,14 +193,13 @@ const copy = computed(() =>
         h1a: '放心把工作交出去。',
         h1b: '',
         lead: '简单事自然聊完，复杂事平滑转为长期委托。你的要求不被悄悄改写，成果经核验再落盘，随时可撤回。',
-        ctaForge: '探索 Forge',
-        ctaAgateon: '了解 Agateon',
-        approveBtn: '批准应用',
-        undoBtn: '撤销',
-        forgeChipTitle: 'forge · 开源仓库交付',
-        forgeChipLine1: '$ forge check --repo main',
-        forgeChipLine2: '✓ 测试与告警检查通过 · 0 阻塞项',
-        forgeChipLine3: '✓ 独立复核通过 · 可安全合入',
+        ctaAgateon: '查看产品工作台',
+        ctaForge: 'Forge 开源协议 →',
+        approveBtn: '确认写入工作区',
+        undoBtn: '查看变更 / 撤回',
+        forgeCardTitle: 'Agateon Forge · MIT 开源',
+        forgeCardSub: 'Git 原生自主软件工程协议',
+        forgeCardLink: '查看仓库 →',
         productsTitle: '两套独立产品',
         agateonState: '开放域协作',
         agateonDesc: '面向研究、规划、写作与复杂协作的通用 AI 伙伴：先给预览再落盘，撤销不覆盖你自己的修改。',
@@ -217,18 +218,17 @@ const copy = computed(() =>
         h1a: 'Delegate work',
         h1b: 'you can actually trust.',
         lead: 'Handle everyday tasks in natural conversation, and upgrade complex work into verifiable delegation—your constraints stay intact, and every change is reversible.',
-        ctaForge: 'Explore Forge',
-        ctaAgateon: 'Explore Agateon',
-        approveBtn: 'Approve',
-        undoBtn: 'Undo',
-        forgeChipTitle: 'forge · open-source repo delivery',
-        forgeChipLine1: '$ forge check --repo main',
-        forgeChipLine2: '✓ Tests & warning checks passed · 0 blockers',
-        forgeChipLine3: '✓ Separate review passed · Ready to merge',
+        ctaAgateon: 'See How It Works',
+        ctaForge: 'Explore Forge (MIT) →',
+        approveBtn: 'Apply to Workspace',
+        undoBtn: 'Review / Undo',
+        forgeCardTitle: 'Agateon Forge · MIT Open Source',
+        forgeCardSub: 'Git-native autonomous engineering protocol',
+        forgeCardLink: 'GitHub →',
         productsTitle: 'Two focused products',
         agateonState: 'Open-Domain',
         agateonDesc: 'An open-domain AI work partner for research, planning, and writing—preview changes first and undo without losing your own edits.',
-        agateonLink: 'Meet Agateon →',
+        agateonLink: 'Explore Agateon →',
         forgeState: 'MIT Open Source',
         forgeDesc: 'Autonomous delivery for software repositories—keeps goals moving across sessions, checks with a separate reviewer, and verifies real tests before merging.',
         forgeLink: 'Explore Forge →',
@@ -244,7 +244,7 @@ const copy = computed(() =>
 
 <template>
   <main class="ag-page" data-page="home">
-    <!-- HERO: Scheme B (Dark Asymmetric) / Scheme C (Light Warm Stone) -->
+    <!-- HERO: Faithful to 01-home-dark-zh & 02-home-light-en -->
     <section class="ag-hero-v2">
       <div class="ag-wrap ag-hero-v2-grid">
         <div class="ag-hero-v2-left">
@@ -264,101 +264,126 @@ const copy = computed(() =>
         </div>
 
         <div class="ag-hero-v2-stage">
-          <!-- Foreground: Open-Domain Agateon Workspace -->
-          <div class="ag-workspace">
-            <div class="ag-ws-head">
-              <span class="ag-ws-crumb">{{ currentDomain.breadcrumb }}</span>
-              <div class="ag-ws-tabs" role="tablist">
+          <!-- Elevated macOS-style Agateon Delegation Workbench -->
+          <div class="ag-workspace ag-wb-v3">
+            <div class="ag-wb-chrome">
+              <div class="ag-wb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="ag-wb-header">
+              <div>
+                <div class="ag-wb-crumb">{{ currentDomain.breadcrumb }}</div>
+                <div class="ag-ws-title ag-wb-title">{{ currentDomain.title }}</div>
+              </div>
+              <span class="ag-wb-pill">
+                <span class="ag-wb-pill-dot" aria-hidden="true"></span>
+                {{ currentDomain.badge }}
+              </span>
+            </div>
+
+            <div class="ag-wb-split">
+              <nav class="ag-wb-rail" role="tablist" aria-label="Workspace sections">
                 <button
                   v-for="(item, idx) in domains"
-                  :key="item.tab"
+                  :key="item.num"
                   type="button"
                   role="tab"
                   :aria-selected="activeDomain === idx"
-                  class="ag-ws-tab"
+                  class="ag-ws-tab ag-wb-tab"
                   :class="{ active: activeDomain === idx }"
                   @click="selectDomain(idx)"
                 >
-                  {{ item.tab }}
+                  <span class="ag-wb-tab-num">{{ item.num }}</span>
+                  <span>{{ item.tab }}</span>
+                </button>
+              </nav>
+
+              <Transition name="ag-panel" mode="out-in">
+                <div :key="activeDomain" class="ag-wb-canvas">
+                  <div class="ag-wb-constraint">
+                    <svg class="ag-wb-lock" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="3" y="7" width="10" height="7" rx="1.8" stroke="currentColor" stroke-width="1.4" />
+                      <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                    </svg>
+                    <span>{{ currentDomain.constraint }}</span>
+                  </div>
+
+                  <p class="ag-wb-summary">{{ currentDomain.summary }}</p>
+
+                  <div class="ag-wb-metric-card">
+                    <div class="ag-wb-metric-val">{{ currentDomain.metric }}</div>
+                    <div class="ag-wb-bar" aria-hidden="true">
+                      <span class="ag-wb-seg seg-1" :style="{ width: currentDomain.segments[0] + '%' }"></span>
+                      <span class="ag-wb-seg seg-2" :style="{ width: currentDomain.segments[1] + '%' }"></span>
+                      <span class="ag-wb-seg seg-3" :style="{ width: currentDomain.segments[2] + '%' }"></span>
+                    </div>
+                    <div class="ag-wb-legend">{{ currentDomain.legend }}</div>
+                  </div>
+
+                  <ul class="ag-wb-checks">
+                    <li v-for="chk in currentDomain.checks" :key="chk">
+                      <span class="ag-wb-chk-icon" aria-hidden="true">✓</span>
+                      <span>{{ chk }}</span>
+                    </li>
+                  </ul>
+                </div>
+              </Transition>
+            </div>
+
+            <div
+              class="ag-wb-footer"
+              :class="{
+                'is-approved': decisionState === 'approved',
+                'is-undone': decisionState === 'undone',
+              }"
+            >
+              <span class="ag-wb-foot-note">
+                <template v-if="decisionState === 'pending'">{{ currentDomain.footerNote }}</template>
+                <template v-else-if="decisionState === 'approved'">✓ {{ currentDomain.approvedText }}</template>
+                <template v-else>↺ {{ currentDomain.undoneText }}</template>
+              </span>
+              <div class="ag-wb-foot-actions">
+                <button
+                  type="button"
+                  class="ag-ws-undo ag-wb-btn-sec"
+                  :aria-pressed="decisionState === 'undone'"
+                  @click="undoProposal"
+                >
+                  {{ copy.undoBtn }}
+                </button>
+                <button
+                  type="button"
+                  class="ag-ws-approve ag-wb-btn-pri"
+                  :aria-pressed="decisionState === 'approved'"
+                  @click="approveProposal"
+                >
+                  {{ copy.approveBtn }}
                 </button>
               </div>
             </div>
+          </div>
 
-            <Transition name="ag-panel" mode="out-in">
-              <div :key="activeDomain" class="ag-ws-body">
-                <div class="ag-ws-title">{{ currentDomain.title }}</div>
-                <div class="ag-ws-meta">{{ currentDomain.meta }}</div>
-
-                <div class="ag-ws-sections">
-                  <div v-for="sec in currentDomain.sections" :key="sec.heading" class="ag-ws-sec">
-                    <div class="ag-ws-sec-head">{{ sec.heading }}</div>
-                    <p>{{ sec.body }}</p>
-                  </div>
-                </div>
-
-                <!-- Interactive Human Boundary / Approval Bar -->
-                <div
-                  class="ag-ws-boundary"
-                  :class="{
-                    'is-approved': decisionState === 'approved',
-                    'is-undone': decisionState === 'undone',
-                  }"
-                >
-                  <div class="ag-ws-boundary-text">
-                    <template v-if="decisionState === 'pending'">
-                      <strong>{{ currentDomain.boundaryTitle }}</strong>
-                      <span>{{ currentDomain.boundaryBody }}</span>
-                    </template>
-                    <template v-else-if="decisionState === 'approved'">
-                      <strong>✓ {{ currentDomain.approvedText }}</strong>
-                    </template>
-                    <template v-else>
-                      <strong>↺ {{ currentDomain.undoneText }}</strong>
-                    </template>
-                  </div>
-                  <div class="ag-ws-boundary-actions">
-                    <button
-                      type="button"
-                      class="ag-ws-approve"
-                      :aria-pressed="decisionState === 'approved'"
-                      @click="approveProposal"
-                    >
-                      {{ copy.approveBtn }}
-                    </button>
-                    <button
-                      type="button"
-                      class="ag-ws-undo"
-                      :aria-pressed="decisionState === 'undone'"
-                      @click="undoProposal"
-                    >
-                      {{ copy.undoBtn }}
-                    </button>
-                  </div>
-                </div>
-
-                <div class="ag-ws-checks">
-                  <span v-for="(chk, cIdx) in currentDomain.footerChecks" :key="chk" :class="{ 'is-warn': cIdx === 2 && decisionState === 'pending' }">
-                    {{ cIdx === 2 && decisionState === 'pending' ? '•' : '✓' }} {{ chk }}
-                  </span>
-                </div>
+          <!-- Directly Below Workbench: Clean Full-Width Sibling Forge Bar -->
+          <a :href="withBase(`${prefix}/forge`)" class="ag-forge-sibling-bar">
+            <div class="ag-forge-sibling-left">
+              <svg class="ag-forge-sibling-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="6" cy="6" r="2.5" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="18" cy="8" r="2.5" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="6" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M6 8.5v7M18 10.5c0 3.5-2.5 5-6 5H8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <div>
+                <div class="ag-forge-sibling-title">{{ copy.forgeCardTitle }}</div>
+                <div class="ag-forge-sibling-sub">{{ copy.forgeCardSub }}</div>
               </div>
-            </Transition>
-          </div>
-
-          <!-- Tucked Lower-Right: Compact Forge CLI Card -->
-          <div class="ag-forge-chip">
-            <div class="ag-forge-chip-bar">{{ copy.forgeChipTitle }}</div>
-            <div class="ag-forge-chip-body">
-              <div class="ag-forge-chip-cmd">{{ copy.forgeChipLine1 }}</div>
-              <div class="ag-forge-chip-ok">{{ copy.forgeChipLine2 }}</div>
-              <div class="ag-forge-chip-ok">{{ copy.forgeChipLine3 }}</div>
             </div>
-          </div>
+            <span class="ag-forge-sibling-link">{{ copy.forgeCardLink }}</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- TWO PRODUCTS: Clean Hairline Split, Zero Bullet Soup -->
+    <!-- TWO PRODUCTS: Clean Hairline Split -->
     <section class="ag-section-v2" data-reveal>
       <div class="ag-wrap">
         <h2 class="ag-h2-v2">{{ copy.productsTitle }}</h2>
