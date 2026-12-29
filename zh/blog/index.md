@@ -1,20 +1,12 @@
 ---
 title: 博客
-description: 构建 Agateon 的工程笔记与复盘。
+description: 关于人机协作、独立验证门禁与开源工程协议的长期笔记。
+sidebar: false
+aside: false
 ---
 
-# 博客
-
-构建 Agateon 的工程笔记与复盘。
-
 <script setup>
-import { data as posts } from '../../.vitepress/zh-blog.data.ts'
-import { withBase } from 'vitepress'
+import BlogIndex from '../../.vitepress/theme/components/BlogIndex.vue'
 </script>
 
-<ul class="post-list">
-  <li v-for="post in posts" :key="post.url">
-    <a :href="withBase(post.url)">{{ post.title }}</a>
-    <span class="post-date">— {{ post.date }}</span>
-  </li>
-</ul>
+<BlogIndex />

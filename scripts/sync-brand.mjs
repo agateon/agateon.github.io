@@ -1,7 +1,5 @@
-// 把品牌权威源 docs/brand/ 的所需文件拷贝到 site/public/（构建快照）。
-// docs/brand 是唯一权威源；site/public 是生成的快照，已被 .gitignore 忽略。
-// 改品牌只在 docs/brand/ 改，然后 `npm run sync:brand` 同步。
-import { cpSync, mkdirSync } from 'node:fs'
+// Sync authoritative brand assets & local textures from brand/ into public/
+import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 
@@ -12,7 +10,6 @@ const publicDir = resolve(here, '../public')
 
 mkdirSync(publicDir, { recursive: true })
 
-// 直拷清单（源名 = 目标名）
 const files = [
   'logo-mark.svg',
   'logo-mark-dark-bg.svg',
@@ -23,7 +20,6 @@ const files = [
   'favicon.ico',
 ]
 
-// 改名拷贝（[源, 目标]）——目标名用浏览器约定俗成的文件名
 const renamed = [
   ['favicon-mark.svg', 'favicon.svg'],
   ['apple-touch-icon-180.png', 'apple-touch-icon.png'],
@@ -36,4 +32,17 @@ for (const [src, dst] of renamed) {
   cpSync(resolve(brandDir, src), resolve(publicDir, dst))
 }
 
-console.log(`synced ${files.length + renamed.length} brand assets → site/public`)
+const texturesSrc = resolve(brandDir, 'textures')
+const texturesDst = resolve(publicDir, 'textures')
+let texCount = 0
+if (existsSync(texturesSrc)) {
+  mkdirSync(texturesDst, { recursive: true })
+  for (const name of readdirSync(texturesSrc)) {
+    if (name.endsWith('.webp') || name.endsWith('.avif') || name.endsWith('.svg')) {
+      cpSync(resolve(texturesSrc, name), resolve(texturesDst, name))
+      texCount++
+    }
+  }
+}
+
+console.log(`synced ${files.length + renamed.length} brand assets + ${texCount} local textures -> public/`)

@@ -68,30 +68,36 @@ try {
         const errors = []
         page.on('pageerror', (e) => errors.push(e.message))
 
-        // 1. Load Home & verify structure + interactive Gate Console + receipt drawer + copy
+        // 1. Load Home & verify open-domain interactive workspace + Approve/Undo + copy
         const res = await page.goto(origin + root, { waitUntil: 'networkidle' })
         assert.equal(res.status(), 200)
-        await page.locator('main[data-page="home"] .ag-hero h1').waitFor()
+        await page.locator('main[data-page="home"] h1').waitFor()
         assert.equal(await page.locator('.ag-product').count(), 2)
 
-        const homeTabs = page.locator('main[data-page="home"] .ag-console-tab')
-        assert.equal(await homeTabs.count(), 3)
-        await homeTabs.nth(1).click()
-        assert.equal(await homeTabs.nth(1).getAttribute('aria-selected'), 'true')
-        await waitForText(page, 'main[data-page="home"] .ag-verdict-code', '403')
+        const domainTabs = page.locator('main[data-page="home"] .ag-ws-tab')
+        assert.equal(await domainTabs.count(), 3)
+        await domainTabs.nth(1).click()
+        assert.equal(await domainTabs.nth(1).getAttribute('aria-selected'), 'true')
+        await waitForText(page, 'main[data-page="home"] .ag-ws-title', locale === 'zh-CN' ? '发布计划' : 'Launch Plan')
 
-        await homeTabs.nth(2).click()
-        assert.equal(await homeTabs.nth(2).getAttribute('aria-selected'), 'true')
-        await waitForText(page, 'main[data-page="home"] .ag-verdict-code', 'PASS')
+        await domainTabs.nth(2).click()
+        assert.equal(await domainTabs.nth(2).getAttribute('aria-selected'), 'true')
+        await waitForText(page, 'main[data-page="home"] .ag-ws-title', locale === 'zh-CN' ? '备忘录' : 'Decision Memo')
 
-        await homeTabs.nth(0).click()
-        assert.equal(await homeTabs.nth(0).getAttribute('aria-selected'), 'true')
-        await waitForText(page, 'main[data-page="home"] .ag-verdict-code', 'SELF_REVIEW_FORBIDDEN')
+        await domainTabs.nth(0).click()
+        assert.equal(await domainTabs.nth(0).getAttribute('aria-selected'), 'true')
+        await waitForText(page, 'main[data-page="home"] .ag-ws-title', locale === 'zh-CN' ? '调研简报' : 'Research Brief')
 
-        const receiptBtn = page.locator('main[data-page="home"] .ag-receipt-toggle').first()
-        await receiptBtn.click()
-        await waitForText(page, 'main[data-page="home"] .ag-receipt-drawer', 'SELF_REVIEW_FORBIDDEN')
-        await receiptBtn.click()
+        const approveBtn = page.locator('main[data-page="home"] .ag-ws-approve').first()
+        await approveBtn.click()
+        assert.equal(await approveBtn.getAttribute('aria-pressed'), 'true')
+
+        const undoBtn = page.locator('main[data-page="home"] .ag-ws-undo').first()
+        await undoBtn.click()
+        assert.equal(await undoBtn.getAttribute('aria-pressed'), 'true')
+
+        // Reset back to pending for clean hero screenshot
+        await domainTabs.nth(0).click()
 
         const homeCopyState = await checkInteractiveCopy(page, 'main[data-page="home"] .ag-copy-btn')
 
@@ -109,14 +115,13 @@ try {
         assert.equal(errors.length, 0, errors.join('\n'))
         await page.screenshot({ path: `${dir}/${locale}-${size}-${theme}.png`, fullPage: true })
 
-        // 2. Navigate Home -> Forge (wait deterministically for Forge component mount)
-        await page.locator('main[data-page="home"] .ag-actions a').first().click()
+        // 2. Navigate Home -> Forge
+        await page.locator(`main[data-page="home"] .ag-actions a[href$="${forgePath}"]`).first().click()
         await page.waitForURL((u) => u.pathname === forgePath)
         const forgeHeading = page.locator('main[data-page="forge"] .ag-hero h1')
         await forgeHeading.waitFor({ timeout: 10000 })
         assert.equal((await forgeHeading.innerText()).trim(), 'Forge')
 
-        // Verify all 3 Forge install modes switch cleanly + copy feedback
         const installTabs = page.locator('main[data-page="forge"] .ag-console-tab')
         assert.equal(await installTabs.count(), 3)
         const mode0Cmd = await waitForText(page, 'main[data-page="forge"] .ag-cmd-box code', 'install.sh')
@@ -134,7 +139,6 @@ try {
 
         const forgeCopyState = await checkInteractiveCopy(page, 'main[data-page="forge"] .ag-copy-btn')
 
-        // Verify Forge capabilities explorer
         const forgeCapTabs = page.locator('main[data-page="forge"] .ag-explorer-btn')
         assert.equal(await forgeCapTabs.count(), 5)
         await forgeCapTabs.nth(2).click()
@@ -148,14 +152,13 @@ try {
 
         // 3. Browser Back -> Home -> Navigate to Agateon (/product)
         await page.goBack()
-        await page.locator('main[data-page="home"] .ag-hero h1').waitFor({ timeout: 10000 })
-        await page.locator('main[data-page="home"] .ag-actions a').nth(1).click()
+        await page.locator('main[data-page="home"] h1').waitFor({ timeout: 10000 })
+        await page.locator(`main[data-page="home"] .ag-actions a[href$="${productPath}"]`).first().click()
         await page.waitForURL((u) => u.pathname === productPath)
         const productHeading = page.locator('main[data-page="product"] .ag-hero h1')
         await productHeading.waitFor({ timeout: 10000 })
         assert.equal((await productHeading.innerText()).trim(), 'Agateon')
 
-        // Verify Agateon public-safe scenario tabs + 5-stage explorer + guard simulation
         const scenarioTabs = page.locator('main[data-page="product"] .ag-console-tab')
         assert.equal(await scenarioTabs.count(), 3)
         await scenarioTabs.nth(1).click()
@@ -196,7 +199,6 @@ try {
           assert.equal(isLightAfter, true, 'Theme toggle must switch dark -> light')
           themeToggleOk = 'PASS'
 
-          // Verify copy failure feedback when clipboard & execCommand are unavailable
           await page.goto(origin + forgePath, { waitUntil: 'networkidle' })
           await page.locator('main[data-page="forge"] .ag-hero h1').waitFor()
           await page.evaluate(() => {
@@ -229,7 +231,7 @@ try {
     }
   }
 
-  // 5. Verify all secondary routes render cleanly in real browser (not only HTTP 200)
+  // 5. Verify secondary routes
   const routeCtx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'en-US' })
   await routeCtx.addInitScript(() => localStorage.setItem('agateon_locale_seen', '1'))
   const routePage = await routeCtx.newPage()

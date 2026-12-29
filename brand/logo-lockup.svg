@@ -1,11 +1,11 @@
 <svg width="900" height="220" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
-  <!-- icon, scaled down and repositioned -->
-  <g transform="translate(30,20) scale(0.42)">
-    <rect x="178" y="70" width="44" height="260" rx="10" fill="#1A1A18" transform="rotate(-13 200 70)"/>
-    <rect x="178" y="70" width="44" height="260" rx="10" fill="#1A1A18" transform="rotate(13 200 70)"/>
-    <rect x="140" y="185" width="120" height="34" rx="8" fill="#1D9E75"/>
-    <path d="M158 202 L182 218 L242 178" fill="none" stroke="#FAF9F4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(28, 24) scale(0.43)">
+  <!-- Main upper-left folded A body -->
+  <path d="M164 62 L226 62 L292 214 L126 338 L66 338 L164 62 Z M194 140 L152 248 L228 192 L194 140 Z" fill="#111613" fill-rule="evenodd"/>
+  <!-- Lower-right separated leg -->
+  <polygon points="302,238 338,338 268,338 238,284" fill="#111613"/>
+  <!-- Emerald precision wedge flush with inner right leg & diagonal cut -->
+  <polygon points="238,284 268,338 194,316" fill="#0F7653"/>
   </g>
-  <!-- wordmark -->
-  <text x="220" y="135" font-family="Poppins" font-weight="500" font-size="76" fill="#1A1A18" letter-spacing="1">Agateon</text>
+  <text x="218" y="142" font-family="Space Grotesk, Inter, -apple-system, sans-serif" font-weight="600" font-size="82" fill="#111613" letter-spacing="-2">Agateon</text>
 </svg>
