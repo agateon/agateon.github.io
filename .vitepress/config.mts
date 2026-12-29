@@ -17,7 +17,7 @@ export default withMermaid(
         'link',
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap',
         },
       ],
       [
@@ -62,7 +62,6 @@ export default withMermaid(
             { text: 'Research', link: '/research' },
             { text: 'Blog', link: '/blog/' },
             { text: 'About', link: '/about' },
-            { text: 'GitHub', link: 'https://github.com/agateon' },
           ],
           sidebar: {
             '/blog/': [
@@ -104,7 +103,6 @@ export default withMermaid(
             { text: '研究与历史', link: '/zh/research' },
             { text: '博客', link: '/zh/blog/' },
             { text: '关于', link: '/zh/about' },
-            { text: 'GitHub', link: 'https://github.com/agateon' },
           ],
           sidebar: {
             '/zh/blog/': [

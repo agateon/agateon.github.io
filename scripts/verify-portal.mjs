@@ -16,6 +16,25 @@ for (let i = 0; i < 60; i++) {
 const browser = await chromium.launch({ headless: true })
 const results = []
 
+async function waitForText(page, selector, expected) {
+  const loc = page.locator(selector, { hasText: expected }).first()
+  await loc.waitFor({ state: 'visible', timeout: 5000 })
+  return (await loc.innerText()).trim()
+}
+
+async function revealPageForScreenshot(page) {
+  await page.evaluate(async () => {
+    const step = Math.max(window.innerHeight * 0.75, 400)
+    const maxScroll = document.documentElement.scrollHeight
+    for (let y = 0; y <= maxScroll; y += step) {
+      window.scrollTo(0, y)
+      await new Promise((r) => setTimeout(r, 60))
+    }
+    window.scrollTo(0, 0)
+  })
+  await page.waitForTimeout(650)
+}
+
 async function checkInteractiveCopy(page, selector) {
   const btn = page.locator(selector).first()
   await btn.waitFor()
@@ -49,7 +68,7 @@ try {
         const errors = []
         page.on('pageerror', (e) => errors.push(e.message))
 
-        // 1. Load Home & verify structure + interactive Gate Console + copy
+        // 1. Load Home & verify structure + interactive Gate Console + receipt drawer + copy
         const res = await page.goto(origin + root, { waitUntil: 'networkidle' })
         assert.equal(res.status(), 200)
         await page.locator('main[data-page="home"] .ag-hero h1').waitFor()
@@ -59,22 +78,34 @@ try {
         assert.equal(await homeTabs.count(), 3)
         await homeTabs.nth(1).click()
         assert.equal(await homeTabs.nth(1).getAttribute('aria-selected'), 'true')
-        const verdictText = await page.locator('main[data-page="home"] .ag-verdict-code').innerText()
-        assert.ok(verdictText.includes('403'), verdictText)
+        await waitForText(page, 'main[data-page="home"] .ag-verdict-code', '403')
+
         await homeTabs.nth(2).click()
-        assert.ok((await page.locator('main[data-page="home"] .ag-verdict-code').innerText()).includes('PASS'))
+        assert.equal(await homeTabs.nth(2).getAttribute('aria-selected'), 'true')
+        await waitForText(page, 'main[data-page="home"] .ag-verdict-code', 'PASS')
+
         await homeTabs.nth(0).click()
+        assert.equal(await homeTabs.nth(0).getAttribute('aria-selected'), 'true')
+        await waitForText(page, 'main[data-page="home"] .ag-verdict-code', 'SELF_REVIEW_FORBIDDEN')
+
+        const receiptBtn = page.locator('main[data-page="home"] .ag-receipt-toggle').first()
+        await receiptBtn.click()
+        await waitForText(page, 'main[data-page="home"] .ag-receipt-drawer', 'SELF_REVIEW_FORBIDDEN')
+        await receiptBtn.click()
 
         const homeCopyState = await checkInteractiveCopy(page, 'main[data-page="home"] .ag-copy-btn')
 
+        await revealPageForScreenshot(page)
         const info = await page.evaluate(() => ({
           width: innerWidth,
           scroll: document.documentElement.scrollWidth,
           heading: document.querySelector('main[data-page="home"] h1')?.textContent?.trim(),
           dark: document.documentElement.classList.contains('dark'),
+          hiddenReveals: document.querySelectorAll('main[data-page="home"] [data-reveal]:not(.is-visible)').length,
         }))
         assert.ok(info.scroll <= width + 1, JSON.stringify(info))
         assert.equal(info.dark, theme === 'dark')
+        assert.equal(info.hiddenReveals, 0, `Unrevealed sections on Home: ${info.hiddenReveals}`)
         assert.equal(errors.length, 0, errors.join('\n'))
         await page.screenshot({ path: `${dir}/${locale}-${size}-${theme}.png`, fullPage: true })
 
@@ -88,18 +119,18 @@ try {
         // Verify all 3 Forge install modes switch cleanly + copy feedback
         const installTabs = page.locator('main[data-page="forge"] .ag-console-tab')
         assert.equal(await installTabs.count(), 3)
-        const mode0Cmd = await page.locator('main[data-page="forge"] .ag-cmd-box code').first().innerText()
-        assert.ok(mode0Cmd.includes('install.sh') && mode0Cmd.includes('FORGE_REF=') && mode0Cmd.includes('--require-sha'), mode0Cmd)
+        const mode0Cmd = await waitForText(page, 'main[data-page="forge"] .ag-cmd-box code', 'install.sh')
+        assert.ok(mode0Cmd.includes('FORGE_REF=') && mode0Cmd.includes('--require-sha'), mode0Cmd)
 
         await installTabs.nth(1).click()
         assert.equal(await installTabs.nth(1).getAttribute('aria-selected'), 'true')
-        const mode1Cmd = await page.locator('main[data-page="forge"] .ag-cmd-box code').first().innerText()
-        assert.ok(mode1Cmd.includes('pipx install') && mode1Cmd.includes('agateon_forge-') && mode1Cmd.includes('-py3-none-any.whl'), mode1Cmd)
+        const mode1Cmd = await waitForText(page, 'main[data-page="forge"] .ag-cmd-box code', 'pipx install')
+        assert.ok(mode1Cmd.includes('agateon_forge-') && mode1Cmd.includes('-py3-none-any.whl'), mode1Cmd)
 
         await installTabs.nth(2).click()
         assert.equal(await installTabs.nth(2).getAttribute('aria-selected'), 'true')
-        const mode2Cmd = await page.locator('main[data-page="forge"] .ag-cmd-box code').first().innerText()
-        assert.ok(mode2Cmd.includes('--offline') && mode2Cmd.includes('--require-sha') && mode2Cmd.includes('--expected-sha'), mode2Cmd)
+        const mode2Cmd = await waitForText(page, 'main[data-page="forge"] .ag-cmd-box code', '--offline')
+        assert.ok(mode2Cmd.includes('--require-sha') && mode2Cmd.includes('--expected-sha'), mode2Cmd)
 
         const forgeCopyState = await checkInteractiveCopy(page, 'main[data-page="forge"] .ag-copy-btn')
 
@@ -108,8 +139,9 @@ try {
         assert.equal(await forgeCapTabs.count(), 5)
         await forgeCapTabs.nth(2).click()
         assert.equal(await forgeCapTabs.nth(2).getAttribute('aria-selected'), 'true')
-        assert.ok((await page.locator('main[data-page="forge"] .ag-explorer-panel').innerText()).includes('fail_on_warning_patterns'))
+        await waitForText(page, 'main[data-page="forge"] .ag-explorer-panel', 'fail_on_warning_patterns')
 
+        await revealPageForScreenshot(page)
         const forgeOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
         assert.ok(forgeOverflow <= 1, `Forge overflow: ${forgeOverflow}`)
         await page.screenshot({ path: `${dir}/${locale}-${size}-${theme}-forge.png`, fullPage: true })
@@ -123,21 +155,30 @@ try {
         await productHeading.waitFor({ timeout: 10000 })
         assert.equal((await productHeading.innerText()).trim(), 'Agateon')
 
-        // Verify Agateon public-safe scenario tabs + 5-stage explorer
+        // Verify Agateon public-safe scenario tabs + 5-stage explorer + guard simulation
         const scenarioTabs = page.locator('main[data-page="product"] .ag-console-tab')
         assert.equal(await scenarioTabs.count(), 3)
         await scenarioTabs.nth(1).click()
         assert.equal(await scenarioTabs.nth(1).getAttribute('aria-selected'), 'true')
-        assert.ok((await page.locator('main[data-page="product"] .ag-verdict-code').innerText()).includes('PASS'))
+        await waitForText(page, 'main[data-page="product"] .ag-verdict-code', 'PASS')
+
         await scenarioTabs.nth(2).click()
-        assert.ok((await page.locator('main[data-page="product"] .ag-verdict-code').innerText()).includes('REVERSIBLE'))
+        assert.equal(await scenarioTabs.nth(2).getAttribute('aria-selected'), 'true')
+        await waitForText(page, 'main[data-page="product"] .ag-verdict-code', 'REVERSIBLE')
 
         const stageTabs = page.locator('main[data-page="product"] .ag-explorer-btn')
         assert.equal(await stageTabs.count(), 5)
         await stageTabs.nth(2).click()
         assert.equal(await stageTabs.nth(2).getAttribute('aria-selected'), 'true')
-        assert.ok((await page.locator('main[data-page="product"] .ag-explorer-panel').innerText()).includes('model_self_report'))
+        await waitForText(page, 'main[data-page="product"] .ag-explorer-panel', 'model_self_report')
 
+        const guardBtn = page.locator('main[data-page="product"] .ag-guard-toggle').first()
+        await guardBtn.click()
+        assert.equal(await guardBtn.getAttribute('aria-pressed'), 'true')
+        await waitForText(page, 'main[data-page="product"] .ag-guard-banner', 'model_self_report')
+        await guardBtn.click()
+
+        await revealPageForScreenshot(page)
         const productOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
         assert.ok(productOverflow <= 1, `Agateon overflow: ${productOverflow}`)
         await page.screenshot({ path: `${dir}/${locale}-${size}-${theme}-product.png`, fullPage: true })

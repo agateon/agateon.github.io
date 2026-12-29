@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onUnmounted, ref } from 'vue'
 import { useData } from 'vitepress'
 import { copyTextToClipboard } from '../copyText'
+import { useReveal } from '../useReveal'
+
+useReveal()
 
 const { localeIndex } = useData()
 const zh = computed(() => localeIndex.value === 'zh')
@@ -12,6 +15,10 @@ const activeCap = ref(0)
 const copyState = ref<{ idx: number | null; status: 'idle' | 'copied' | 'failed' }>({ idx: null, status: 'idle' })
 
 let copyTimer: ReturnType<typeof setTimeout> | null = null
+
+onUnmounted(() => {
+  if (copyTimer) clearTimeout(copyTimer)
+})
 
 const installModes = computed(() =>
   zh.value
@@ -67,6 +74,7 @@ const capabilities = computed(() =>
   zh.value
     ? [
         {
+          index: '01',
           title: '目标驱动持续研发与断点恢复',
           short: '单目标隔离分支 + 中立 main 治理',
           body: 'Forge 不是一次性代码检查脚本，而是驱动 AI 代理跨会话持续交付的工程底座。每个目标在 .agents/goals/<goal_id>/ 下维护独立的 GOAL.md、TASKS.yaml、ACCEPTANCE.json 与只追加 PROGRESS.jsonl 账本，并运行在独立分支（dev/goal/<goal_id>）上，任何会话中断都可无损恢复。',
@@ -74,6 +82,7 @@ const capabilities = computed(() =>
           boundary: '禁止直接向默认分支 push、禁止 --force 与 git branch -D；发布流程遵循 RELEASE_POLICY.md 的确定性门禁要求。',
         },
         {
+          index: '02',
           title: '硬会话隔离与防自审门禁',
           short: '加锁前身份校验，堵死同源伪装评审',
           body: '所有代码、测试、脚本与受保护文档改动不可跳过评审直接 DONE。协议在加锁前校验规范化归属身份与会话隔离，拒绝匿名评审者、伪造后缀别名与同会话自审。',
@@ -81,6 +90,7 @@ const capabilities = computed(() =>
           boundary: '100% 落在纯文档白名单且不属于受保护文档的改动可单轮完成，避免过度仪式。',
         },
         {
+          index: '03',
           title: '告警门禁与高影响面不变式',
           short: '确定性验证信号引擎（verify_signals.py）',
           body: '内置确定性验证信号引擎：自动剥离 ANSI 转义序列与回车符捕获验证告警，支持配置 fail_on_warning_patterns 遇告警即失败，并在触及 monorepo 高影响面 glob 或收敛验收节点（T998/T999）时自动触发 invariant_cmds。',
@@ -88,6 +98,7 @@ const capabilities = computed(() =>
           boundary: '本地 run-verify 回执防止参数遗漏与口头误报，但不能替代可信 CI 在不可信开发机上提供密码学执行证明。',
         },
         {
+          index: '04',
           title: '有界并发与产物 DAG',
           short: '多目标协同与防搭便车发布校验',
           body: '当 max_concurrency > 1 时，通过工作单元级租约、互斥资源隔离与产物 DAG（含环检测）协调并发任务；遇到语义冲突自动降级串行。',
@@ -95,6 +106,7 @@ const capabilities = computed(() =>
           boundary: '支持多目标伞状验收与跨目标调度，所有集成均受严格祖先与树摘要校验约束。',
         },
         {
+          index: '05',
           title: '跨平台原生支持与分权 CI',
           short: 'Linux / macOS / Windows · GitHub / Gitea / Bare Git',
           body: '原生支持 Linux、macOS 与 Windows（UTF-8 / LF 契约、静态跨平台卫生检查与 windows-smoke CI 实测）。GitHub 路径采用双阶段权限隔离：低权限 connector-seal（contents:read）负责运行验证与封存回执；高权限 trusted-tx-writeback（contents:write）仅在默认分支执行 CAS 写回，绝不运行候选 PR 中的任何代码。',
@@ -104,6 +116,7 @@ const capabilities = computed(() =>
       ]
     : [
         {
+          index: '01',
           title: 'Continuous Goal-Driven Delivery & Recovery',
           short: 'Single-goal branches + neutral-main governance',
           body: 'Forge is not a one-off linter — it is an autonomous engineering protocol for real multi-session repository delivery. Each goal tracks GOAL.md, TASKS.yaml, ACCEPTANCE.json, and an append-only PROGRESS.jsonl ledger under .agents/goals/<goal_id>/ on its own branch (dev/goal/<goal_id>) so any interrupted session resumes cleanly.',
@@ -111,6 +124,7 @@ const capabilities = computed(() =>
           boundary: 'Direct pushes to default_branch, --force, and git branch -D are blocked. Releases follow the deterministic checks codified in RELEASE_POLICY.md.',
         },
         {
+          index: '02',
           title: 'Hard Session Isolation & Anti-Self-Review',
           short: 'Pre-lock identity checks close self-approval bypasses',
           body: 'Code, test, script, CI, and protected doc edits cannot jump directly to DONE. Pre-lock canonical owner and session isolation checks reject anonymous reviewers, synthetic suffixes, and same-session self-approval.',
@@ -118,6 +132,7 @@ const capabilities = computed(() =>
           boundary: 'Pure doc edits matching 100% doc_only_globs outside protected_docs may complete in one round without ceremony.',
         },
         {
+          index: '03',
           title: 'Warning Gates & Blast-Radius Invariants',
           short: 'Deterministic verification signals (verify_signals.py)',
           body: 'Built-in deterministic signal engine strips ANSI escapes and carriage returns to capture warnings, fails closed on fail_on_warning_patterns, and auto-runs invariant_cmds whenever edits hit monorepo-safe high-blast-radius globs or T998/T999 convergence gates.',
@@ -125,6 +140,7 @@ const capabilities = computed(() =>
           boundary: 'Local run-verify receipts prevent omission and misreporting, not cryptographic execution proof on untrusted local machines — trusted CI remains required.',
         },
         {
+          index: '04',
           title: 'Bounded Concurrency & Artifact DAG',
           short: 'Multi-goal orchestration & anti-piggyback gates',
           body: 'Supports max_concurrency > 1 via per-unit leases, mutex resource guards, and an artifact-driven DAG with cycle detection. Semantic conflicts automatically degrade to serial execution.',
@@ -132,6 +148,7 @@ const capabilities = computed(() =>
           boundary: 'Multi-goal umbrella acceptance and release completion verify actual delivery ancestry on the authoritative default branch.',
         },
         {
+          index: '05',
           title: 'Cross-Platform Support & Split-Privilege CI',
           short: 'Linux / macOS / Windows · GitHub / Gitea / Bare Git',
           body: 'Runs natively across Linux, macOS, and Windows (enforced by LF/UTF-8 contracts, static cross-platform hygiene checks, and windows-smoke CI). On GitHub, read-only connector-seal (contents:read) verifies and seals payloads while trusted-tx-writeback (contents:write) applies CAS updates strictly on the pinned default branch — candidate code never touches write tokens.',
@@ -169,6 +186,8 @@ const copy = computed(() =>
         ctaGithub: 'GitHub 源码',
         ctaReleases: '最新发布版本',
         ctaGuide: '官方接入指南',
+        stepInstall: '01 安装',
+        stepVerify: '02 验收',
         capTitle: '核心机制与工程边界',
         capSub: '统一 v0.5 协议架构已在生产仓库持续演进。点击左侧任一机制查看协议实现与明确边界。',
         mechLabel: '核心实现机制',
@@ -196,6 +215,8 @@ const copy = computed(() =>
         ctaGithub: 'Source on GitHub',
         ctaReleases: 'Latest Release',
         ctaGuide: 'Adoption Guide',
+        stepInstall: '01 INSTALL',
+        stepVerify: '02 VERIFY',
         capTitle: 'Core Mechanisms & Boundaries',
         capSub: 'The unified v0.5 protocol architecture is actively shipped and verified. Select a mechanism to inspect both how it works and where its boundary stops.',
         mechLabel: 'Mechanism',
@@ -223,14 +244,14 @@ const copy = computed(() =>
     <!-- HERO -->
     <section class="ag-hero">
       <div class="ag-wrap ag-hero-grid">
-        <div>
+        <div class="ag-hero-copy">
           <p class="ag-kicker"><span class="ag-kicker-dot" aria-hidden="true"></span>{{ copy.kicker }}</p>
           <h1>{{ copy.h1 }}</h1>
-          <p class="ag-lead" style="margin-top: 14px; font-weight: 600; color: var(--ag-ink);">{{ copy.h1Sub }}</p>
-          <p class="ag-lead" style="margin-top: 10px;">{{ copy.lead }}</p>
+          <p class="ag-hero-sub">{{ copy.h1Sub }}</p>
+          <p class="ag-lead ag-lead-tight">{{ copy.lead }}</p>
           <div class="ag-actions">
-            <a class="ag-btn primary" href="https://github.com/agateon/forge" target="_blank" rel="noopener">{{ copy.ctaGithub }} ↗</a>
-            <a class="ag-btn secondary" href="https://github.com/agateon/forge/releases/latest" target="_blank" rel="noopener">{{ copy.ctaReleases }} ↗</a>
+            <a class="ag-btn primary" href="https://github.com/agateon/forge" target="_blank" rel="noopener">{{ copy.ctaGithub }} <span class="ag-arrow" aria-hidden="true">↗</span></a>
+            <a class="ag-btn secondary" href="https://github.com/agateon/forge/releases/latest" target="_blank" rel="noopener">{{ copy.ctaReleases }} <span class="ag-arrow" aria-hidden="true">↗</span></a>
             <a class="ag-btn secondary" href="https://github.com/agateon/forge/blob/main/docs/ADOPTION-GUIDE.md" target="_blank" rel="noopener">{{ copy.ctaGuide }}</a>
           </div>
         </div>
@@ -255,32 +276,38 @@ const copy = computed(() =>
               {{ mode.tab }}
             </button>
           </div>
-          <div class="ag-console-body">
-            <p class="ag-console-scenario">{{ installModes[activeInstall].desc }}</p>
-            <div class="ag-cmd-box" style="margin-bottom: 12px;">
-              <code>$ {{ installModes[activeInstall].cmd }}</code>
-              <button
-                type="button"
-                class="ag-copy-btn"
-                :class="{ 'is-failed': copyState.idx === activeInstall && copyState.status === 'failed' }"
-                :data-copy-state="copyState.idx === activeInstall ? copyState.status : 'idle'"
-                aria-live="polite"
-                @click="copyInstall(activeInstall, installModes[activeInstall].cmd)"
-              >
-                {{ getCopyLabel(activeInstall) }}
-              </button>
+          <Transition name="ag-panel" mode="out-in">
+            <div :key="activeInstall" class="ag-console-body">
+              <p class="ag-console-scenario">{{ installModes[activeInstall].desc }}</p>
+              <div class="ag-cmd-stack">
+                <span class="ag-cmd-step-label">{{ copy.stepInstall }}</span>
+                <div class="ag-cmd-box">
+                  <code>$ {{ installModes[activeInstall].cmd }}</code>
+                  <button
+                    type="button"
+                    class="ag-copy-btn"
+                    :class="{ 'is-failed': copyState.idx === activeInstall && copyState.status === 'failed', 'is-copied': copyState.idx === activeInstall && copyState.status === 'copied' }"
+                    :data-copy-state="copyState.idx === activeInstall ? copyState.status : 'idle'"
+                    aria-live="polite"
+                    @click="copyInstall(activeInstall, installModes[activeInstall].cmd)"
+                  >
+                    {{ getCopyLabel(activeInstall) }}
+                  </button>
+                </div>
+                <span class="ag-cmd-step-label">{{ copy.stepVerify }}</span>
+                <div class="ag-cmd-box ag-cmd-box-follow">
+                  <code>$ {{ installModes[activeInstall].follow }}</code>
+                </div>
+              </div>
+              <p class="ag-console-prereq">{{ installModes[activeInstall].prereq }}</p>
             </div>
-            <div class="ag-cmd-box" style="margin-bottom: 10px; opacity: 0.92;">
-              <code>$ {{ installModes[activeInstall].follow }}</code>
-            </div>
-            <p class="ag-console-prereq">{{ installModes[activeInstall].prereq }}</p>
-          </div>
+          </Transition>
         </div>
       </div>
     </section>
 
     <!-- INTERACTIVE CAPABILITIES EXPLORER -->
-    <section class="ag-section">
+    <section class="ag-section" data-reveal>
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>
@@ -301,31 +328,35 @@ const copy = computed(() =>
               :class="{ active: activeCap === idx }"
               @click="activeCap = idx"
             >
+              <span class="ag-explorer-idx">{{ cap.index }}</span>
               <strong>{{ cap.title }}</strong>
               <span>{{ cap.short }}</span>
             </button>
           </div>
 
-          <div class="ag-explorer-panel" aria-live="polite">
-            <h3>{{ capabilities[activeCap].title }}</h3>
-            <p>{{ capabilities[activeCap].body }}</p>
-            <div class="ag-spec-pair">
-              <div>
-                <h4>{{ copy.mechLabel }}</h4>
-                <p>{{ capabilities[activeCap].mechanism }}</p>
-              </div>
-              <div>
-                <h4>{{ copy.boundLabel }}</h4>
-                <p>{{ capabilities[activeCap].boundary }}</p>
+          <Transition name="ag-panel" mode="out-in">
+            <div :key="activeCap" class="ag-explorer-panel" aria-live="polite">
+              <span class="ag-panel-kicker">{{ capabilities[activeCap].index }} · {{ capabilities[activeCap].short }}</span>
+              <h3>{{ capabilities[activeCap].title }}</h3>
+              <p>{{ capabilities[activeCap].body }}</p>
+              <div class="ag-spec-pair">
+                <div class="ag-spec-card">
+                  <h4>{{ copy.mechLabel }}</h4>
+                  <p>{{ capabilities[activeCap].mechanism }}</p>
+                </div>
+                <div class="ag-spec-card is-boundary">
+                  <h4>{{ copy.boundLabel }}</h4>
+                  <p>{{ capabilities[activeCap].boundary }}</p>
+                </div>
               </div>
             </div>
-          </div>
+          </Transition>
         </div>
       </div>
     </section>
 
     <!-- RESPONSIBILITY MATRIX -->
-    <section class="ag-section ag-section-alt">
+    <section class="ag-section ag-section-alt" data-reveal>
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>
@@ -352,7 +383,7 @@ const copy = computed(() =>
           </table>
         </div>
 
-        <p style="margin-top: 24px; font-size: 14.5px; color: var(--ag-muted); max-width: 72ch;">
+        <p class="ag-honest-note">
           <strong>{{ copy.honestTitle }}：</strong>{{ copy.honestBody }}
         </p>
       </div>
