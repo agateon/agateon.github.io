@@ -171,7 +171,7 @@
   - [ ] 配图：封面必须有且过了 6.5 质检；每张图一图一意、色板内、alt text 完整
   - [ ] 事实核验（硬项）：文内**每个链接都真实存在**（评审 agent 实际检查）、
         代码路径 / 版本号 / mermaid 语法正确
-  - [ ] frontmatter 四件套齐全，且正文首行显式包含 `# H1`（新文章必含）；EN 版 PNG 已用 `rsvg-convert` 预渲染入库、正文首行显式包含 `# H1`（新文章必含）、EN 版 PNG 已用 `rsvg-convert` 预渲染入库、`npm run build` 与 `verify-blog.mjs` 通过
+  - [ ] frontmatter 四件套齐全、正文首行显式包含 `# H1`（新文章必含）、EN 版 PNG 已用 `rsvg-convert` 预渲染入库、`npm run build` 与 `verify-blog.mjs` 通过
   - [ ] **中文版（若在本次范围）**：按 §9 人工重写而非机翻——发现翻译腔
         （逐句对译痕迹 / 禁用词表命中 / 英语句法直译）判 FAIL；数字与 EN 严格一致
 
