@@ -6,6 +6,7 @@ export default withMermaid(
   defineConfig({
     base: '/',
     cleanUrls: true,
+    appearance: 'dark',
     srcExclude: ['guides/**', 'brand/**'],
     head: [
       ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
@@ -41,15 +42,15 @@ export default withMermaid(
         lang: 'en-US',
         title: 'Agateon',
         description:
-          'Home of Agateon (trustworthy human-AI collaboration, in private development) and Forge (MIT open-source autonomous software engineering protocol).',
+          'Real work for AI. Real control for you. Home of Agateon (open-domain human-AI collaboration) and Forge (MIT open-source autonomous engineering protocol).',
         head: [
-          ['meta', { property: 'og:title', content: 'Agateon — AI at work. Work you can verify.' }],
+          ['meta', { property: 'og:title', content: 'Agateon — Real work for AI. Real control for you.' }],
           [
             'meta',
             {
               property: 'og:description',
               content:
-                'Home of Agateon (general-purpose verifiable AI collaboration, in private development) and Forge (MIT open-source goal-driven autonomous engineering protocol).',
+                'Research, planning, writing, and software—checked independently before anything is saved, reversible without losing your edits.',
             },
           ],
           ['meta', { property: 'og:image', content: '/social-preview.png' }],
@@ -72,7 +73,7 @@ export default withMermaid(
             ],
           },
           footer: {
-            message: 'Verifiable AI collaboration and goal-driven autonomous engineering.',
+            message: 'Real work for AI. Real control for you.',
             copyright: 'Agateon',
           },
         },
@@ -82,15 +83,15 @@ export default withMermaid(
         lang: 'zh-CN',
         title: 'Agateon',
         description:
-          'Agateon（私有研发中的通用可信人机协作产品）与 Forge（MIT 开源的目标驱动自主软件工程协议）官方网站。',
+          '把真实工作交给 AI，控制权留在你手里。Agateon（开放域人机协作）与 Forge（MIT 开源自主工程协议）官方网站。',
         head: [
-          ['meta', { property: 'og:title', content: 'Agateon — 让 AI 工作，让成果可核验。' }],
+          ['meta', { property: 'og:title', content: 'Agateon — 把真实工作交给 AI，控制权留在你手里。' }],
           [
             'meta',
             {
               property: 'og:description',
               content:
-                'Agateon（私有研发中的通用可信人机协作产品）与 Forge（MIT 开源的目标驱动自主软件工程协议）官方网站。',
+                '研究、规划、写作与软件研发——越界前先征求批准，改动先看清再落盘，随时可撤销且不覆盖你的手工修改。',
             },
           ],
           ['meta', { property: 'og:image', content: '/social-preview.png' }],
@@ -113,18 +114,20 @@ export default withMermaid(
             ],
           },
           footer: {
-            message: '可核验的 AI 协作与目标驱动自主工程。',
+            message: '把真实工作交给 AI，控制权留在你手里。',
             copyright: 'Agateon',
           },
         },
       },
     },
     themeConfig: {
-      logo: { light: '/logo-mark.svg', dark: '/logo-mark-dark-bg.svg' },
-      socialLinks: [
-        { icon: 'github', link: 'https://github.com/agateon' },
-      ],
+      logo: {
+        light: '/logo-mark.svg',
+        dark: '/logo-mark-dark-bg.svg',
+        alt: 'Agateon',
+      },
       search: { provider: 'local' },
+      socialLinks: [{ icon: 'github', link: 'https://github.com/agateon' }],
     },
   }),
 )
