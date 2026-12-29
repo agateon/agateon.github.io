@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useData } from 'vitepress'
+import { useReveal } from '../useReveal'
+
+useReveal()
 
 const { localeIndex } = useData()
 const zh = computed(() => localeIndex.value === 'zh')
@@ -8,6 +11,7 @@ const prefix = computed(() => (zh.value ? '/zh' : ''))
 
 const activeScenario = ref(0)
 const activeStage = ref(0)
+const simulateGuard = ref(false)
 
 const scenarios = computed(() =>
   zh.value
@@ -81,86 +85,106 @@ const stages = computed(() =>
   zh.value
     ? [
         {
+          num: '01',
           key: '01 · Authorization',
           short: '授权与否决账本',
           title: 'Authorization：先有清晰边界，再允许行动',
           body: '自然对话形成共识，显式约束受控制面硬保护。哪怕只读授权也经过策略评估；人类否决会写入作用域绑定的否决账本，并自动阻断关联任务。',
           protects: '防止 Agent 静默放宽权限、擅自删除或降级用户显式约束（越权直接拒绝且零落盘）。',
           refuses: '拒绝“先斩后奏”以及绕过授权评估的有界修改。',
+          guardSignal: '403 · AUTHORITY_PROTECTED（零落盘拦截）',
         },
         {
+          num: '02',
           key: '02 · Execution',
           short: '多 Harness 沙箱执行',
           title: 'Execution：复用最强原生 Harness，隔离系统边界',
           body: '不重复造封闭模型壳，而是通过统一注册表挂载 Pi、OpenCode、Codex 等原生引擎，并在操作系统隔离沙箱与受控出网代理下运行。',
           protects: '保护宿主机文件系统、凭证与外联边界，同时保留跨会话崩溃重启的快速恢复能力。',
           refuses: '拒绝将模型密钥明文落盘或让未授权子进程越界读写项目外资产。',
+          guardSignal: 'SANDBOX_ENFORCED · 出网与文件边界受控',
         },
         {
+          num: '03',
           key: '03 · Evidence',
           short: '客观回执与哈希',
           title: 'Evidence：只认机器证据，不信口头汇报',
           body: '执行结束不等于成果可信。控制面独立采集命令退出码、产物内容哈希、差异快照与运行回执，将“做了什么”固化为可追溯的结构化证据。',
           protects: '确保每一项宣称的完成状态都可回溯到真实执行记录与文件指纹。',
           refuses: '底层显式拒绝将模型自报（model_self_report）作为验收依据，切断长上下文中的自我强化幻觉。',
+          guardSignal: 'REJECTED · model_self_report 不得作为证据',
         },
         {
+          num: '04',
           key: '04 · Assurance',
           short: '独立四态裁决',
           title: 'Assurance：诚实区分通过、失败、未知与待决',
           body: '独立核验层输出严格的四态裁决：PASS / FAIL / UNKNOWN / NEEDS_HUMAN_DECISION。未确认的前提假设或缺失证据不会被包装成绿灯通过。',
           protects: '把人类的稀缺注意力集中在真正存在分歧或未确认假设的关键决策点。',
           refuses: '拒绝把“探针没跑通”或“环境报错”模糊处理成通过。',
+          guardSignal: 'UNKNOWN / NEEDS_HUMAN_DECISION · 绝不伪装绿灯',
         },
         {
+          num: '05',
           key: '05 · Application',
           short: 'CAS 写入与可反悔撤销',
           title: 'Application：可预览、可验证、随时可反悔',
           body: '最终写回工作区前执行基线哈希校验（CAS），支持预览与可逆应用。即便用户在外部手动修改了同一文件，撤销流程也会检测并保留外部编辑冲突。',
           protects: '让委托拥有安全网——敢把复杂任务交给 AI，源于随时可以无损核对与撤回。',
           refuses: '拒绝在基线已漂移时静默覆盖用户手工改动。',
+          guardSignal: 'CAS_CONFLICT · 已保留你的外部手工修改',
         },
       ]
     : [
         {
+          num: '01',
           key: '01 · Authorization',
           short: 'Policy, grants & deny ledger',
           title: 'Authorization: explicit boundaries before action',
           body: 'Natural conversation builds shared understanding while explicit human constraints are sealed by the control plane. Even read-only grants pass policy evaluation, and human denials write scope-bound entries to the deny ledger.',
           protects: 'Prevents agents from silently deleting or weakening explicit user constraints (blocked with zero disk writes).',
           refuses: 'Refuses ungranted bounded mutations and silent privilege widening.',
+          guardSignal: '403 · AUTHORITY_PROTECTED (zero disk writes)',
         },
         {
+          num: '02',
           key: '02 · Execution',
           short: 'Native harnesses in OS sandboxes',
           title: 'Execution: harness-first with OS-level isolation',
           body: 'Rather than locking you into one proprietary agent, Agateon mounts native harnesses (Pi, OpenCode, Codex) inside OS-level sandboxes with mediated network egress.',
           protects: 'Isolates host filesystems, credentials, and network egress while keeping cross-session restart recovery fast.',
           refuses: 'Refuses plaintext key sprawl on disk or unmediated cross-project memory leakage.',
+          guardSignal: 'SANDBOX_ENFORCED · filesystem & egress mediated',
         },
         {
+          num: '03',
           key: '03 · Evidence',
           short: 'Digests, exit codes & receipts',
           title: 'Evidence: objective receipts over self-reports',
           body: 'A completed turn is not a verified outcome. The control plane captures independent exit codes, artifact digests, and execution receipts as structured provenance.',
           protects: 'Grounds every claim of completion in verifiable hashes and observed execution records.',
           refuses: 'Explicitly rejects model self-reports (model_self_report) as sufficient acceptance evidence.',
+          guardSignal: 'REJECTED · model_self_report cannot certify completion',
         },
         {
+          num: '04',
           key: '04 · Assurance',
           short: 'Independent 4-state verdicts',
           title: 'Assurance: honest PASS, FAIL, UNKNOWN & NEEDS_HUMAN_DECISION',
           body: 'Independent evaluation emits four explicit states instead of forcing a binary green check. Unconfirmed assumptions and missing probes surface honestly as NEEDS_HUMAN_DECISION or UNKNOWN.',
           protects: 'Reserves human attention strictly for real tradeoffs and unresolved assumptions.',
           refuses: 'Refuses to paper over incomplete verification or inconclusive probes as passing.',
+          guardSignal: 'UNKNOWN / NEEDS_HUMAN_DECISION · never masked as PASS',
         },
         {
+          num: '05',
           key: '05 · Application',
           short: 'CAS apply & conflict-safe undo',
           title: 'Application: previewable, CAS-checked, and reversible',
           body: 'Applying results checks baseline file hashes via CAS and supports clean undo. If you edited a file manually outside Agateon, rollback preserves your external edits instead of clobbering them.',
           protects: 'Makes delegation safe by ensuring every applied change remains auditable and reversible.',
           refuses: 'Refuses silent overwrites when workspace baselines have drifted.',
+          guardSignal: 'CAS_CONFLICT · external manual edit preserved',
         },
       ],
 )
@@ -181,7 +205,9 @@ const copy = computed(() =>
         outcomeLabel: '交付与核验行为',
         verdictLabel: '核验状态',
         stageTitle: '五阶段正交控制面',
-        stageSub: 'Agateon 将一次受控委托拆分为五个严格正交的阶段，点击每一阶段查看它保护什么、拒绝什么。',
+        stageSub: 'Agateon 将一次受控委托拆分为五个严格正交的阶段。点击任意节点，或开启“模拟拦截”观察每一道关口如何挡住越界行为。',
+        guardToggleOn: '正在模拟越界拦截',
+        guardToggleOff: '模拟越界拦截',
         protectsLabel: '保护什么',
         refusesLabel: '拒绝什么',
         pillarsTitle: '面向真实工作的产品底色',
@@ -217,7 +243,9 @@ const copy = computed(() =>
         outcomeLabel: 'Delivery & assurance behavior',
         verdictLabel: 'Assurance state',
         stageTitle: 'Five-stage orthogonal control plane',
-        stageSub: 'Every bounded delegation separates five orthogonal responsibilities. Select any stage to inspect what it protects and what it refuses.',
+        stageSub: 'Every bounded delegation separates five orthogonal responsibilities. Select any stage or toggle violation simulation to see how each gate holds.',
+        guardToggleOn: 'Simulating gate block',
+        guardToggleOff: 'Simulate gate block',
         protectsLabel: 'What it protects',
         refusesLabel: 'What it refuses',
         pillarsTitle: 'Designed for real work, not dashboards',
@@ -249,17 +277,17 @@ const copy = computed(() =>
       <div class="ag-wrap">
         <p class="ag-kicker"><span class="ag-kicker-dot" aria-hidden="true"></span>{{ copy.kicker }}</p>
         <h1>{{ copy.h1 }}</h1>
-        <p class="ag-lead" style="max-width: 740px; font-weight: 600; color: var(--ag-ink); margin-top: 14px;">{{ copy.h1Sub }}</p>
-        <p class="ag-lead" style="max-width: 740px; margin-top: 10px;">{{ copy.lead }}</p>
+        <p class="ag-hero-sub ag-hero-sub-wide">{{ copy.h1Sub }}</p>
+        <p class="ag-lead ag-lead-wide">{{ copy.lead }}</p>
         <div class="ag-actions">
-          <a class="ag-btn primary" :href="prefix + '/forge'">{{ copy.ctaForge }} →</a>
-          <a class="ag-btn secondary" :href="prefix + '/research'">{{ copy.ctaResearch }} ↗</a>
+          <a class="ag-btn primary" :href="prefix + '/forge'">{{ copy.ctaForge }} <span class="ag-arrow" aria-hidden="true">→</span></a>
+          <a class="ag-btn secondary" :href="prefix + '/research'">{{ copy.ctaResearch }} <span class="ag-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
     <!-- REAL SCENARIOS & PUBLIC-SAFE WORKSPACE PREVIEW -->
-    <section class="ag-section">
+    <section class="ag-section" data-reveal>
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>
@@ -287,80 +315,106 @@ const copy = computed(() =>
               {{ sc.tab }}
             </button>
           </div>
-          <div class="ag-console-body">
-            <p class="ag-console-scenario">{{ scenarios[activeScenario].summary }}</p>
-            <ul class="ag-trace">
-              <li>
-                <span class="ag-trace-stage">{{ copy.promptLabel }}</span>
-                <span class="ag-trace-detail">“{{ scenarios[activeScenario].userPrompt }}”</span>
-              </li>
-              <li class="is-block">
-                <span class="ag-trace-stage">{{ copy.boundaryLabel }}</span>
-                <span class="ag-trace-detail">{{ scenarios[activeScenario].boundary }}</span>
-              </li>
-              <li class="is-pass">
-                <span class="ag-trace-stage">{{ copy.outcomeLabel }}</span>
-                <span class="ag-trace-detail">{{ scenarios[activeScenario].outcome }}</span>
-              </li>
-            </ul>
-            <div class="ag-console-verdict">
-              <span>{{ copy.verdictLabel }}</span>
-              <span class="ag-verdict-code" :class="scenarios[activeScenario].verdictTone">
-                {{ scenarios[activeScenario].verdict }}
-              </span>
+          <Transition name="ag-panel" mode="out-in">
+            <div :key="activeScenario" class="ag-console-body">
+              <p class="ag-console-scenario">{{ scenarios[activeScenario].summary }}</p>
+              <ul class="ag-trace">
+                <li class="is-active-step">
+                  <span class="ag-trace-stage">{{ copy.promptLabel }}</span>
+                  <span class="ag-trace-detail">“{{ scenarios[activeScenario].userPrompt }}”</span>
+                </li>
+                <li class="is-block is-active-step">
+                  <span class="ag-trace-stage">{{ copy.boundaryLabel }}</span>
+                  <span class="ag-trace-detail">{{ scenarios[activeScenario].boundary }}</span>
+                </li>
+                <li class="is-pass is-active-step">
+                  <span class="ag-trace-stage">{{ copy.outcomeLabel }}</span>
+                  <span class="ag-trace-detail">{{ scenarios[activeScenario].outcome }}</span>
+                </li>
+              </ul>
+              <div class="ag-console-verdict">
+                <div class="ag-verdict-left">
+                  <span class="ag-verdict-label">{{ copy.verdictLabel }}</span>
+                  <span class="ag-verdict-code" :class="scenarios[activeScenario].verdictTone">
+                    {{ scenarios[activeScenario].verdict }}
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
+          </Transition>
         </div>
       </div>
     </section>
 
     <!-- FIVE-STAGE ORTHOGONAL CONTROL PLANE -->
-    <section class="ag-section ag-section-alt">
+    <section class="ag-section ag-section-alt" data-reveal>
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>
             <h2>{{ copy.stageTitle }}</h2>
             <p class="ag-sub">{{ copy.stageSub }}</p>
           </div>
+          <button
+            type="button"
+            class="ag-guard-toggle"
+            :class="{ 'is-on': simulateGuard }"
+            :aria-pressed="simulateGuard"
+            @click="simulateGuard = !simulateGuard"
+          >
+            <span class="ag-guard-dot" aria-hidden="true"></span>
+            {{ simulateGuard ? copy.guardToggleOn : copy.guardToggleOff }}
+          </button>
         </div>
 
-        <div class="ag-explorer">
-          <div class="ag-explorer-nav" role="tablist">
+        <!-- Animated 5-stage horizontal pipeline strip -->
+        <div class="ag-pipeline-strip" :class="{ 'is-guard-mode': simulateGuard }" role="tablist">
+          <template v-for="(st, idx) in stages" :key="st.key">
             <button
-              v-for="(st, idx) in stages"
-              :key="st.key"
               type="button"
               role="tab"
               :aria-selected="activeStage === idx"
-              class="ag-explorer-btn"
-              :class="{ active: activeStage === idx }"
+              class="ag-explorer-btn ag-pipeline-node"
+              :class="{ active: activeStage === idx, 'is-passed': idx < activeStage, 'is-blocked-node': simulateGuard && activeStage === idx }"
               @click="activeStage = idx"
             >
-              <strong>{{ st.key }}</strong>
+              <span class="ag-pipeline-num">{{ st.num }}</span>
+              <strong>{{ st.key.split(' · ')[1] }}</strong>
               <span>{{ st.short }}</span>
             </button>
-          </div>
+            <div v-if="idx < stages.length - 1" class="ag-pipeline-wire" :class="{ 'is-lit': idx < activeStage, 'is-halted': simulateGuard && idx >= activeStage }" aria-hidden="true">
+              <svg viewBox="0 0 40 12" preserveAspectRatio="none">
+                <line x1="0" y1="6" x2="40" y2="6" class="ag-wire-base" />
+                <line x1="0" y1="6" x2="40" y2="6" class="ag-wire-flow" />
+              </svg>
+            </div>
+          </template>
+        </div>
 
-          <div class="ag-explorer-panel" aria-live="polite">
+        <Transition name="ag-panel" mode="out-in">
+          <div :key="`${activeStage}-${simulateGuard}`" class="ag-explorer-panel ag-pipeline-panel" :class="{ 'is-guard-active': simulateGuard }" aria-live="polite">
+            <div class="ag-panel-top-row">
+              <span class="ag-panel-kicker">{{ stages[activeStage].key }}</span>
+              <span v-if="simulateGuard" class="ag-guard-banner">{{ stages[activeStage].guardSignal }}</span>
+            </div>
             <h3>{{ stages[activeStage].title }}</h3>
             <p>{{ stages[activeStage].body }}</p>
             <div class="ag-spec-pair">
-              <div>
+              <div class="ag-spec-card">
                 <h4>{{ copy.protectsLabel }}</h4>
                 <p>{{ stages[activeStage].protects }}</p>
               </div>
-              <div>
+              <div class="ag-spec-card is-boundary" :class="{ 'is-highlighted': simulateGuard }">
                 <h4>{{ copy.refusesLabel }}</h4>
                 <p>{{ stages[activeStage].refuses }}</p>
               </div>
             </div>
           </div>
-        </div>
+        </Transition>
       </div>
     </section>
 
     <!-- ARCHITECTURE PILLARS -->
-    <section class="ag-section">
+    <section class="ag-section" data-reveal>
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>

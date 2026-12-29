@@ -1,15 +1,14 @@
 /* =====================================================================
    blog.css — 博客列表页 / 文章页 / 全站 footer / 注入组件的样式。
-   设计语言与博客封面品牌统一：Georgia 衬线大标题（en）、编辑部 kicker、
-   等宽数据（日期/时长）、paper 底 + teal 主色 + coral 极少点缀。
+   统一使用 Agateon Design System（Space Grotesk / Instrument Serif /
+   IBM Plex Sans / JetBrains Mono + 系统优先中文栈），与门户完全一致。
    ===================================================================== */
 
-/* ---------- 通用：衬线大标题（仅 en；zh 保持无衬线粗体保证渲染质量） ---------- */
 html[lang='en-US'] .vp-doc h1 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 40px;
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+  font-size: clamp(32px, 3.6vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   font-weight: 700;
   border-top: none;
   margin-top: 4px;
@@ -18,8 +17,9 @@ html[lang='en-US'] .vp-doc h1 {
 }
 
 html[lang='zh-CN'] .vp-doc h1 {
-  font-size: 38px;
-  line-height: 1.25;
+  font-family: 'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+  font-size: clamp(30px, 3.3vw, 38px);
+  line-height: 1.28;
   font-weight: 700;
   letter-spacing: 0.01em;
   border-top: none;
@@ -108,11 +108,11 @@ html[lang='zh-CN'] .vp-doc h1 {
   border-radius: 12px;
   text-decoration: none;
   background: var(--vp-c-bg);
-  transition: border-color 0.18s ease, transform 0.18s ease;
+  transition: border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pn-card:hover {
-  border-color: var(--vp-c-brand-2);
+  border-color: var(--vp-c-brand-1);
   transform: translateY(-2px);
 }
 
@@ -145,35 +145,41 @@ html[lang='zh-CN'] .vp-doc h1 {
   color: var(--vp-c-text-3);
 }
 
-/* ---------- SiteFooter（layout-bottom 注入） ---------- */
+/* ---------- SiteFooter（对齐门户 1200px 栅格与深邃黑曜石表面） ---------- */
 .site-footer {
-  background: #151a17;
-  color: rgba(237, 245, 241, 0.82);
-  /* ① 首页 gap：Layout 是 flex column，VPContent flex:1 会吃掉剩余空间——
-     margin-top:auto 把剩余空间吸收到 footer 上方之外，footer 贴住内容底 */
+  background: linear-gradient(180deg, #0d1612 0%, #09100d 100%);
+  color: rgba(237, 245, 241, 0.84);
+  border-top: 1px solid rgba(73, 212, 157, 0.18);
   margin-top: auto;
-  /* ② blog 页 sidebar 是 fixed(z-index:25) 且 top:0;bottom:0 占满视口，
-     滚动到底会盖住 footer——footer 提层盖回，背景不透明 */
   position: relative;
   z-index: 26;
 }
 
 .dark .site-footer {
-  background: #0e120f;
+  background: linear-gradient(180deg, #0a110e 0%, #070c0a 100%);
+  border-top-color: rgba(73, 212, 157, 0.16);
 }
 
 .sf-inner {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 32px;
-  max-width: 960px;
+  gap: 36px;
+  width: min(1200px, calc(100% - 72px));
   margin: 0 auto;
-  padding: 44px 24px 32px;
+  padding: 52px 0 38px;
+}
+
+@media (max-width: 960px) {
+  .sf-inner {
+    width: calc(100% - 48px);
+  }
 }
 
 @media (max-width: 800px) {
   .sf-inner {
+    width: calc(100% - 32px);
     grid-template-columns: 1fr 1fr;
+    padding: 40px 0 28px;
   }
   .sf-brand {
     grid-column: 1 / -1;
@@ -181,8 +187,10 @@ html[lang='zh-CN'] .vp-doc h1 {
 }
 
 .sf-brand .sf-name {
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 19px;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: #f2f7f4;
   margin: 12px 0 8px;
 }
@@ -194,25 +202,26 @@ html[lang='zh-CN'] .vp-doc h1 {
 .sf-brand .sf-tag {
   font-size: 13.5px;
   line-height: 1.65;
-  color: rgba(237, 245, 241, 0.6);
+  color: rgba(237, 245, 241, 0.62);
   margin: 0 0 10px;
-  max-width: 300px;
+  max-width: 320px;
 }
 
 .sf-brand .sf-mit {
   font-family: var(--vp-font-family-mono);
   font-size: 11.5px;
-  letter-spacing: 0.08em;
-  color: rgba(237, 245, 241, 0.42);
+  letter-spacing: 0.06em;
+  color: rgba(237, 245, 241, 0.44);
   margin: 0;
 }
 
 .sf-head {
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 600;
-  color: rgba(237, 245, 241, 0.45);
+  color: rgba(237, 245, 241, 0.46);
   margin: 4px 0 14px;
 }
 
@@ -222,15 +231,16 @@ html[lang='zh-CN'] .vp-doc h1 {
   color: rgba(237, 245, 241, 0.78);
   text-decoration: none;
   padding: 5px 0;
-  transition: color 0.15s ease;
+  transition: color 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sf-col a:hover {
-  color: #35c493;
+  color: #49d49d;
+  transform: translateX(2px);
 }
 
 .sf-bottom {
-  border-top: 1px solid rgba(237, 245, 241, 0.1);
+  border-top: 1px solid rgba(237, 245, 241, 0.08);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -241,12 +251,13 @@ html[lang='zh-CN'] .vp-doc h1 {
 }
 
 .sf-bottom a {
-  color: rgba(237, 245, 241, 0.7);
+  color: rgba(237, 245, 241, 0.72);
   text-decoration: none;
+  transition: color 0.18s ease;
 }
 
 .sf-bottom a:hover {
-  color: #35c493;
+  color: #49d49d;
 }
 
 .sf-dot {
@@ -255,63 +266,67 @@ html[lang='zh-CN'] .vp-doc h1 {
 
 /* ---------- Blog 列表页 ---------- */
 .blog-home {
-  max-width: 860px;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 40px 24px 72px;
+  padding: 44px 24px 76px;
 }
 
 .kicker {
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: 0.22em;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--vp-c-brand-1);
   margin: 0 0 14px;
 }
 
 .blog-header h1 {
-  font-size: 42px;
+  font-size: clamp(34px, 4vw, 44px);
   line-height: 1.15;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   margin: 0 0 14px;
   border-top: none;
   padding-top: 0;
 }
 
 html[lang='en-US'] .blog-header h1 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+}
+
+html[lang='zh-CN'] .blog-header h1 {
+  letter-spacing: 0.01em;
 }
 
 .blog-sub {
   font-size: 16.5px;
   color: var(--vp-c-text-2);
   margin: 0 0 36px;
-  max-width: 560px;
+  max-width: 580px;
   line-height: 1.7;
 }
 
 /* 精选最新一篇 */
 .featured-post {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 320px 1fr;
   gap: 0;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   text-decoration: none;
   background: var(--vp-c-bg);
-  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   margin-bottom: 48px;
 }
 
 .featured-post:hover {
-  border-color: var(--vp-c-brand-2);
+  border-color: var(--vp-c-brand-1);
   transform: translateY(-3px);
-  box-shadow: 0 16px 40px -18px rgba(29, 158, 117, 0.4);
+  box-shadow: 0 18px 42px -20px rgba(17, 110, 77, 0.35);
 }
 
-/* 封面按原始 1200:630 比例整幅展示（避免竖向拉伸裁出残词） */
 .featured-post img {
   width: 100%;
   aspect-ratio: 1200 / 630;
@@ -340,10 +355,10 @@ html[lang='en-US'] .blog-header h1 {
 }
 
 .fp-body h2 {
-  font-size: 27px;
+  font-size: 25px;
   line-height: 1.25;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   margin: 0;
   color: var(--vp-c-text-1);
   border-top: none;
@@ -351,7 +366,7 @@ html[lang='en-US'] .blog-header h1 {
 }
 
 html[lang='en-US'] .fp-body h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
 }
 
 .fp-desc {
@@ -379,9 +394,11 @@ html[lang='en-US'] .fp-body h2 {
   }
   .featured-post img {
     max-height: 210px;
+    border-right: 0;
+    border-bottom: 1px solid var(--vp-c-divider);
   }
   .blog-header h1 {
-    font-size: 34px;
+    font-size: 32px;
   }
 }
 
@@ -418,14 +435,16 @@ html[lang='en-US'] .fp-body h2 {
   display: flex;
   align-items: baseline;
   gap: 18px;
-  padding: 15px 4px;
+  padding: 15px 8px;
+  border-radius: 8px;
   text-decoration: none;
   border-bottom: 1px dashed var(--vp-c-divider);
-  transition: background 0.15s ease;
+  transition: background 0.18s ease, padding-left 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .post-rows a:hover {
   background: var(--vp-c-brand-soft);
+  padding-left: 14px;
 }
 
 .pr-date {

@@ -64,6 +64,11 @@ try {
         await homeTabs.nth(2).click()
         assert.ok((await page.locator('main[data-page="home"] .ag-verdict-code').innerText()).includes('PASS'))
         await homeTabs.nth(0).click()
+        const receiptBtn = page.locator('main[data-page="home"] .ag-receipt-toggle').first()
+        await receiptBtn.click()
+        const receiptText = await page.locator('main[data-page="home"] .ag-receipt-drawer').innerText()
+        assert.ok(receiptText.includes('SELF_REVIEW_FORBIDDEN'), receiptText)
+        await receiptBtn.click()
 
         const homeCopyState = await checkInteractiveCopy(page, 'main[data-page="home"] .ag-copy-btn')
 
@@ -137,6 +142,12 @@ try {
         await stageTabs.nth(2).click()
         assert.equal(await stageTabs.nth(2).getAttribute('aria-selected'), 'true')
         assert.ok((await page.locator('main[data-page="product"] .ag-explorer-panel').innerText()).includes('model_self_report'))
+        const guardBtn = page.locator('main[data-page="product"] .ag-guard-toggle').first()
+        await guardBtn.click()
+        assert.equal(await guardBtn.getAttribute('aria-pressed'), 'true')
+        const guardBanner = await page.locator('main[data-page="product"] .ag-guard-banner').innerText()
+        assert.ok(guardBanner.includes('model_self_report'), guardBanner)
+        await guardBtn.click()
 
         const productOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
         assert.ok(productOverflow <= 1, `Agateon overflow: ${productOverflow}`)

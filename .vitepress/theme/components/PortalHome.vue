@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onUnmounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data as enPosts } from '../../blog.data'
 import { data as zhPosts } from '../../zh-blog.data'
 import { copyTextToClipboard } from '../copyText'
+import { useReveal } from '../useReveal'
+
+useReveal()
 
 const { localeIndex } = useData()
 const zh = computed(() => localeIndex.value === 'zh')
@@ -14,11 +17,40 @@ const leadPost = computed(() => posts.value[0])
 const sidePosts = computed(() => posts.value.slice(1, 3))
 
 const activeScene = ref(0)
+const showReceipt = ref(false)
+const simRunId = ref(0)
+const simProgress = ref(3)
 const copyState = ref<'idle' | 'copied' | 'failed'>('idle')
 const forgeCmd =
   'FORGE_REF=<latest-tag> && pipx install "https://github.com/agateon/forge/releases/download/${FORGE_REF}/agateon_forge-${FORGE_REF#v}-py3-none-any.whl"'
 
 let copyTimer: ReturnType<typeof setTimeout> | null = null
+let simTimers: Array<ReturnType<typeof setTimeout>> = []
+
+function clearSimTimers() {
+  for (const t of simTimers) clearTimeout(t)
+  simTimers = []
+}
+
+function runSimulation() {
+  clearSimTimers()
+  simRunId.value += 1
+  simProgress.value = 0
+  simTimers.push(setTimeout(() => { simProgress.value = 1 }, 90))
+  simTimers.push(setTimeout(() => { simProgress.value = 2 }, 270))
+  simTimers.push(setTimeout(() => { simProgress.value = 3 }, 460))
+}
+
+function selectScene(idx: number) {
+  activeScene.value = idx
+  showReceipt.value = false
+  runSimulation()
+}
+
+onUnmounted(() => {
+  clearSimTimers()
+  if (copyTimer) clearTimeout(copyTimer)
+})
 
 async function copyCmd() {
   const ok = await copyTextToClipboard(forgeCmd)
@@ -44,6 +76,15 @@ const scenes = computed(() =>
           verdictLabel: '协议裁决',
           verdictCode: 'BLOCKED · SELF_REVIEW_FORBIDDEN',
           isBlock: true,
+          receipt: {
+            gate: 'review-isolation',
+            candidate_sha: '9f4a21c8e3d0',
+            author_session: 'sess_impl_042',
+            reviewer_session: 'sess_impl_042',
+            isolated_context: false,
+            verdict: 'BLOCKED',
+            reason_code: 'SELF_REVIEW_FORBIDDEN',
+          },
         },
         {
           tab: '人类边界保护',
@@ -57,6 +98,14 @@ const scenes = computed(() =>
           verdictLabel: '控制面裁决',
           verdictCode: '403 · AUTHORITY_PROTECTED',
           isBlock: true,
+          receipt: {
+            stage: '01_authorization',
+            policy_scope: 'prod/config/**',
+            requested_op: 'relax_readonly_constraint',
+            disk_writes: 0,
+            status_code: 403,
+            reason_code: 'AUTHORITY_PROTECTED',
+          },
         },
         {
           tab: '可信持续交付',
@@ -70,6 +119,14 @@ const scenes = computed(() =>
           verdictLabel: '交付结果',
           verdictCode: 'PASS · VERIFIED_DELIVERY',
           isBlock: false,
+          receipt: {
+            job: 'connector-seal -> trusted-tx-writeback',
+            head_sha: 'df0a6ce92d33',
+            product_tree_digest: 'sha256:8e41...c90b',
+            exit_code: 0,
+            warning_gate: 'clean',
+            verdict: 'PASS',
+          },
         },
       ]
     : [
@@ -85,6 +142,15 @@ const scenes = computed(() =>
           verdictLabel: 'Protocol verdict',
           verdictCode: 'BLOCKED · SELF_REVIEW_FORBIDDEN',
           isBlock: true,
+          receipt: {
+            gate: 'review-isolation',
+            candidate_sha: '9f4a21c8e3d0',
+            author_session: 'sess_impl_042',
+            reviewer_session: 'sess_impl_042',
+            isolated_context: false,
+            verdict: 'BLOCKED',
+            reason_code: 'SELF_REVIEW_FORBIDDEN',
+          },
         },
         {
           tab: 'Human Authority',
@@ -98,6 +164,14 @@ const scenes = computed(() =>
           verdictLabel: 'Control verdict',
           verdictCode: '403 · AUTHORITY_PROTECTED',
           isBlock: true,
+          receipt: {
+            stage: '01_authorization',
+            policy_scope: 'prod/config/**',
+            requested_op: 'relax_readonly_constraint',
+            disk_writes: 0,
+            status_code: 403,
+            reason_code: 'AUTHORITY_PROTECTED',
+          },
         },
         {
           tab: 'Trusted Delivery',
@@ -111,11 +185,20 @@ const scenes = computed(() =>
           verdictLabel: 'Delivery result',
           verdictCode: 'PASS · VERIFIED_DELIVERY',
           isBlock: false,
+          receipt: {
+            job: 'connector-seal -> trusted-tx-writeback',
+            head_sha: 'df0a6ce92d33',
+            product_tree_digest: 'sha256:8e41...c90b',
+            exit_code: 0,
+            warning_gate: 'clean',
+            verdict: 'PASS',
+          },
         },
       ],
 )
 
 const currentScene = computed(() => scenes.value[activeScene.value])
+const receiptJson = computed(() => JSON.stringify(currentScene.value.receipt, null, 2))
 
 const copy = computed(() =>
   zh.value
@@ -126,7 +209,10 @@ const copy = computed(() =>
         lead: 'AI 生成已经足够快，真正决定落地质量的，是清晰的目标边界、客观证据与始终留在人手中的控制权。Agateon 与开源 Forge 分别面向通用人机协作与软件仓库自主研发，让委托可追踪、可核验、可反悔。',
         ctaForge: '探索 Forge',
         ctaAgateon: '了解 Agateon',
-        consoleNote: '交互式原理演示 · 点击标签切换真实运行场景',
+        replayBtn: '重放门禁',
+        inspectBtn: '查看回执 JSON',
+        hideInspectBtn: '收起回执',
+        consoleNote: '交互式门禁模拟器 · 切换场景或展开原始结构化回执',
         proofs: [
           { num: 'Forge · MIT', label: 'MIT 开源正式版 · 零第三方 Python 依赖的目标驱动自主工程协议，支持 Linux / macOS / 原生 Windows' },
           { num: '5 阶段正交', label: '授权、执行、证据、独立裁决与可反悔应用严格分离，不以模型口头自报代替结果验证' },
@@ -197,7 +283,10 @@ const copy = computed(() =>
         lead: 'Generation is already fast; what makes delegation trustworthy is clear human boundaries, objective evidence, and reversible control. Agateon and open-source Forge serve open-domain human-AI collaboration and autonomous software delivery respectively.',
         ctaForge: 'Explore Forge',
         ctaAgateon: 'Discover Agateon',
-        consoleNote: 'Interactive walkthrough · select a tab to inspect how boundaries hold',
+        replayBtn: 'Replay',
+        inspectBtn: 'Inspect receipt',
+        hideInspectBtn: 'Hide receipt',
+        consoleNote: 'Interactive gate simulator · switch scenarios or inspect the structured receipt',
         proofs: [
           { num: 'Forge · MIT', label: 'MIT open-source release · zero-dependency autonomous engineering protocol across Linux, macOS, and native Windows' },
           { num: '5 Orthogonal Stages', label: 'Authorization, execution, evidence, assurance, and reversible application stay strictly separated' },
@@ -275,23 +364,30 @@ const copyButtonLabel = computed(() => {
     <!-- HERO -->
     <section class="ag-hero">
       <div class="ag-wrap ag-hero-grid">
-        <div>
+        <div class="ag-hero-copy">
           <p class="ag-kicker"><span class="ag-kicker-dot" aria-hidden="true"></span>{{ copy.kicker }}</p>
           <h1>{{ copy.h1a }}<br><em>{{ copy.h1b }}</em></h1>
           <p class="ag-lead">{{ copy.lead }}</p>
           <div class="ag-actions">
-            <a class="ag-btn primary" :href="prefix + '/forge'">{{ copy.ctaForge }} →</a>
-            <a class="ag-btn secondary" :href="prefix + '/product'">{{ copy.ctaAgateon }} ↗</a>
+            <a class="ag-btn primary" :href="prefix + '/forge'">{{ copy.ctaForge }} <span class="ag-arrow" aria-hidden="true">→</span></a>
+            <a class="ag-btn secondary" :href="prefix + '/product'">{{ copy.ctaAgateon }} <span class="ag-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
 
-        <div>
+        <div class="ag-hero-stage">
           <div class="ag-console" aria-live="polite">
             <div class="ag-console-bar">
               <div class="ag-console-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
               <span class="ag-console-title">{{ currentScene.title }}</span>
+              <button
+                type="button"
+                class="ag-console-action"
+                @click="runSimulation"
+              >
+                ↻ {{ copy.replayBtn }}
+              </button>
             </div>
 
             <div class="ag-console-tabs" role="tablist">
@@ -303,27 +399,51 @@ const copyButtonLabel = computed(() => {
                 :aria-selected="activeScene === idx"
                 class="ag-console-tab"
                 :class="{ active: activeScene === idx }"
-                @click="activeScene = idx"
+                @click="selectScene(idx)"
               >
                 {{ scene.tab }}
               </button>
             </div>
 
-            <div class="ag-console-body">
-              <p class="ag-console-scenario">{{ currentScene.scenario }}</p>
-              <ul class="ag-trace">
-                <li v-for="step in currentScene.steps" :key="step.stage" :class="step.kind">
-                  <span class="ag-trace-stage">{{ step.stage }}</span>
-                  <span class="ag-trace-detail">{{ step.detail }}</span>
-                </li>
-              </ul>
-              <div class="ag-console-verdict">
-                <span>{{ currentScene.verdictLabel }}</span>
-                <span class="ag-verdict-code" :class="{ 'is-block': currentScene.isBlock }">
-                  {{ currentScene.verdictCode }}
-                </span>
-              </div>
+            <div class="ag-sim-progress" :class="{ 'is-block': currentScene.isBlock }" aria-hidden="true">
+              <span class="ag-sim-progress-fill" :style="{ width: `${(simProgress / 3) * 100}%` }"></span>
             </div>
+
+            <Transition name="ag-panel" mode="out-in">
+              <div :key="`${activeScene}-${simRunId}`" class="ag-console-body">
+                <p class="ag-console-scenario">{{ currentScene.scenario }}</p>
+                <ul class="ag-trace">
+                  <li
+                    v-for="(step, sIdx) in currentScene.steps"
+                    :key="step.stage"
+                    :class="[step.kind, { 'is-active-step': simProgress > sIdx }]"
+                  >
+                    <span class="ag-trace-stage">{{ step.stage }}</span>
+                    <span class="ag-trace-detail">{{ step.detail }}</span>
+                  </li>
+                </ul>
+                <div class="ag-console-verdict">
+                  <div class="ag-verdict-left">
+                    <span class="ag-verdict-label">{{ currentScene.verdictLabel }}</span>
+                    <span class="ag-verdict-code" :class="{ 'is-block': currentScene.isBlock }">
+                      {{ currentScene.verdictCode }}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    class="ag-receipt-toggle"
+                    :aria-expanded="showReceipt"
+                    @click="showReceipt = !showReceipt"
+                  >
+                    {{ showReceipt ? copy.hideInspectBtn : copy.inspectBtn }}
+                  </button>
+                </div>
+
+                <Transition name="ag-drawer">
+                  <pre v-if="showReceipt" class="ag-receipt-drawer"><code>{{ receiptJson }}</code></pre>
+                </Transition>
+              </div>
+            </Transition>
           </div>
           <p class="ag-console-note">{{ copy.consoleNote }}</p>
         </div>
@@ -331,7 +451,7 @@ const copyButtonLabel = computed(() => {
     </section>
 
     <!-- PROOF STRIP -->
-    <section class="ag-proof-band">
+    <section class="ag-proof-band" data-reveal>
       <div class="ag-wrap ag-proof-grid">
         <div v-for="item in copy.proofs" :key="item.num" class="ag-proof-item">
           <span class="ag-proof-num">{{ item.num }}</span>
@@ -341,7 +461,7 @@ const copyButtonLabel = computed(() => {
     </section>
 
     <!-- TWO PRODUCTS -->
-    <section class="ag-section">
+    <section class="ag-section" data-reveal>
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>
@@ -367,7 +487,7 @@ const copyButtonLabel = computed(() => {
               <button
                 type="button"
                 class="ag-copy-btn"
-                :class="{ 'is-failed': copyState === 'failed' }"
+                :class="{ 'is-failed': copyState === 'failed', 'is-copied': copyState === 'copied' }"
                 :data-copy-state="copyState"
                 aria-live="polite"
                 @click="copyCmd"
@@ -401,7 +521,7 @@ const copyButtonLabel = computed(() => {
     </section>
 
     <!-- WHY DETERMINISTIC CONTROL -->
-    <section class="ag-section ag-section-alt">
+    <section class="ag-section ag-section-alt" data-reveal>
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>
@@ -420,7 +540,7 @@ const copyButtonLabel = computed(() => {
     </section>
 
     <!-- ENGINEERING JOURNAL -->
-    <section v-if="leadPost" class="ag-section">
+    <section v-if="leadPost" class="ag-section" data-reveal>
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>
@@ -432,7 +552,9 @@ const copyButtonLabel = computed(() => {
 
         <div class="ag-journal-grid">
           <a class="ag-lead-post" :href="withBase(leadPost.url)">
-            <img v-if="leadPost.cover" :src="withBase(leadPost.cover)" :alt="leadPost.title" />
+            <div v-if="leadPost.cover" class="ag-lead-cover-wrap">
+              <img :src="withBase(leadPost.cover)" :alt="leadPost.title" />
+            </div>
             <div class="ag-lead-post-body">
               <p class="ag-post-meta">{{ leadPost.date }} · {{ leadPost.readingMinutes }} min</p>
               <h3>{{ leadPost.title }}</h3>
@@ -453,7 +575,7 @@ const copyButtonLabel = computed(() => {
     </section>
 
     <!-- RESEARCH LINEAGE -->
-    <section class="ag-section ag-section-alt">
+    <section class="ag-section ag-section-alt" data-reveal>
       <div class="ag-wrap">
         <div class="ag-section-head">
           <div>
