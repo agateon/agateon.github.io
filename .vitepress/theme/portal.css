@@ -478,8 +478,8 @@ html[lang="zh-CN"] .ag-hero h1 em::after {
 
 .ag-trace li {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 12px;
   align-items: baseline;
   font: 400 12.5px/1.5 var(--ag-font-mono);
   padding: 9px 11px;
