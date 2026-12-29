@@ -300,3 +300,16 @@
       3. **行为改变**：按“是否必须零依赖跑在 CI 与离线仓库里”划出明确边界——验证与交付门禁做成无常驻进程的 Git 原生协议，审批/记忆/多会话调度放进独立的有状态控制面，并用一份可复用的状态归属决策表指导自家架构。
       4. **脱离 Agateon/Forge 成立吗**：成立——这是任何多 Agent 工程基础设施都会遇到的“验证面 vs. 协作面”解耦规律，Agateon 拆分为 Forge（MIT）与控制面只是真实案例。
     - **可公开证据**：`agateon/forge`（MIT，`v0.5.16`）、`agateon.com/forge`、`agateon.com/product`、以及 `post-02-agateon-intro` 的早期 `agateon-legacy` 对照。
+
+## 2026-12-29 选题更新
+
+- **#12 已升级并发布（2026-12-29）**：`20261229/post-01-exit-code-zero-isnt-green`（EN + ZH + `dev.to`），基于 `agateon/forge@v0.5.24` `runtime/scripts/forge_lib/verify_signals.py` 与 55 行零依赖可搬走脚本。
+
+17. **【候选】为什么跨平台 CLI 不能只靠 Windows CI 兜底：6 条零依赖静态检查规则（R1–R6）如何把 Windows 坑拦在提交前**
+    - **补哪一层**：跨平台确定性与静态卫生门禁层（衔接 Forge V518 原生 Windows 支持）。
+    - **§1.1 四问**：
+      1. **读者是谁**：在 macOS / Linux 上开发 Python 或 CLI 工具、但需要稳定支持原生 Windows 用户的工程团队。
+      2. **痛点**：每次改完代码本地全绿，推到 `windows-latest` CI 才爆编码（`cp1252`/`gbk`）、硬编码 `sh -c`、POSIX `os.killpg` 或 Microsoft Store `WindowsApps\python.exe` 空壳问题，反馈周期慢且反复返工。
+      3. **行为改变**：在本地 pre-commit / verify 阶段加 6 条纯 AST/文本静态检查规则（显式 UTF-8、禁裸 `sh -c`、跨平台进程树终止、LF `.gitattributes` 契约、路径 POSIX 归一化等），把绝大多数 Windows 回归拦在秒级本地检查。
+      4. **脱离 Agateon/Forge 成立吗**：成立——6 条规则是纯 Python 静态检查模式，任何跨平台 CLI 项目都能直接搬走，`agateon/forge@v0.5.24` `runtime/scripts/hygiene_check.py` 只是参考实现。
+    - **可公开证据**：`agateon/forge@v0.5.24` `runtime/scripts/hygiene_check.py`（R1–R6）、`.gitattributes` 与 `windows-smoke` CI 实测。
