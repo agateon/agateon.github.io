@@ -1,5 +1,15 @@
 import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
+import '@fontsource/space-grotesk/500.css'
+import '@fontsource/space-grotesk/600.css'
+import '@fontsource/space-grotesk/700.css'
+import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-sans/500.css'
+import '@fontsource/ibm-plex-sans/600.css'
+import '@fontsource/source-serif-4/500.css'
+import '@fontsource/source-serif-4/600.css'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/500.css'
 import './index.css'
 import './blog.css'
 import './portal.css'
@@ -7,10 +17,6 @@ import SiteFooter from './components/SiteFooter.vue'
 import ArticleMeta from './components/ArticleMeta.vue'
 import PostNav from './components/PostNav.vue'
 
-// 默认主题 + 三个注入位：
-//   layout-bottom      → 富 footer（全站，替代默认两行 footer）
-//   doc-top            → 文章 meta 条（ArticleMeta 自判是否博文路径）
-//   doc-footer-before  → prev/next 双卡（PostNav 自判）
 export default {
   extends: DefaultTheme,
   Layout: () =>

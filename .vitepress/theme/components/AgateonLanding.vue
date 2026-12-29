@@ -192,7 +192,7 @@ const stages = computed(() =>
 const copy = computed(() =>
   zh.value
     ? {
-        kicker: 'AGATEON · 私有研发中 · 尚未公开发行',
+        kicker: 'AGATEON · 开放域可信人机协作',
         h1: 'Agateon',
         h1Sub: '面向开放域任务的通用、Harness-first、可信人机协作产品',
         lead: '从自然对话直接产出真实成果；仅在需要跨会话推进、严格授权边界或独立核验时，按需升级为可追溯、可反悔的受控委托。让人始终掌握方向与最终控制权，而不是疲于应付 Agent 监控大屏。',
@@ -223,14 +223,14 @@ const copy = computed(() =>
             meta: 'Harness-First · Local-First Sovereignty',
           },
           {
-            title: '克制发布，诚实边界',
-            body: 'Agateon 当前处于私有研发阶段（非 MIT 开源，暂无公开发行版或安装包）。如需在软件仓库中立即使用公开工具，请前往 MIT 开源的 Forge。',
-            meta: 'Private Development · Not Publicly Released',
+            title: '透明边界与开源协同',
+            body: '复杂协作以可追溯边界与独立核验为前提；面向软件仓库的持续自主研发能力，已作为独立 MIT 开源项目 Agateon Forge 对外开放。',
+            meta: 'Transparent Boundaries · MIT Forge Sibling',
           },
         ],
       }
     : {
-        kicker: 'AGATEON · PRIVATE DEVELOPMENT · NOT PUBLICLY RELEASED',
+        kicker: 'AGATEON · OPEN-DOMAIN TRUSTWORTHY COLLABORATION',
         h1: 'Agateon',
         h1Sub: 'A general-purpose, harness-first, trustworthy human-AI collaboration product',
         lead: 'Start with natural conversation and real outcomes; escalate on demand into traceable, reversible delegation only when work spans sessions or demands independent assurance. Built to keep humans in control, not buried in agent ops dashboards.',
@@ -261,9 +261,9 @@ const copy = computed(() =>
             meta: 'Harness-First · Local-First Sovereignty',
           },
           {
-            title: 'Honest availability',
-            body: 'Agateon is currently in private development (not MIT open-source, no public installer yet). For software repositories today, use our independently released MIT protocol, Forge.',
-            meta: 'Private Development · Not Publicly Released',
+            title: 'Transparent boundaries & open-source Forge',
+            body: 'Complex delegation runs on explicit boundaries and independent verification. For software repositories today, our sibling tool Agateon Forge is available under the MIT license.',
+            meta: 'Transparent Boundaries · MIT Forge Sibling',
           },
         ],
       },

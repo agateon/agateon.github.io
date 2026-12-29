@@ -2044,3 +2044,125 @@ html[lang="zh-CN"] .ag-section h2 {
     display: none;
   }
 }
+
+/* =====================================================================
+   DESIGN.md v2 Alignment — Obsidian Agate (Dark) & Sunlit Alabaster (Light)
+   Monochrome Architectural CTAs (8px), Local Mineral Textures, Zero External CDNs
+   ===================================================================== */
+
+.ag-page {
+  --ag-paper: #F5F3EE;
+  --ag-surface: #FFFFFF;
+  --ag-surface-subtle: #EFECE4;
+  --ag-ink: #141715;
+  --ag-ink-2: #525854;
+  --ag-muted: #6E7570;
+  --ag-rule: rgba(20, 23, 21, 0.10);
+  --ag-rule-strong: rgba(20, 23, 21, 0.20);
+  --ag-teal: #0F7653;
+  --ag-teal-bright: #128C63;
+  --ag-teal-soft: #E6F4EE;
+  --ag-font-serif: 'Source Serif 4', 'Songti SC', 'Noto Serif SC', Georgia, serif;
+}
+
+html.dark .ag-page {
+  --ag-paper: #070A08;
+  --ag-surface: #101512;
+  --ag-surface-subtle: #151C18;
+  --ag-ink: #F3F6F4;
+  --ag-ink-2: #C2CBC5;
+  --ag-muted: #9CA6A0;
+  --ag-rule: rgba(243, 246, 244, 0.10);
+  --ag-rule-strong: rgba(243, 246, 244, 0.18);
+  --ag-teal: #34D399;
+  --ag-teal-bright: #6EE7B7;
+  --ag-teal-soft: rgba(52, 211, 153, 0.11);
+  --ag-console-bg: #070A08;
+  --ag-console-surface: #101512;
+  --ag-console-border: rgba(243, 246, 244, 0.11);
+}
+
+/* Sunlit Alabaster diagonal daylight cast (Light Hero) */
+.ag-hero,
+.ag-hero-v2 {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ag-paper);
+  background-image:
+    linear-gradient(128deg, rgba(20, 23, 21, 0.04) 0%, transparent 32%, rgba(20, 23, 21, 0.022) 48%, transparent 64%),
+    radial-gradient(ellipse at 82% 18%, rgba(255, 255, 255, 0.65), transparent 55%);
+}
+
+/* Obsidian Agate physical mineral corner textures (Dark Hero, 100% local WebP) */
+html.dark .ag-hero,
+html.dark .ag-hero-v2 {
+  background-color: #070A08;
+  background-image:
+    url('/textures/agate-tl.webp'),
+    url('/textures/agate-br.webp'),
+    radial-gradient(ellipse at 72% 38%, rgba(16, 185, 129, 0.12), transparent 46%);
+  background-position: left top, right bottom, center;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: min(440px, 36vw) auto, min(460px, 38vw) auto, cover;
+}
+
+/* Monochrome High-Contrast Architectural Primary CTAs (unified 8px radius) */
+.ag-btn,
+.ag-btn.primary,
+.ag-btn.secondary,
+.ag-btn-primary,
+.ag-btn-secondary,
+.ag-btn-ghost {
+  border-radius: 8px !important;
+}
+
+.ag-btn-primary,
+.ag-btn.primary {
+  background: #141715 !important;
+  color: #FAF9F6 !important;
+  border-color: #141715 !important;
+}
+
+.ag-btn-primary:hover,
+.ag-btn.primary:hover {
+  background: #262C28 !important;
+  border-color: #262C28 !important;
+}
+
+html.dark .ag-btn-primary,
+html.dark .ag-btn.primary {
+  background: #F3F4F2 !important;
+  color: #0C100E !important;
+  border-color: #F3F4F2 !important;
+}
+
+html.dark .ag-btn-primary:hover,
+html.dark .ag-btn.primary:hover {
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+/* Top specular emerald rim highlight on Dark Workbench */
+html.dark .ag-workspace,
+html.dark .ag-workbench,
+html.dark .ag-hero-card,
+html.dark .ag-bc-workbench {
+  position: relative;
+  background: rgba(16, 21, 18, 0.92);
+  border-color: rgba(243, 246, 244, 0.11);
+  box-shadow: 0 32px 72px -24px rgba(0, 0, 0, 0.82), 0 0 42px -18px rgba(52, 211, 153, 0.20);
+}
+
+html.dark .ag-workspace::before,
+html.dark .ag-workbench::before,
+html.dark .ag-hero-card::before,
+html.dark .ag-bc-workbench::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.65), transparent);
+  pointer-events: none;
+}

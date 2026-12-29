@@ -188,9 +188,9 @@ const currentDomain = computed(() => domains.value[activeDomain.value])
 const copy = computed(() =>
   zh.value
     ? {
-        h1a: '把真实工作交给 AI，',
-        h1b: '控制权留在你手里。',
-        lead: '研究、规划、写作与软件研发——越界前先征求你批准，改动先看清再落盘，随时可撤销。',
+        h1a: '放心把工作交出去。',
+        h1b: '',
+        lead: '简单事自然聊完，复杂事平滑转为长期委托。你的要求不被悄悄改写，成果经核验再落盘，随时可撤回。',
         ctaForge: '探索 Forge',
         ctaAgateon: '了解 Agateon',
         approveBtn: '批准应用',
@@ -200,7 +200,7 @@ const copy = computed(() =>
         forgeChipLine2: '✓ 测试与告警检查通过 · 0 阻塞项',
         forgeChipLine3: '✓ 独立复核通过 · 可安全合入',
         productsTitle: '两套独立产品',
-        agateonState: '私有研发中',
+        agateonState: '开放域协作',
         agateonDesc: '面向研究、规划、写作与复杂协作的通用 AI 伙伴：先给预览再落盘，撤销不覆盖你自己的修改。',
         agateonLink: '了解 Agateon →',
         forgeState: 'MIT 开源',
@@ -214,11 +214,11 @@ const copy = computed(() =>
         copyFail: '复制失败',
       }
     : {
-        h1a: 'Real work for AI.',
-        h1b: 'Real control for you.',
-        lead: 'Research, planning, writing, and software—checked independently before saving, reversible without overwriting your edits.',
+        h1a: 'Delegate work',
+        h1b: 'you can actually trust.',
+        lead: 'Handle everyday tasks in natural conversation, and upgrade complex work into verifiable delegation—your constraints stay intact, and every change is reversible.',
         ctaForge: 'Explore Forge',
-        ctaAgateon: 'Meet Agateon',
+        ctaAgateon: 'Explore Agateon',
         approveBtn: 'Approve',
         undoBtn: 'Undo',
         forgeChipTitle: 'forge · open-source repo delivery',
@@ -226,7 +226,7 @@ const copy = computed(() =>
         forgeChipLine2: '✓ Tests & warning checks passed · 0 blockers',
         forgeChipLine3: '✓ Separate review passed · Ready to merge',
         productsTitle: 'Two focused products',
-        agateonState: 'Private Dev',
+        agateonState: 'Open-Domain',
         agateonDesc: 'An open-domain AI work partner for research, planning, and writing—preview changes first and undo without losing your own edits.',
         agateonLink: 'Meet Agateon →',
         forgeState: 'MIT Open Source',
@@ -250,15 +250,15 @@ const copy = computed(() =>
         <div class="ag-hero-v2-left">
           <h1>
             <span>{{ copy.h1a }}</span>
-            <span class="ag-h1-accent">{{ copy.h1b }}</span>
+            <span v-if="copy.h1b" class="ag-h1-accent">{{ copy.h1b }}</span>
           </h1>
           <p class="ag-lead-v2">{{ copy.lead }}</p>
           <div class="ag-actions">
-            <a :href="withBase(`${prefix}/forge`)" class="ag-btn ag-btn-primary">
-              {{ copy.ctaForge }}
-            </a>
-            <a :href="withBase(`${prefix}/product`)" class="ag-btn ag-btn-ghost">
+            <a :href="withBase(`${prefix}/product`)" class="ag-btn ag-btn-primary">
               {{ copy.ctaAgateon }}
+            </a>
+            <a :href="withBase(`${prefix}/forge`)" class="ag-btn ag-btn-ghost">
+              {{ copy.ctaForge }}
             </a>
           </div>
         </div>

@@ -14,6 +14,10 @@
     "sync:brand": "node scripts/sync-brand.mjs"
   },
   "devDependencies": {
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/source-serif-4": "^6.0.2",
+    "@fontsource/space-grotesk": "^6.0.1",
     "mermaid": "^11.4.1",
     "vitepress": "^1.6.3",
     "vitepress-plugin-mermaid": "^2.0.17"

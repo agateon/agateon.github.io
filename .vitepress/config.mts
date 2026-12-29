@@ -1,26 +1,16 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
-import { getAllPosts } from './posts'
 
 export default withMermaid(
   defineConfig({
     base: '/',
     cleanUrls: true,
     appearance: 'dark',
-    srcExclude: ['guides/**', 'brand/**'],
+    srcExclude: ['guides/**', 'brand/**', 'DESIGN.md'],
     head: [
       ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
       ['link', { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
       ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
-      ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-      ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-      [
-        'link',
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap',
-        },
-      ],
       [
         'script',
         {
@@ -42,38 +32,29 @@ export default withMermaid(
         lang: 'en-US',
         title: 'Agateon',
         description:
-          'Real work for AI. Real control for you. Home of Agateon (open-domain human-AI collaboration) and Forge (MIT open-source autonomous engineering protocol).',
+          'Delegate work you can actually trust. Handle everyday tasks in natural conversation, and upgrade complex work into verifiable delegation.',
         head: [
-          ['meta', { property: 'og:title', content: 'Agateon — Real work for AI. Real control for you.' }],
+          ['meta', { property: 'og:title', content: 'Agateon — Delegate work you can actually trust.' }],
           [
             'meta',
             {
               property: 'og:description',
               content:
-                'Research, planning, writing, and software—checked independently before anything is saved, reversible without losing your edits.',
+                'Handle everyday tasks in natural conversation, and upgrade complex work into verifiable delegation—your constraints stay intact, and every change is reversible.',
             },
           ],
           ['meta', { property: 'og:image', content: '/social-preview.png' }],
         ],
         themeConfig: {
           nav: [
-            { text: 'Home', link: '/' },
             { text: 'Agateon', link: '/product' },
             { text: 'Forge', link: '/forge' },
             { text: 'Research', link: '/research' },
             { text: 'Blog', link: '/blog/' },
             { text: 'About', link: '/about' },
           ],
-          sidebar: {
-            '/blog/': [
-              {
-                text: 'Blog',
-                items: getAllPosts('en').map((p) => ({ text: p.title, link: p.url })),
-              },
-            ],
-          },
           footer: {
-            message: 'Real work for AI. Real control for you.',
+            message: 'Delegate work you can actually trust.',
             copyright: 'Agateon',
           },
         },
@@ -83,38 +64,29 @@ export default withMermaid(
         lang: 'zh-CN',
         title: 'Agateon',
         description:
-          '把真实工作交给 AI，控制权留在你手里。Agateon（开放域人机协作）与 Forge（MIT 开源自主工程协议）官方网站。',
+          '放心把工作交出去。简单事自然聊完，复杂事平滑转为长期委托。你的要求不被悄悄改写，成果经核验再落盘，随时可撤回。',
         head: [
-          ['meta', { property: 'og:title', content: 'Agateon — 把真实工作交给 AI，控制权留在你手里。' }],
+          ['meta', { property: 'og:title', content: 'Agateon — 放心把工作交出去。' }],
           [
             'meta',
             {
               property: 'og:description',
               content:
-                '研究、规划、写作与软件研发——越界前先征求批准，改动先看清再落盘，随时可撤销且不覆盖你的手工修改。',
+                '简单事自然聊完，复杂事平滑转为长期委托。你的要求不被悄悄改写，成果经核验再落盘，随时可撤回。',
             },
           ],
           ['meta', { property: 'og:image', content: '/social-preview.png' }],
         ],
         themeConfig: {
           nav: [
-            { text: '首页', link: '/zh/' },
-            { text: 'Agateon', link: '/zh/product' },
+            { text: '产品', link: '/zh/product' },
             { text: 'Forge', link: '/zh/forge' },
             { text: '研究与历史', link: '/zh/research' },
             { text: '博客', link: '/zh/blog/' },
             { text: '关于', link: '/zh/about' },
           ],
-          sidebar: {
-            '/zh/blog/': [
-              {
-                text: '博客',
-                items: getAllPosts('zh').map((p) => ({ text: p.title, link: p.url })),
-              },
-            ],
-          },
           footer: {
-            message: '把真实工作交给 AI，控制权留在你手里。',
+            message: '放心把工作交出去。',
             copyright: 'Agateon',
           },
         },
@@ -126,7 +98,28 @@ export default withMermaid(
         dark: '/logo-mark-dark-bg.svg',
         alt: 'Agateon',
       },
-      search: { provider: 'local' },
+      search: {
+        provider: 'local',
+        options: {
+          locales: {
+            root: {
+              translations: {
+                button: { buttonText: 'Search', buttonAriaLabel: 'Search' },
+              },
+            },
+            zh: {
+              translations: {
+                button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
+                modal: {
+                  noResultsText: '未找到相关内容',
+                  resetButtonTitle: '清空查询',
+                  footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' },
+                },
+              },
+            },
+          },
+        },
+      },
       socialLinks: [{ icon: 'github', link: 'https://github.com/agateon' }],
     },
   }),
