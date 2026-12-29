@@ -116,7 +116,7 @@ try {
         await page.screenshot({ path: `${dir}/${locale}-${size}-${theme}.png`, fullPage: true })
 
         // 2. Navigate Home -> Forge
-        await page.locator('main[data-page="home"] .ag-actions a').first().click()
+        await page.locator(`main[data-page="home"] .ag-actions a[href$="${forgePath}"]`).first().click()
         await page.waitForURL((u) => u.pathname === forgePath)
         const forgeHeading = page.locator('main[data-page="forge"] .ag-hero h1')
         await forgeHeading.waitFor({ timeout: 10000 })
@@ -153,7 +153,7 @@ try {
         // 3. Browser Back -> Home -> Navigate to Agateon (/product)
         await page.goBack()
         await page.locator('main[data-page="home"] h1').waitFor({ timeout: 10000 })
-        await page.locator('main[data-page="home"] .ag-actions a').nth(1).click()
+        await page.locator(`main[data-page="home"] .ag-actions a[href$="${productPath}"]`).first().click()
         await page.waitForURL((u) => u.pathname === productPath)
         const productHeading = page.locator('main[data-page="product"] .ag-hero h1')
         await productHeading.waitFor({ timeout: 10000 })

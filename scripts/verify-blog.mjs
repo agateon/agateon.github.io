@@ -26,10 +26,10 @@ try {
       const errors = []
       page.on('pageerror', (e) => errors.push(e.message))
 
-      // 1. Load Home and discover the latest lead post dynamically (drift-free)
+      // 1. Load Home and discover the latest journal post dynamically (drift-free)
       const home = await page.goto(origin + prefix + '/', { waitUntil: 'networkidle' })
       assert.equal(home.status(), 200)
-      const leadLink = page.locator('.ag-lead-post').first()
+      const leadLink = page.locator('.ag-journal-row-v2, .ag-lead-post').first()
       await leadLink.waitFor()
       const href = await leadLink.getAttribute('href')
       assert.ok(href && href.includes('/blog/'), `Unexpected lead post href: ${href}`)
@@ -52,12 +52,17 @@ try {
       assert.ok(overflow <= 2, `${href} horizontal overflow: ${overflow}`)
       await page.screenshot({ path: `${dir}/${locale}-${size}.png`, fullPage: true })
 
-      // 3. Verify blog index renders cleanly
+      // 3. Verify editorial blog index renders cleanly with 4-pillar filter and zero forced sidebar
       const idxRes = await page.goto(origin + prefix + '/blog/', { waitUntil: 'networkidle' })
       assert.equal(idxRes.status(), 200)
+      await page.locator('.ag-blog-index').waitFor()
+      const sidebarCount = await page.locator('.VPSidebar').count()
+      assert.equal(sidebarCount, 0, `${prefix}/blog/ must not render forced VPSidebar`)
+      const idxOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      assert.ok(idxOverflow <= 2, `${prefix}/blog/ horizontal overflow: ${idxOverflow}`)
       assert.equal(errors.length, 0, errors.join('\n'))
 
-      results.push({ locale, size, latestPost: href, article: 'PASS', cover: 'PASS', homeNavigation: 'PASS' })
+      results.push({ locale, size, latestPost: href, article: 'PASS', cover: 'PASS', blogIndex: 'PASS', homeNavigation: 'PASS' })
       await ctx.close()
     }
   }
