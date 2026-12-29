@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#FAF9F4"/>
+
+  <!-- Left geometric accent bar -->
+  <rect x="64" y="64" width="10" height="502" fill="#1D9E75"/>
+
+  <!-- Top kicker -->
+  <text x="104" y="106" font-family="Noto Sans SC, Space Grotesk, sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#1D9E75">AGATEON 工程实录 · 验证门禁</text>
+
+  <!-- Main Title -->
+  <text x="104" y="198" font-family="Noto Sans SC, Space Grotesk, sans-serif" font-size="56" font-weight="700" fill="#1A1A18">Exit Code 0</text>
+  <text x="104" y="272" font-family="Noto Sans SC, Space Grotesk, sans-serif" font-size="56" font-weight="700" fill="#D85A30">不等于没出事</text>
+
+  <!-- Subtitle -->
+  <text x="104" y="340" font-family="Noto Sans SC, IBM Plex Sans, sans-serif" font-size="26" font-weight="500" fill="#1A1A18">给 AI 编码流水线加上告警门禁</text>
+  <text x="104" y="380" font-family="Noto Sans SC, IBM Plex Sans, sans-serif" font-size="26" font-weight="500" fill="#1A1A18">与高影响面不变式</text>
+
+  <!-- Right visual: Gate inspection diagram -->
+  <rect x="740" y="92" width="396" height="446" rx="14" fill="#FAF9F4" stroke="#1A1A18" stroke-width="3"/>
+
+  <!-- Top terminal strip -->
+  <rect x="740" y="92" width="396" height="48" rx="14" fill="#1A1A18"/>
+  <rect x="740" y="122" width="396" height="18" fill="#1A1A18"/>
+  <circle cx="770" cy="116" r="6" fill="#D85A30"/>
+  <circle cx="792" cy="116" r="6" fill="#FAF9F4"/>
+  <circle cx="814" cy="116" r="6" fill="#1D9E75"/>
+  <text x="842" y="122" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" fill="#FAF9F4">verify_signals</text>
+
+  <!-- Signal 1 -->
+  <rect x="768" y="166" width="340" height="68" rx="8" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2.5"/>
+  <rect x="768" y="166" width="10" height="68" rx="3" fill="#1D9E75"/>
+  <text x="794" y="196" font-family="JetBrains Mono, monospace" font-size="19" font-weight="700" fill="#1A1A18">exit_code = 0</text>
+  <text x="794" y="220" font-family="Noto Sans SC, sans-serif" font-size="16" fill="#1A1A18">局部单测通过</text>
+
+  <!-- Signal 2 -->
+  <rect x="768" y="254" width="340" height="84" rx="8" fill="#D85A30"/>
+  <text x="792" y="286" font-family="Noto Sans SC, JetBrains Mono, sans-serif" font-size="18" font-weight="700" fill="#FAF9F4">(!) 告警门禁触发阻断</text>
+  <text x="792" y="316" font-family="Noto Sans SC, JetBrains Mono, sans-serif" font-size="15" fill="#FAF9F4">剥离 ANSI · 命中 fail_on_warning</text>
+
+  <!-- Signal 3 -->
+  <rect x="768" y="358" width="340" height="84" rx="8" fill="#7F77DD"/>
+  <text x="792" y="390" font-family="Noto Sans SC, JetBrains Mono, sans-serif" font-size="18" font-weight="700" fill="#FAF9F4">命中高影响面路径</text>
+  <text x="792" y="420" font-family="Noto Sans SC, JetBrains Mono, sans-serif" font-size="15" fill="#FAF9F4">package.json -> 强制全量不变式</text>
+
+  <!-- Bottom status pill -->
+  <rect x="768" y="462" width="340" height="52" rx="8" fill="#1A1A18"/>
+  <text x="938" y="495" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#FAF9F4">合并前确定性拦截</text>
+
+  <!-- Footer -->
+  <line x1="104" y1="504" x2="680" y2="504" stroke="#1A1A18" stroke-width="2"/>
+  <text x="104" y="544" font-family="JetBrains Mono, monospace" font-size="20" font-weight="600" fill="#1A1A18">agateon.com/zh/blog</text>
+  <text x="480" y="544" font-family="JetBrains Mono, monospace" font-size="20" fill="#1D9E75">2026-12-29</text>
+</svg>

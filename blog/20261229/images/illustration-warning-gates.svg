@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520">
+  <rect width="900" height="520" fill="#FAF9F4"/>
+
+  <!-- Header -->
+  <text x="40" y="48" font-family="Space Grotesk, IBM Plex Sans, sans-serif" font-size="24" font-weight="700" fill="#1A1A18">Naive Exit-Code Check vs. Deterministic Signal Gates</text>
+  <line x1="40" y1="66" x2="860" y2="66" stroke="#1A1A18" stroke-width="2"/>
+
+  <!-- LEFT PANEL: BEFORE (Naive) -->
+  <rect x="40" y="88" width="390" height="392" rx="12" fill="#FAF9F4" stroke="#D85A30" stroke-width="3"/>
+  <rect x="40" y="88" width="390" height="46" rx="12" fill="#D85A30"/>
+  <rect x="40" y="118" width="390" height="16" fill="#D85A30"/>
+  <text x="64" y="118" font-family="Space Grotesk, IBM Plex Sans, sans-serif" font-size="19" font-weight="700" fill="#FAF9F4">BEFORE · Exit Code Only</text>
+
+  <!-- Step 1 -->
+  <rect x="64" y="156" width="342" height="62" rx="8" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2"/>
+  <text x="82" y="182" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#1A1A18">Agent edits vite.config.ts</text>
+  <text x="82" y="204" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1A1A18">Runs narrow unit test only</text>
+
+  <line x1="235" y1="218" x2="235" y2="244" stroke="#1A1A18" stroke-width="2.5"/>
+  <polygon points="235,248 228,238 242,238" fill="#1A1A18"/>
+
+  <!-- Step 2 -->
+  <rect x="64" y="250" width="342" height="82" rx="8" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2"/>
+  <text x="82" y="276" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#1D9E75">exit_code == 0</text>
+  <text x="82" y="298" font-family="JetBrains Mono, monospace" font-size="13" fill="#D85A30">\x1b[33m(!) chunk > 500kB</text>
+  <text x="82" y="318" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#1A1A18">Colored warning + config change ignored</text>
+
+  <line x1="235" y1="332" x2="235" y2="358" stroke="#D85A30" stroke-width="2.5"/>
+  <polygon points="235,362 228,352 242,352" fill="#D85A30"/>
+
+  <!-- Outcome -->
+  <rect x="64" y="364" width="342" height="92" rx="8" fill="#D85A30"/>
+  <text x="235" y="398" text-anchor="middle" font-family="Space Grotesk, IBM Plex Sans, sans-serif" font-size="19" font-weight="700" fill="#FAF9F4">SILENT REGRESSION MERGED</text>
+  <text x="235" y="426" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="15" fill="#FAF9F4">Green badge hides broken build</text>
+  <text x="235" y="446" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="15" fill="#FAF9F4">and skipped repo-wide invariants</text>
+
+  <!-- RIGHT PANEL: AFTER (Signal Gates) -->
+  <rect x="470" y="88" width="390" height="392" rx="12" fill="#FAF9F4" stroke="#1D9E75" stroke-width="3"/>
+  <rect x="470" y="88" width="390" height="46" rx="12" fill="#1D9E75"/>
+  <rect x="470" y="118" width="390" height="16" fill="#1D9E75"/>
+  <text x="494" y="118" font-family="Space Grotesk, IBM Plex Sans, sans-serif" font-size="19" font-weight="700" fill="#FAF9F4">AFTER · Signal + Invariant Gates</text>
+
+  <!-- Gate 1: ANSI strip + warning regex -->
+  <rect x="494" y="156" width="342" height="80" rx="8" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2"/>
+  <rect x="494" y="156" width="10" height="80" rx="3" fill="#D85A30"/>
+  <text x="518" y="182" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#1A1A18">1. Warning Gate</text>
+  <text x="518" y="204" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1A1A18">Strip ANSI + CR, match regex</text>
+  <text x="518" y="224" font-family="JetBrains Mono, monospace" font-size="13" fill="#D85A30">fail_on_warning -> fail closed</text>
+
+  <line x1="665" y1="236" x2="665" y2="256" stroke="#1A1A18" stroke-width="2.5"/>
+  <polygon points="665,260 658,250 672,250" fill="#1A1A18"/>
+
+  <!-- Gate 2: Blast radius -->
+  <rect x="494" y="262" width="342" height="80" rx="8" fill="#FAF9F4" stroke="#1A1A18" stroke-width="2"/>
+  <rect x="494" y="262" width="10" height="80" rx="3" fill="#7F77DD"/>
+  <text x="518" y="288" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#1A1A18">2. Blast-Radius Escalation</text>
+  <text x="518" y="310" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1A1A18">Recompute git diff vs 14 globs</text>
+  <text x="518" y="330" font-family="JetBrains Mono, monospace" font-size="13" fill="#7F77DD">Hit -> auto-run invariant_cmds</text>
+
+  <line x1="665" y1="342" x2="665" y2="362" stroke="#1D9E75" stroke-width="2.5"/>
+  <polygon points="665,366 658,356 672,356" fill="#1D9E75"/>
+
+  <!-- Outcome -->
+  <rect x="494" y="368" width="342" height="88" rx="8" fill="#1D9E75"/>
+  <text x="665" y="402" text-anchor="middle" font-family="Space Grotesk, IBM Plex Sans, sans-serif" font-size="19" font-weight="700" fill="#FAF9F4">BOUND, VERIFIABLE GREEN</text>
+  <text x="665" y="428" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="15" fill="#FAF9F4">Config SHA pinned · Diff recomputed</text>
+  <text x="665" y="448" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="15" fill="#FAF9F4">Zero silent warning or config bypass</text>
+</svg>
