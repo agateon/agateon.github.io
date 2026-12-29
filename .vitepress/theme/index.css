@@ -1,6 +1,6 @@
-/* Agateon Unified Design System — Global Tokens, Atmospheric Canvas & Shell Chrome
+/* Agateon Unified Design System — Global Tokens, Atmospheric Canvas, Navbar & Footer
    Sunlit Alabaster (Light) / Obsidian Agate (Dark)
-   100% locally bundled fonts & mineral textures — zero external CDN dependencies. */
+   100% locally bundled fonts & mineral/window-light textures — zero external CDN dependencies. */
 
 :root {
   --vp-c-brand-1: #0F7653;
@@ -8,20 +8,20 @@
   --vp-c-brand-3: #0B5C40;
   --vp-c-brand-soft: #E6F4EE;
 
-  --vp-c-bg: #F5F3EE;
-  --vp-c-bg-alt: #EFECE4;
+  --vp-c-bg: #FAF8F4;
+  --vp-c-bg-alt: #F3EFE7;
   --vp-c-bg-elv: #FFFFFF;
-  --vp-c-bg-soft: #FAF9F6;
+  --vp-c-bg-soft: #FCFBF8;
   --vp-c-text-1: #141715;
-  --vp-c-text-2: #525854;
+  --vp-c-text-2: #4E5550;
   --vp-c-text-3: #6E7570;
-  --vp-c-divider: rgba(20, 23, 21, 0.11);
+  --vp-c-divider: rgba(20, 23, 21, 0.10);
 
-  --agateon-paper: #F5F3EE;
+  --agateon-paper: #FAF8F4;
   --agateon-surface: #FFFFFF;
-  --agateon-surface-subtle: #EFECE4;
+  --agateon-surface-subtle: #F3EFE7;
   --agateon-ink: #141715;
-  --agateon-ink-2: #525854;
+  --agateon-ink-2: #4E5550;
   --agateon-cta-bg: #141715;
   --agateon-cta-ink: #FAF9F6;
   --agateon-cta-hover: #262C28;
@@ -60,24 +60,17 @@ html.dark {
 }
 
 /* =====================================================================
-   SITE-WIDE ATMOSPHERIC CANVAS (ALL PAGES: Home, Product, Forge, Blog, Docs)
-   Never a dead flat solid-color background on any route.
+   SITE-WIDE ATMOSPHERIC CANVAS (ALL PAGES)
+   Light: Luminous Sunlit Alabaster (#FAF8F4) + warm architectural window-light shadow SVG
+   Dark:  Obsidian Agate (#070A08) + pure mineral corner textures + soft emerald ambient glow
    ===================================================================== */
 .Layout,
 .VPContent {
-  background-color: #F5F3EE;
-  background-image:
-    linear-gradient(124deg,
-      rgba(20, 23, 21, 0.065) 0%,
-      rgba(20, 23, 21, 0.055) 13%,
-      rgba(255, 255, 255, 0.52) 19%,
-      rgba(255, 255, 255, 0.36) 27%,
-      rgba(20, 23, 21, 0.048) 34%,
-      rgba(20, 23, 21, 0.015) 45%,
-      transparent 56%,
-      rgba(20, 23, 21, 0.032) 78%,
-      rgba(20, 23, 21, 0.055) 100%),
-    radial-gradient(ellipse 68% 52% at 76% 18%, rgba(255, 255, 255, 0.72), transparent 62%);
+  background-color: #FAF8F4;
+  background-image: url('/textures/window-light.svg');
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
   background-attachment: fixed;
 }
 
@@ -87,20 +80,20 @@ html.dark .VPContent {
   background-image:
     url('/textures/agate-tl.webp'),
     url('/textures/agate-br.webp'),
-    radial-gradient(ellipse 52% 46% at 76% 24%, rgba(16, 185, 129, 0.11), transparent 58%),
+    radial-gradient(ellipse 52% 46% at 76% 24%, rgba(16, 185, 129, 0.10), transparent 58%),
     radial-gradient(ellipse 42% 38% at 14% 78%, rgba(15, 118, 83, 0.08), transparent 60%);
   background-position: left top, right bottom, center, center;
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
-  background-size: min(460px, 34vw) auto, min(480px, 36vw) auto, cover, cover;
+  background-size: min(440px, 32vw) auto, min(440px, 32vw) auto, cover, cover;
   background-attachment: fixed;
 }
 
 /* Bespoke translucent navbar blending into Alabaster / Obsidian canvas */
 .VPNavBar {
-  background-color: rgba(245, 243, 238, 0.84) !important;
+  background-color: rgba(250, 248, 244, 0.84) !important;
   backdrop-filter: saturate(140%) blur(16px);
   -webkit-backdrop-filter: saturate(140%) blur(16px);
-  border-bottom: 1px solid rgba(20, 23, 21, 0.10);
+  border-bottom: 1px solid rgba(20, 23, 21, 0.09);
   transition: background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 160ms ease;
 }
 
@@ -153,7 +146,7 @@ html.dark .VPNavBar {
 .VPNavBarSearchButton .DocSearch-Button {
   border-radius: 8px;
   border: 1px solid var(--vp-c-divider);
-  background: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.72);
   height: 34px;
   padding: 0 12px;
 }
@@ -173,6 +166,133 @@ html.dark .VPNavBarSearchButton .DocSearch-Button {
 
 .VPHome .VPContent {
   padding-bottom: 0;
+}
+
+/* =====================================================================
+   SITE FOOTER (Unified 1200px 4-Column Architectural Footer)
+   ===================================================================== */
+.site-footer {
+  position: relative;
+  z-index: 5;
+  border-top: 1px solid var(--vp-c-divider);
+  background: rgba(248, 245, 239, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--vp-c-text-2);
+  margin-top: 40px;
+}
+
+html.dark .site-footer {
+  background: rgba(9, 13, 11, 0.90);
+}
+
+.sf-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+  display: grid;
+  grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.sf-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sf-logo-dark {
+  display: none;
+}
+
+html.dark .sf-logo-light {
+  display: none;
+}
+
+html.dark .sf-logo-dark {
+  display: block;
+}
+
+.sf-name {
+  font-family: var(--agateon-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-1);
+}
+
+.sf-tag {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+  margin: 0 0 12px;
+  max-width: 310px;
+}
+
+.sf-mit {
+  font: 500 12px/1.4 var(--vp-font-family-mono);
+  color: var(--vp-c-text-3);
+  margin: 0;
+}
+
+.sf-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sf-head {
+  font: 600 12.5px/1.2 var(--vp-font-family-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-1);
+  margin: 0 0 6px;
+}
+
+.sf-col a {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  width: fit-content;
+  transition: color 0.16s ease;
+}
+
+.sf-col a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.sf-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  border-top: 1px solid var(--vp-c-divider);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 12.5px/1.4 var(--vp-font-family-mono);
+  color: var(--vp-c-text-3);
+}
+
+.sf-bottom a {
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+}
+
+.sf-bottom a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 860px) {
+  .sf-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    padding: 40px 20px 32px;
+  }
+  .sf-brand {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Dark-mode architectural SVG cover matte framing (never filter: invert(1)) */
