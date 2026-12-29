@@ -596,3 +596,72 @@ html.dark .vp-doc blockquote {
     display: none;
   }
 }
+
+/* ---------- Article Prev/Next Navigation Cards (PostNav.vue) ---------- */
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 40px 0 12px;
+  padding-top: 28px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.pn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: rgba(255, 255, 255, 0.78);
+  text-decoration: none !important;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.pn-card:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+html.dark .pn-card {
+  background: rgba(16, 21, 18, 0.80);
+}
+
+.pn-spacer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pn-next {
+  text-align: right;
+}
+
+.pn-label {
+  font: 500 12px/1.2 var(--vp-font-family-mono);
+  color: var(--vp-c-brand-1);
+}
+
+.pn-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--vp-c-text-1);
+}
+
+.pn-date {
+  font: 400 12px/1.2 var(--vp-font-family-mono);
+  color: var(--vp-c-text-3);
+}
+
+@media (max-width: 640px) {
+  .post-nav {
+    grid-template-columns: 1fr;
+  }
+  .pn-spacer {
+    display: none;
+  }
+  .pn-next {
+    text-align: left;
+  }
+}

@@ -22,7 +22,7 @@ export default {
   Layout: () =>
     h(DefaultTheme.Layout, null, {
       'layout-bottom': () => h(SiteFooter),
-      'doc-top': () => h(ArticleMeta),
+      'doc-before': () => h(ArticleMeta),
       'doc-footer-before': () => h(PostNav),
     }),
 }
