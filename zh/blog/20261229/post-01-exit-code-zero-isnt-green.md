@@ -9,6 +9,8 @@ tags:
   - reliability
 ---
 
+# Exit Code 0 不等于没出事：给 AI 编码流水线加上告警门禁与高影响面不变式
+
 ![封面图：Exit Code 0 不等于没出事——AI 编码流水线的告警门禁与高影响面不变式](./images/cover.svg)
 
 你让 coding agent 修一个需求，它跑完测试拿到 `exit 0`，顺手提了 PR。界面一片绿灯。两天后线上打包出问题，大家翻记录才发现：agent 改了 `vite.config.ts`，只跑了一条局部单测，还无视了构建日志里明晃晃的黄色告警。

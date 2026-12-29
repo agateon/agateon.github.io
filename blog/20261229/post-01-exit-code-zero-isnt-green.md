@@ -9,6 +9,8 @@ tags:
   - reliability
 ---
 
+# Exit Code 0 Isn't Green: Adding Warning Gates and High-Impact Invariants to AI Coding Pipelines
+
 ![Cover: Exit Code 0 Isn't Green — warning gates and blast-radius invariants for AI coding pipelines](./images/cover.svg)
 
 Your coding agent finishes a feature, runs the test command, gets `exit 0`, and opens a pull request. Everything looks green. Two days later someone discovers a broken production bundle because the agent edited `vite.config.ts`, ran only a single unit test file, and ignored a yellow bundler warning printed to stdout.
