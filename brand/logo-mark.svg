@@ -1,8 +1,8 @@
 <svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-  <!-- Main upper-left folded A body -->
-  <path d="M164 62 L226 62 L292 214 L126 338 L66 338 L164 62 Z M194 140 L152 248 L228 192 L194 140 Z" fill="#111613" fill-rule="evenodd"/>
-  <!-- Lower-right separated leg -->
-  <polygon points="302,238 338,338 268,338 238,284" fill="#111613"/>
-  <!-- Emerald precision wedge flush with inner right leg & diagonal cut -->
-  <polygon points="238,284 268,338 194,316" fill="#0F7653"/>
+  <!-- Main architectural A-frame with clean diagonal cut -->
+  <path d="M168 58 L232 58 L300 220 L132 342 L58 342 L168 58 Z M200 134 L154 250 L236 190 L200 134 Z" fill="#141715" fill-rule="evenodd"/>
+  <!-- Lower-right separated leg, symmetric with left outer edge -->
+  <polygon points="310,244 342,342 274,342 246,288" fill="#141715"/>
+  <!-- Emerald precision inlay wedge flush with horizontal baseline y=342 -->
+  <polygon points="246,288 274,342 174,342" fill="#0F7653"/>
 </svg>

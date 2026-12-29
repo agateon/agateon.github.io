@@ -3,138 +3,188 @@ import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data as enPosts } from '../../blog.data'
 import { data as zhPosts } from '../../zh-blog.data'
-import type { BlogPillar, Post } from '../../posts'
+import type { BlogPillar } from '../../posts'
 
 const { localeIndex } = useData()
 const zh = computed(() => localeIndex.value === 'zh')
-const allPosts = computed<Post[]>(() => (zh.value ? zhPosts : enPosts))
+const allPosts = computed(() => (zh.value ? zhPosts : enPosts))
 
 const activePillar = ref<'all' | BlogPillar>('all')
 
-const pillarLabels = computed<Record<'all' | BlogPillar, string>>(() =>
+const pillars = computed(() =>
+  zh.value
+    ? [
+        { id: 'all' as const, label: '全部' },
+        { id: 'product' as const, label: '产品与协作' },
+        { id: 'architecture' as const, label: '架构与验证' },
+        { id: 'protocol' as const, label: '开源协议' },
+        { id: 'engineering' as const, label: '工程实践' },
+      ]
+    : [
+        { id: 'all' as const, label: 'All' },
+        { id: 'product' as const, label: 'Product' },
+        { id: 'architecture' as const, label: 'Architecture' },
+        { id: 'protocol' as const, label: 'Protocol' },
+        { id: 'engineering' as const, label: 'Engineering' },
+      ],
+)
+
+const pillarLabels = computed<Record<BlogPillar, string>>(() =>
   zh.value
     ? {
-        all: '全部',
         product: '产品与协作',
         architecture: '架构与验证',
         protocol: '开源协议',
         engineering: '工程实践',
       }
     : {
-        all: 'All',
-        product: 'Product & Collaboration',
-        architecture: 'Architecture & Gates',
-        protocol: 'Open Protocol',
+        product: 'Product',
+        architecture: 'Architecture',
+        protocol: 'Protocol',
         engineering: 'Engineering',
       },
 )
 
-const pillarOrder: Array<'all' | BlogPillar> = [
-  'all',
-  'product',
-  'architecture',
-  'protocol',
-  'engineering',
-]
-
-function countFor(p: 'all' | BlogPillar): number {
-  if (p === 'all') return allPosts.value.length
-  return allPosts.value.filter((item) => item.pillar === p).length
-}
-
-const filteredPosts = computed<Post[]>(() => {
+const filteredPosts = computed(() => {
   if (activePillar.value === 'all') return allPosts.value
   return allPosts.value.filter((p) => p.pillar === activePillar.value)
 })
 
-const featured = computed<Post | null>(() => filteredPosts.value[0] ?? null)
+const featuredPost = computed(() => filteredPosts.value[0] || null)
+const gridPosts = computed(() => filteredPosts.value.slice(1, 7))
+const archivePosts = computed(() => filteredPosts.value.slice(7))
 
-const groupedArchive = computed<Array<[string, Post[]]>>(() => {
-  const rest = filteredPosts.value.slice(1)
-  const groups: Array<[string, Post[]]> = []
-  for (const p of rest) {
-    const year = p.date.slice(0, 4)
-    const found = groups.find((g) => g[0] === year)
-    if (found) found[1].push(p)
-    else groups.push([year, [p]])
-  }
-  return groups
-})
+const copy = computed(() =>
+  zh.value
+    ? {
+        kicker: 'JOURNAL & NOTES',
+        title: '博客',
+        sub: '关于人机协作、验证门禁与开源工程的长期笔记',
+        readMore: '阅读全文 →',
+        minUnit: '分钟阅读',
+        legacy: '历史归档',
+        archiveTitle: '更多归档',
+        empty: '该分类下暂无文章。',
+      }
+    : {
+        kicker: 'JOURNAL & NOTES',
+        title: 'Blog',
+        sub: 'Field notes on trustworthy human-AI collaboration, verification gates, and Git-native engineering.',
+        readMore: 'Read article →',
+        minUnit: 'min read',
+        legacy: 'Legacy Archive',
+        archiveTitle: 'Earlier notes',
+        empty: 'No posts in this category yet.',
+      },
+)
 </script>
 
 <template>
-  <div class="ag-blog-index">
-    <header class="ag-blog-masthead">
-      <p class="ag-blog-eyebrow">JOURNAL &amp; NOTES</p>
-      <h1 class="ag-blog-title">{{ zh ? '博客' : 'Blog' }}</h1>
-      <p class="ag-blog-sub">
-        {{
-          zh
-            ? '关于人机协作、独立验证门禁与开源工程协议的长期笔记。'
-            : 'Long-form notes on verifiable human-AI collaboration, independent gates, and open-source engineering protocols.'
-        }}
-      </p>
-
-      <div class="ag-blog-controls">
-        <div class="ag-pillar-bar" role="tablist" :aria-label="zh ? '按主题筛选' : 'Filter by pillar'">
-          <button
-            v-for="p in pillarOrder"
-            :key="p"
-            type="button"
-            role="tab"
-            :aria-selected="activePillar === p"
-            class="ag-pillar-pill"
-            :class="{ active: activePillar === p }"
-            @click="activePillar = p"
-          >
-            <span>{{ pillarLabels[p] }}</span>
-            <span class="ag-pillar-count">{{ countFor(p) }}</span>
-          </button>
-        </div>
-      </div>
+  <section class="ag-blog-index">
+    <header class="ag-blog-hero">
+      <div class="ag-blog-kicker">{{ copy.kicker }}</div>
+      <h1 class="ag-blog-h1">{{ copy.title }}</h1>
+      <p class="ag-blog-sub">{{ copy.sub }}</p>
     </header>
 
-    <a v-if="featured" class="ag-featured-card" :href="withBase(featured.url)">
-      <div v-if="featured.cover" class="ag-featured-media">
-        <img :src="withBase(featured.cover)" :alt="featured.title" loading="eager" />
+    <div class="ag-blog-toolbar">
+      <div class="ag-blog-filters" role="tablist" aria-label="Blog category filter">
+        <button
+          v-for="item in pillars"
+          :key="item.id"
+          type="button"
+          role="tab"
+          :aria-selected="activePillar === item.id"
+          class="ag-blog-pill"
+          :class="{ active: activePillar === item.id }"
+          @click="activePillar = item.id"
+        >
+          {{ item.label }}
+        </button>
       </div>
-      <div class="ag-featured-body">
-        <p class="ag-featured-meta">
-          <span class="ag-meta-pillar">{{ pillarLabels[featured.pillar] }}</span>
-          <span class="ag-meta-dot">·</span>
-          <span>{{ featured.date }}</span>
-          <span v-if="featured.readingMinutes" class="ag-meta-dot">·</span>
-          <span v-if="featured.readingMinutes">
-            {{ zh ? `${featured.readingMinutes} 分钟阅读` : `${featured.readingMinutes} min read` }}
-          </span>
-        </p>
-        <h2 class="ag-featured-title">{{ featured.title }}</h2>
-        <p v-if="featured.description" class="ag-featured-desc">{{ featured.description }}</p>
-        <span class="ag-featured-cta">{{ zh ? '阅读全文 →' : 'Read article →' }}</span>
+      <div class="ag-blog-count">{{ filteredPosts.length }} {{ zh ? '篇笔记' : 'entries' }}</div>
+    </div>
+
+    <p v-if="!featuredPost" class="ag-blog-empty">{{ copy.empty }}</p>
+
+    <!-- Featured Split Card (50/50 Cover + Editorial Copy, matching Mockup 05) -->
+    <a
+      v-if="featuredPost"
+      :href="withBase(featuredPost.url)"
+      class="ag-blog-featured"
+    >
+      <div class="ag-blog-featured-media">
+        <img
+          v-if="featuredPost.cover"
+          :src="withBase(featuredPost.cover)"
+          :alt="featuredPost.title"
+          loading="eager"
+        />
+      </div>
+      <div class="ag-blog-featured-body">
+        <div class="ag-blog-meta-line">
+          <span class="ag-blog-cat">{{ pillarLabels[featuredPost.pillar] }}</span>
+          <span aria-hidden="true">·</span>
+          <span>{{ featuredPost.date }}</span>
+          <template v-if="featuredPost.readingMinutes">
+            <span aria-hidden="true">·</span>
+            <span>{{ featuredPost.readingMinutes }} {{ copy.minUnit }}</span>
+          </template>
+          <span v-if="featuredPost.isLegacy" class="ag-blog-legacy-badge">{{ copy.legacy }}</span>
+        </div>
+        <h2 class="ag-blog-featured-title">{{ featuredPost.title }}</h2>
+        <p v-if="featuredPost.description" class="ag-blog-featured-desc">{{ featuredPost.description }}</p>
+        <span class="ag-blog-read-link">{{ copy.readMore }}</span>
       </div>
     </a>
 
-    <section v-for="[year, list] in groupedArchive" :key="year" class="ag-archive-group">
-      <div class="ag-archive-year">{{ year }}</div>
-      <ul class="ag-ledger-list">
-        <li v-for="post in list" :key="post.url" class="ag-ledger-item">
-          <a class="ag-ledger-link" :href="withBase(post.url)">
-            <span class="ag-ledger-date">{{ post.date.slice(5) }}</span>
-            <span class="ag-ledger-main">
-              <span class="ag-ledger-title">{{ post.title }}</span>
-              <span v-if="post.description" class="ag-ledger-desc">{{ post.description }}</span>
-            </span>
-            <span class="ag-ledger-pillar">{{ pillarLabels[post.pillar] }}</span>
-            <span class="ag-ledger-min">
-              {{ zh ? `${post.readingMinutes ?? 3} 分钟` : `${post.readingMinutes ?? 3} min` }}
-            </span>
-          </a>
-        </li>
-      </ul>
-    </section>
+    <!-- 3-Column Editorial Visual Cover Grid (matching Mockup 05) -->
+    <div v-if="gridPosts.length" class="ag-blog-grid">
+      <a
+        v-for="post in gridPosts"
+        :key="post.url"
+        :href="withBase(post.url)"
+        class="ag-blog-card"
+      >
+        <div class="ag-blog-card-media">
+          <img
+            v-if="post.cover"
+            :src="withBase(post.cover)"
+            :alt="post.title"
+            loading="lazy"
+          />
+        </div>
+        <div class="ag-blog-card-body">
+          <div class="ag-blog-meta-line">
+            <span class="ag-blog-cat">{{ pillarLabels[post.pillar] }}</span>
+            <span aria-hidden="true">·</span>
+            <span>{{ post.date }}</span>
+            <template v-if="post.readingMinutes">
+              <span aria-hidden="true">·</span>
+              <span>{{ post.readingMinutes }} {{ copy.minUnit }}</span>
+            </template>
+          </div>
+          <h3 class="ag-blog-card-title">{{ post.title }}</h3>
+          <p v-if="post.description" class="ag-blog-card-desc">{{ post.description }}</p>
+          <span class="ag-blog-read-link">{{ copy.readMore }}</span>
+        </div>
+      </a>
+    </div>
 
-    <p v-if="!filteredPosts.length" class="ag-blog-empty">
-      {{ zh ? '该分类下暂无文章。' : 'No posts in this category yet.' }}
-    </p>
-  </div>
+    <!-- Clean Hairline Archive Ledger for Older Posts -->
+    <div v-if="archivePosts.length" class="ag-blog-archive">
+      <h2 class="ag-blog-archive-head">{{ copy.archiveTitle }}</h2>
+      <a
+        v-for="post in archivePosts"
+        :key="post.url"
+        :href="withBase(post.url)"
+        class="ag-blog-row"
+      >
+        <span class="ag-blog-row-date">{{ post.date }}</span>
+        <span class="ag-blog-row-cat">{{ pillarLabels[post.pillar] }}</span>
+        <span class="ag-blog-row-title">{{ post.title }}</span>
+        <span class="ag-blog-row-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
 </template>

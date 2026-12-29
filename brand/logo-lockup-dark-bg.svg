@@ -1,11 +1,8 @@
-<svg width="900" height="220" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
-  <g transform="translate(28, 24) scale(0.43)">
-  <!-- Main upper-left folded A body -->
-  <path d="M164 62 L226 62 L292 214 L126 338 L66 338 L164 62 Z M194 140 L152 248 L228 192 L194 140 Z" fill="#F3F6F4" fill-rule="evenodd"/>
-  <!-- Lower-right separated leg -->
-  <polygon points="302,238 338,338 268,338 238,284" fill="#F3F6F4"/>
-  <!-- Emerald precision wedge flush with inner right leg & diagonal cut -->
-  <polygon points="238,284 268,338 194,316" fill="#34D399"/>
+<svg width="560" height="120" viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(12,10) scale(0.25)">
+    <path d="M168 58 L232 58 L300 220 L132 342 L58 342 L168 58 Z M200 134 L154 250 L236 190 L200 134 Z" fill="#F3F6F4" fill-rule="evenodd"/>
+    <polygon points="310,244 342,342 274,342 246,288" fill="#F3F6F4"/>
+    <polygon points="246,288 274,342 174,342" fill="#34D399"/>
   </g>
-  <text x="218" y="142" font-family="Space Grotesk, Inter, -apple-system, sans-serif" font-weight="600" font-size="82" fill="#F3F6F4" letter-spacing="-2">Agateon</text>
+  <text x="128" y="80" font-family="'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif" font-size="60" font-weight="600" letter-spacing="-1.6" fill="#F3F6F4">Agateon</text>
 </svg>
