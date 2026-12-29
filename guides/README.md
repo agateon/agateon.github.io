@@ -3,19 +3,20 @@
 > `site/` 的全部开发者文档都在这一个目录 `guides/` 里，**站点源码只放运行时内容**。
 > 全部文件都被 `site/.vitepress/config.mts` 的 `srcExclude: ['guides/**']` 排除，**不发布到站点**，仅供开发者。
 
-## 必读（接任何博客/站点任务先读这两份）
+## 必读（接任何博客/站点任务先读这三份）
 
 | 文档 | 管什么 |
 |------|--------|
+| [`MAINTENANCE-WORKFLOW.md`](MAINTENANCE-WORKFLOW.md) | **长期维护工作流（合头分尾）**：共享巡检与提案入口 → 官网 L1/L2/L3 分级演进流 + 博客四类支柱生产分发流 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | 机械流程：发文章/改文章/删文章/cross-post 的每一步命令（含 i18n 中文版生成） |
-| [`BLOG-STANDARDS.md`](BLOG-STANDARDS.md) | 质量标准：配图规范、事实硬项、**独立评审 gate（发布前必须过，pass 才上线）** |
+| [`BLOG-STANDARDS.md`](BLOG-STANDARDS.md) | 质量标准：读者收益、四类内容支柱、配图规范、事实硬项、**独立评审 gate（发布前必须过，pass 才上线）** |
 
 ## 操作手册（按需）
 
 | 文档 | 什么时候读 |
 |------|-----------|
 | [`publish-checklist.md`](publish-checklist.md) | **发布任何博客文章时照单打勾**（写稿 → 评审 gate → 上线 → cross-post；硬 gate=独立评审 PASS） |
-| [`blog-topics.md`](blog-topics.md) | 规划/选题下一篇博客时——候选题先入库这里（backlog，非协议 roadmap） |
+| [`blog-topics.md`](blog-topics.md) | 规划/选题下一篇博客时——候选题先入库这里（backlog，按四类支柱维护，非协议 roadmap） |
 | [`devto-crosspost-playbook.md`](devto-crosspost-playbook.md) | 要把某篇文章发布/更新到 dev.to 时 |
 | `i18n-translate-playbook.md`（暂未单列） | 生成中文版文章/配图时——当前流程已并入 `CONTRIBUTING.md` 第 4 步，细节在 `../scripts/i18n-translate.mjs` 头部注释 |
 

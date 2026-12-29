@@ -9,16 +9,16 @@
 ## A. 写稿与配图
 
 - [ ] 1. 建目录 `site/blog/YYYYMMDD/post-XX-slug.md`（`YYYYMMDD`=发布日期，`XX`=当日序号）
-- [ ] 2. frontmatter 四件套齐全：`title` / `date`（=目录日期）/ `description` / `tags`（3-4 个）
+- [ ] 2. frontmatter 四件套齐全：`title` / `date`（=目录日期）/ `description` / `tags`（3-4 个），正文首行显式包含 `# H1` 标题
 - [ ] 3. 开头 hook ≤3 句；长文（>800 词）有 TL;DR
-- [ ] 4. 关键概念一图一意：封面（1200×630，必须）+ 正文插图（~900×520）/ mermaid
+- [ ] 4. 关键概念一图一意：封面（1200×630，必须）+ 正文插图（~900×520）/ mermaid；EN 版 PNG 须用 `rsvg-convert` 预渲染并随 PR 一并入库
 - [ ] 5. 每张图过了 vision OCR 质检（文字完整、无错字、无溢出、色板内）：
   `python3 ~/.dsh/skills/vision-engine/scripts/vision-analyze.py -i <png> -r ocr -f text`
 - [ ] 6. 每个外链 / 内链实测存在（`curl -s -o /dev/null -w "%{http_code}" -L <url>` → 200；内链对应文件存在）
 
 ## B. 本地与评审
 
-- [ ] 7. `cd site && npm run build` 通过、无 mermaid 报错
+- [ ] 7. `npm run build` 通过、无 mermaid 报错，且本地 preview 下 `PORTAL_ORIGIN=http://127.0.0.1:4173 node scripts/verify-blog.mjs` 通过
 - [ ] 8. 术语首现必解释（gate / rung / BDD 等，对齐同系列文章的措辞）
 - [ ] 9. 风格自检：诚实、无营销腔、主动暴露局限（对照 BLOG-STANDARDS §2）+
        **voice pass**（§2.1 活人感硬规则：警句 ≤2、节奏起伏、第一人称现场、列表克制）
@@ -41,8 +41,8 @@
 
 - [ ] 15. **节奏检查：今天是否已 cross-post 过自己的内容？**（一天最多 1 条，见 CONTRIBUTING C）
        `[-]` 若今天已发过 → 顺延到第二天。
-- [ ] 16. dev.to：`bash -lc 'cd site && DEV_TO_API_KEY=... node scripts/crosspost-devto.mjs post-XX-slug'`
-       （先 `--dry-run` 验 body；缺英文 PNG 会自动渲染+提交；`--update <id>` 改已发布的）
+- [ ] 16. dev.to：确认预渲染 EN PNG 已合入 `main` 且 `DEV_TO_API_KEY` 已设置后，运行 `node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --no-push`
+       （先 `--dry-run` 验 body；`--update <id>` 改已发布的）
 - [ ] 17. HN：普通链接提交（不加 Show HN），title 用文章标题，url 用 dev.to 链接
 - [ ] 18. 微信群：短文案（痛点开场 + 求讨论）
 
