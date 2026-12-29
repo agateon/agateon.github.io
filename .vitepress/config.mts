@@ -41,7 +41,7 @@ export default withMermaid(
         lang: 'en-US',
         title: 'Agateon',
         description:
-          'Home of Agateon (trustworthy human-AI collaboration, in private development) and Forge v0.5.15 (MIT open-source autonomous software engineering protocol).',
+          'Home of Agateon (trustworthy human-AI collaboration, in private development) and Forge (MIT open-source autonomous software engineering protocol).',
         head: [
           ['meta', { property: 'og:title', content: 'Agateon — AI at work. Work you can verify.' }],
           [
@@ -49,7 +49,7 @@ export default withMermaid(
             {
               property: 'og:description',
               content:
-                'Home of Agateon (general-purpose verifiable AI collaboration, in private development) and Forge v0.5.15 (MIT open-source goal-driven autonomous engineering protocol).',
+                'Home of Agateon (general-purpose verifiable AI collaboration, in private development) and Forge (MIT open-source goal-driven autonomous engineering protocol).',
             },
           ],
           ['meta', { property: 'og:image', content: '/social-preview.png' }],
@@ -83,7 +83,7 @@ export default withMermaid(
         lang: 'zh-CN',
         title: 'Agateon',
         description:
-          'Agateon（私有研发中的通用可信人机协作产品）与 Forge v0.5.15（MIT 开源的目标驱动自主软件工程协议）官方网站。',
+          'Agateon（私有研发中的通用可信人机协作产品）与 Forge（MIT 开源的目标驱动自主软件工程协议）官方网站。',
         head: [
           ['meta', { property: 'og:title', content: 'Agateon — 让 AI 工作，让成果可核验。' }],
           [
@@ -91,7 +91,7 @@ export default withMermaid(
             {
               property: 'og:description',
               content:
-                'Agateon（私有研发中的通用可信人机协作产品）与 Forge v0.5.15（MIT 开源的目标驱动自主软件工程协议）官方网站。',
+                'Agateon（私有研发中的通用可信人机协作产品）与 Forge（MIT 开源的目标驱动自主软件工程协议）官方网站。',
             },
           ],
           ['meta', { property: 'og:image', content: '/social-preview.png' }],

@@ -89,12 +89,12 @@ try {
         const installTabs = page.locator('main[data-page="forge"] .ag-console-tab')
         assert.equal(await installTabs.count(), 3)
         const mode0Cmd = await page.locator('main[data-page="forge"] .ag-cmd-box code').first().innerText()
-        assert.ok(mode0Cmd.includes('install.sh') && mode0Cmd.includes('v0.5.15'), mode0Cmd)
+        assert.ok(mode0Cmd.includes('install.sh') && mode0Cmd.includes('FORGE_REF=') && mode0Cmd.includes('--require-sha'), mode0Cmd)
 
         await installTabs.nth(1).click()
         assert.equal(await installTabs.nth(1).getAttribute('aria-selected'), 'true')
         const mode1Cmd = await page.locator('main[data-page="forge"] .ag-cmd-box code').first().innerText()
-        assert.ok(mode1Cmd.includes('agateon_forge-0.5.15-py3-none-any.whl'), mode1Cmd)
+        assert.ok(mode1Cmd.includes('pipx install') && mode1Cmd.includes('agateon_forge-') && mode1Cmd.includes('-py3-none-any.whl'), mode1Cmd)
 
         await installTabs.nth(2).click()
         assert.equal(await installTabs.nth(2).getAttribute('aria-selected'), 'true')
@@ -108,7 +108,7 @@ try {
         assert.equal(await forgeCapTabs.count(), 5)
         await forgeCapTabs.nth(2).click()
         assert.equal(await forgeCapTabs.nth(2).getAttribute('aria-selected'), 'true')
-        assert.ok((await page.locator('main[data-page="forge"] .ag-explorer-panel').innerText()).includes('v0.5.15'))
+        assert.ok((await page.locator('main[data-page="forge"] .ag-explorer-panel').innerText()).includes('fail_on_warning_patterns'))
 
         const forgeOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
         assert.ok(forgeOverflow <= 1, `Forge overflow: ${forgeOverflow}`)

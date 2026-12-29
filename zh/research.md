@@ -1,6 +1,6 @@
 ---
 title: 研究与历史谱系
-description: Agateon 历史技术演进、固定版本归档与 Forge v0.5.15 工程实证。
+description: Agateon 历史技术演进、固定版本归档与 Forge 工程实证。
 ---
 
 # 研究与历史谱系
@@ -11,15 +11,15 @@ description: Agateon 历史技术演进、固定版本归档与 Forge v0.5.15 �
 
 > **说明**：历史版本及早期安装脚本仅用于技术研究与追溯，不再作为当前正式产品维护或推荐安装。
 
-## 当前工程研究：Forge（`v0.5.15`）
+## 当前工程研究：Forge
 
-[Forge](/zh/forge) 已作为独立 MIT 开源工程正式发布（当前发行版 **`v0.5.15`**）。研究围绕真实工程效果——确定性回执、硬会话防自审与高影响面防回归——而不是 Agent 数量或自动化比例展开。
+[Forge](/zh/forge) 已作为独立 MIT 开源工程正式发布（最新发行版本与发布策略见 [GitHub Releases](https://github.com/agateon/forge/releases/latest)）。研究围绕真实工程效果——确定性回执、硬会话防自审、跨平台确定性与高影响面防回归——而不是 Agent 数量或自动化比例展开。
 
-- [统一 v0.5 架构（已于 `v0.5.0`–`v0.5.15` 落地）](https://github.com/agateon/forge/blob/main/docs/research/v0.5-unified-product-architecture.md)：统一 `.agents/` 状态拓扑、有界并发与产物 DAG、防自审硬隔离与告警/不变式门禁。
+- [统一 v0.5 架构](https://github.com/agateon/forge/blob/main/docs/research/v0.5-unified-product-architecture.md)：统一 `.agents/` 状态拓扑、有界并发与产物 DAG、防自审硬隔离、告警/不变式门禁与单目标中立主分支治理。
 - [按需工程执行研究](https://github.com/agateon/forge/blob/main/docs/research/on-demand-research-index.md)：受限智能节点、原生 Runner、证据与可复用工程资产。
 - [真实实验档案](https://github.com/agateon/forge/tree/archive/v0.5-research-20261212)：安装来源一致性反例、回归判据与原始实验记录。
 
-实验结果不等于产品已修复或正式验收。查看 [Forge 产品页面](/zh/forge) 了解 `v0.5.15` 已发布能力与明确工程边界。
+实验结果不等于产品已修复或正式验收。查看 [Forge 产品页面](/zh/forge) 了解已发布能力与明确工程边界。
 
 ## 历史技术发展历程
 
@@ -42,4 +42,4 @@ description: Agateon 历史技术演进、固定版本归档与 Forge v0.5.15 �
 - **核心成果**：
   - 带条款来源标注的 `OutcomeContract` 与分级验证机制（确定性校验 + 隔离上下文复核）。
   - `ActionGrant` HMAC 原子预算、`Pre-Action Gate`、Linux `unshare` 沙箱正反向实测探针，以及面向 Git 与非 Git 工作区的受控写回机制。
-  - **AutoDev Protocol v7.0**（`.agents/`）——项目无关的自主研发状态机与确定性门禁脚本，现已演进并独立发布为 **Agateon Forge**（`v0.5.15`）。
+  - **AutoDev Protocol v7.0**（`.agents/`）——项目无关的自主研发状态机与确定性门禁脚本，现已演进并独立发布为 **Agateon Forge**。

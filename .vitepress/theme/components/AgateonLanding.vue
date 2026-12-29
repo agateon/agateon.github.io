@@ -168,14 +168,14 @@ const stages = computed(() =>
 const copy = computed(() =>
   zh.value
     ? {
-        kicker: 'AGATEON · 私有研发中（内部基线 v0.1.3）· 尚未公开发行',
+        kicker: 'AGATEON · 私有研发中 · 尚未公开发行',
         h1: 'Agateon',
         h1Sub: '面向开放域任务的通用、Harness-first、可信人机协作产品',
         lead: '从自然对话直接产出真实成果；仅在需要跨会话推进、严格授权边界或独立核验时，按需升级为可追溯、可反悔的受控委托。让人始终掌握方向与最终控制权，而不是疲于应付 Agent 监控大屏。',
-        ctaForge: '先使用已开源的 Forge v0.5.15',
+        ctaForge: '先使用已开源的 Forge',
         ctaResearch: '了解研究与演进谱系',
         sceneTitle: '典型使用场景与交互预览',
-        sceneSub: '以下交互演示基于内部已验收的 v0.1.3 核心能力整理，展示真实协作流程与控制边界（不含任何私有仓库源码或敏感信息）。',
+        sceneSub: '以下交互演示基于内部已验收的核心控制面能力整理，展示真实协作流程与控制边界（不含任何私有仓库源码或敏感信息）。',
         promptLabel: '自然对话请求',
         boundaryLabel: '控制面边界',
         outcomeLabel: '交付与核验行为',
@@ -198,20 +198,20 @@ const copy = computed(() =>
           },
           {
             title: '克制发布，诚实边界',
-            body: 'Agateon 当前处于私有研发阶段（非 MIT 开源，暂无公开发行版或安装包）。如需在软件仓库中立即使用公开工具，请前往 MIT 开源的 Forge v0.5.15。',
+            body: 'Agateon 当前处于私有研发阶段（非 MIT 开源，暂无公开发行版或安装包）。如需在软件仓库中立即使用公开工具，请前往 MIT 开源的 Forge。',
             meta: 'Private Development · Not Publicly Released',
           },
         ],
       }
     : {
-        kicker: 'AGATEON · PRIVATE DEVELOPMENT (INTERNAL v0.1.3) · NOT PUBLICLY RELEASED',
+        kicker: 'AGATEON · PRIVATE DEVELOPMENT · NOT PUBLICLY RELEASED',
         h1: 'Agateon',
         h1Sub: 'A general-purpose, harness-first, trustworthy human-AI collaboration product',
         lead: 'Start with natural conversation and real outcomes; escalate on demand into traceable, reversible delegation only when work spans sessions or demands independent assurance. Built to keep humans in control, not buried in agent ops dashboards.',
-        ctaForge: 'Use open-source Forge v0.5.15 today',
+        ctaForge: 'Use open-source Forge today',
         ctaResearch: 'Read research & lineage',
         sceneTitle: 'Real usage scenarios & workflow preview',
-        sceneSub: 'Public-safe interactive walkthrough grounded in verified internal v0.1.3 capabilities — showing how natural collaboration, boundaries, and reversible apply work together.',
+        sceneSub: 'Public-safe interactive walkthrough grounded in verified internal control-plane capabilities — showing how natural collaboration, boundaries, and reversible apply work together.',
         promptLabel: 'Natural request',
         boundaryLabel: 'Control-plane boundary',
         outcomeLabel: 'Delivery & assurance behavior',
@@ -234,7 +234,7 @@ const copy = computed(() =>
           },
           {
             title: 'Honest availability',
-            body: 'Agateon is currently in private development (not MIT open-source, no public installer yet). For software repositories today, use our independently released MIT protocol, Forge v0.5.15.',
+            body: 'Agateon is currently in private development (not MIT open-source, no public installer yet). For software repositories today, use our independently released MIT protocol, Forge.',
             meta: 'Private Development · Not Publicly Released',
           },
         ],

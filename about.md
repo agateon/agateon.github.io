@@ -14,7 +14,7 @@ Official GitHub Organization: [github.com/agateon](https://github.com/agateon)
 | Repository | Purpose | Visibility &amp; Status |
 | :--- | :--- | :--- |
 | `agateon/agateon` | Next-generation Agateon verifiable collaboration control plane | Private · Active development |
-| [`agateon/forge`](https://github.com/agateon/forge) | **Agateon Forge** — Goal-Driven Autonomous Engineering (`v0.5.15`) | Public · MIT · Released |
+| [`agateon/forge`](https://github.com/agateon/forge) | **Agateon Forge** — Goal-Driven Autonomous Engineering Protocol | Public · MIT · Released |
 | [`agateon/agateon.github.io`](https://github.com/agateon/agateon.github.io) | Official portal, engineering journal, and public research | Public · Active |
 | [`agateon/agateon-legacy`](https://github.com/agateon/agateon-legacy) | Complete historical engineering archive (`v0.x`, `v0.90.0`, `vpre1`) | Public · Read-only Archived |
 

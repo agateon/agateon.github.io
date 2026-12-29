@@ -16,7 +16,7 @@ const sidePosts = computed(() => posts.value.slice(1, 3))
 const activeScene = ref(0)
 const copyState = ref<'idle' | 'copied' | 'failed'>('idle')
 const forgeCmd =
-  'pipx install https://github.com/agateon/forge/releases/download/v0.5.15/agateon_forge-0.5.15-py3-none-any.whl'
+  'FORGE_REF=<latest-tag> && pipx install "https://github.com/agateon/forge/releases/download/${FORGE_REF}/agateon_forge-${FORGE_REF#v}-py3-none-any.whl"'
 
 let copyTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -124,11 +124,11 @@ const copy = computed(() =>
         h1a: '让 AI 持续工作，',
         h1b: '让成果可核验。',
         lead: 'AI 生成已经足够快，真正决定落地质量的，是清晰的目标边界、客观证据与始终留在人手中的控制权。Agateon 与开源 Forge 分别面向通用人机协作与软件仓库自主研发，让委托可追踪、可核验、可反悔。',
-        ctaForge: '探索 Forge v0.5.15',
+        ctaForge: '探索 Forge',
         ctaAgateon: '了解 Agateon',
         consoleNote: '交互式原理演示 · 点击标签切换真实运行场景',
         proofs: [
-          { num: 'Forge v0.5.15', label: 'MIT 开源正式版 · 面向软件仓库的目标驱动自主工程协议，零第三方 Python 依赖' },
+          { num: 'Forge · MIT', label: 'MIT 开源正式版 · 零第三方 Python 依赖的目标驱动自主工程协议，支持 Linux / macOS / 原生 Windows' },
           { num: '5 阶段正交', label: '授权、执行、证据、独立裁决与可反悔应用严格分离，不以模型口头自报代替结果验证' },
           { num: '复用既有工具', label: '原生兼容 Codex / Claude Code / OpenCode / Pi，支持 GitHub、Gitea 与离线 Bare Git' },
         ],
@@ -143,15 +143,15 @@ const copy = computed(() =>
           '可核验、可反悔：客观证据支撑独立裁决，应用前可预览，撤销时保留你的外部手工修改',
         ],
         agateonLink: '查看 Agateon 场景与架构',
-        forgeState: 'MIT 开源 · v0.5.15 已发布',
+        forgeState: 'MIT 开源 · 持续发布',
         forgeTitle: 'Forge — 目标驱动的自主软件工程协议',
         forgeBody: '为软件仓库提供持续自主研发与实际交付的运行保障：跨会话恢复状态、协调并发任务、隔离独立审查，并以确定性门禁守住主分支质量。',
         forgeBullets: [
-          '持续自主推进：基于 Git 的持久目标状态、租约协调与断点恢复，支持多轮长周期交付',
-          '复用既有 Harness：配合 Codex、Claude Code、OpenCode 等现有代理，不绑定任何专有模型',
-          '分权 CI 与托管中立：原生支持 GitHub、自托管 Gitea 与离线 Bare Git，也提供轻量 forge guard 入口',
+          '持续自主推进：基于 Git 的持久目标状态、单目标隔离分支与断点恢复，支持多轮长周期交付',
+          '复用既有 Harness：配合 Codex、Claude Code、OpenCode、Pi 等现有代理，不绑定任何专有模型',
+          '跨平台与托管中立：支持 Linux / macOS / 原生 Windows，兼容 GitHub、自托管 Gitea 与离线 Bare Git',
         ],
-        forgeCmdHint: '通过 GitHub Release Wheel 安装 forge CLI（也可在 Forge 页使用 install.sh 一键接入完整仓库协议）：',
+        forgeCmdHint: '从 GitHub Releases（releases/latest）锚定最新标签安装 forge CLI（完整仓库接入见 Forge 页）：',
         forgeLink: '查看 Forge 完整接入与机制',
         forgeGithub: 'GitHub 源码',
         whyTitle: '为什么不是“又一个多 Agent 看板”？',
@@ -184,7 +184,7 @@ const copy = computed(() =>
           { ver: 'v0.83.4 · 2026.11', title: '经典阶段门禁协议', desc: 'P0–P8 版本化状态机与执行/裁判角色分离。' },
           { ver: 'v0.90.0 · 2026.12', title: '有状态控制面探索', desc: '引入本地持久化状态、活性检测与四态独立裁决。' },
           { ver: 'vpre1 · 2026.12', title: '安全边界预研', desc: '成果契约、操作系统沙箱隔离与自主研发协议雏形。' },
-          { ver: 'v0.5.15 · 当前', title: 'Forge 开源演进 & Agateon 私有深耕', desc: 'Forge MIT 正式发布至 v0.5.15；Agateon 私有推进通用可信协作控制面。', current: true },
+          { ver: '当前 · Active', title: 'Forge 开源演进 & Agateon 私有深耕', desc: 'Forge 按单目标隔离分支持续发布 MIT 版本；Agateon 私有推进通用可信协作控制面。', current: true },
         ],
         copiedText: '已复制',
         copyText: '复制',
@@ -195,11 +195,11 @@ const copy = computed(() =>
         h1a: 'AI at work. ',
         h1b: 'Work you can verify.',
         lead: 'Generation is already fast; what makes delegation trustworthy is clear human boundaries, objective evidence, and reversible control. Agateon and open-source Forge serve open-domain human-AI collaboration and autonomous software delivery respectively.',
-        ctaForge: 'Explore Forge v0.5.15',
+        ctaForge: 'Explore Forge',
         ctaAgateon: 'Discover Agateon',
         consoleNote: 'Interactive walkthrough · select a tab to inspect how boundaries hold',
         proofs: [
-          { num: 'Forge v0.5.15', label: 'MIT open-source release · goal-driven autonomous engineering protocol with zero third-party Python dependencies' },
+          { num: 'Forge · MIT', label: 'MIT open-source release · zero-dependency autonomous engineering protocol across Linux, macOS, and native Windows' },
           { num: '5 Orthogonal Stages', label: 'Authorization, execution, evidence, assurance, and reversible application stay strictly separated' },
           { num: 'Bring Your Harness', label: 'Works with Codex, Claude Code, OpenCode, and Pi across GitHub, self-hosted Gitea, and bare Git' },
         ],
@@ -214,15 +214,15 @@ const copy = computed(() =>
           'Verifiable & reversible: objective receipts back independent verdicts, with previewable apply and conflict-safe undo',
         ],
         agateonLink: 'Explore Agateon scenarios & architecture',
-        forgeState: 'MIT Open Source · v0.5.15 Released',
+        forgeState: 'MIT Open Source · Released',
         forgeTitle: 'Forge — Goal-Driven Autonomous Engineering Protocol',
         forgeBody: 'A runtime assurance and state protocol for continuous autonomous software development — coordinating resumable goals, isolated review, and deterministic release gates.',
         forgeBullets: [
-          'Continuous autonomous delivery: Git-backed goal state, lease coordination, and crash-resumable multi-session runs',
-          'Reuses your existing harnesses: orchestrates Codex, Claude Code, OpenCode, or custom CLIs without model lock-in',
-          'Split-privilege CI & hosting neutrality: native GitHub, Gitea, and air-gapped bare Git support, plus lightweight forge guard',
+          'Continuous autonomous delivery: Git-backed goal state, single-goal isolated branches, and crash-resumable multi-session runs',
+          'Reuses your existing harnesses: orchestrates Codex, Claude Code, OpenCode, Pi, or custom CLIs without model lock-in',
+          'Cross-platform & hosting neutral: runs on Linux, macOS, and native Windows across GitHub, Gitea, and air-gapped bare Git',
         ],
-        forgeCmdHint: 'Install the forge CLI from the pinned GitHub Release wheel (or adopt the full repo protocol via install.sh on the Forge page):',
+        forgeCmdHint: 'Pin the latest tag from GitHub Releases (releases/latest) to install the forge CLI (or adopt the full repo protocol on the Forge page):',
         forgeLink: 'Explore Forge adoption & architecture',
         forgeGithub: 'Source on GitHub',
         whyTitle: 'Why not another multi-agent dashboard?',
@@ -255,7 +255,7 @@ const copy = computed(() =>
           { ver: 'v0.83.4 · Nov 2026', title: 'Phase-Gated Protocol', desc: 'P0–P8 versioned state cards with executor/judge role separation.' },
           { ver: 'v0.90.0 · Dec 2026', title: 'Stateful Control Plane', desc: 'Local persistent state, liveness checks, and 4-state verdicts.' },
           { ver: 'vpre1 · Dec 2026', title: 'Boundary Pre-Research', desc: 'Outcome contracts, OS-level sandbox probes, and autonomous protocol foundations.' },
-          { ver: 'v0.5.15 · Current', title: 'Forge MIT & Agateon Private Dev', desc: 'Forge v0.5.15 released under MIT; Agateon advancing its 5-stage control plane privately.', current: true },
+          { ver: 'Current · Active', title: 'Forge MIT & Agateon Private Dev', desc: 'Forge ships MIT releases on a clean single-goal workflow; Agateon advances its 5-stage control plane privately.', current: true },
         ],
         copiedText: 'Copied',
         copyText: 'Copy',
