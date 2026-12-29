@@ -62,7 +62,7 @@ const domains = computed(() =>
           summary: '聚焦亚太核心区域 SaaS 渗透，目标 Q4 新增 ARR ¥4.2M',
           metric: '¥1,250,000',
           segments: [45, 35, 20],
-          legend: '市场推广 45% · 渠道合作 35% · 研发预备 20%',
+          legend: ['市场推广 45%', '渠道合作 35%', '研发预备 20%'],
           checks: ['预算总额未超上限', '研发预备 20% 已按原始要求锁定'],
           footerNote: '写入后可随时一键撤回',
           approvedText: '已写入工作区 · 快照已归档，可随时一键撤回',
@@ -78,7 +78,7 @@ const domains = computed(() =>
           summary: '优先复用 6 家认证区域伙伴覆盖制造业客户，直销团队聚焦头部标杆。',
           metric: '6 认证渠道',
           segments: [55, 30, 15],
-          legend: '头部直销 55% · 认证伙伴 30% · 联合活动 15%',
+          legend: ['头部直销 55%', '认证伙伴 30%', '联合活动 15%'],
           checks: ['6 份伙伴资质已交叉核验', '合规条款未擅自放宽'],
           footerNote: '写入后可随时一键撤回',
           approvedText: '已更新渠道矩阵 · 原文基线已保存',
@@ -94,7 +94,7 @@ const domains = computed(() =>
           summary: '按 M1 试点、M2 放量、M3 复盘三阶段拨付，超出阈值自动挂起等待拍板。',
           metric: '¥250,000 预备',
           segments: [38, 42, 20],
-          legend: 'M1 试点 38% · M2 放量 42% · 锁定预备金 20%',
+          legend: ['M1 试点 38%', 'M2 放量 42%', '锁定预备金 20%'],
           checks: ['单月现金流峰值在授权线内', '预备金硬边界已控制面锁死'],
           footerNote: '写入后可随时一键撤回',
           approvedText: '已落盘预算表 · 支持无损回退',
@@ -110,7 +110,7 @@ const domains = computed(() =>
           summary: '将 6 周串行流程拆为双轨并行，关键路径压缩至 3.5 周并保留完整复核窗。',
           metric: '3.5 周路径',
           segments: [40, 40, 20],
-          legend: '调研定稿 40% · 试点上线 40% · 独立验收 20%',
+          legend: ['调研定稿 40%', '试点上线 40%', '独立验收 20%'],
           checks: ['3 组跨团队依赖零冲突', '对外发布日期改动需人类确认'],
           footerNote: '写入后可随时一键撤回',
           approvedText: '已同步里程碑排期 · 随时可撤回',
@@ -128,7 +128,7 @@ const domains = computed(() =>
           summary: 'Focus on APAC SaaS expansion; target $4.2M net-new ARR in Q4.',
           metric: '$1,250,000',
           segments: [45, 35, 20],
-          legend: 'GTM 45% · Channels 35% · R&D Reserve 20%',
+          legend: ['GTM 45%', 'Channels 35%', 'R&D Reserve 20%'],
           checks: ['Total budget within $1.25M cap', '20% R&D reserve locked to your request'],
           footerNote: 'Reversible anytime after apply',
           approvedText: 'Applied with snapshot · One-click undo ready anytime',
@@ -144,7 +144,7 @@ const domains = computed(() =>
           summary: 'Route mid-market accounts through 6 verified regional partners while keeping enterprise direct.',
           metric: '6 Verified Partners',
           segments: [55, 30, 15],
-          legend: 'Enterprise Direct 55% · Certified Partners 30% · Co-Marketing 15%',
+          legend: ['Enterprise Direct 55%', 'Certified Partners 30%', 'Co-Marketing 15%'],
           checks: ['All 6 partner credentials cross-checked', 'Compliance rules preserved intact'],
           footerNote: 'Reversible anytime after apply',
           approvedText: 'Channel plan applied · Baseline snapshot archived',
@@ -160,7 +160,7 @@ const domains = computed(() =>
           summary: 'Release funds across pilot, scale, and review milestones; pause automatically before crossing caps.',
           metric: '$250,000 Reserve',
           segments: [38, 42, 20],
-          legend: 'Pilot 38% · Scale 42% · Sealed Reserve 20%',
+          legend: ['Pilot 38%', 'Scale 42%', 'Sealed Reserve 20%'],
           checks: ['Monthly burn stays inside approved ceiling', 'Reserve constraint sealed by control plane'],
           footerNote: 'Reversible anytime after apply',
           approvedText: 'Budget sheet updated · Clean rollback available',
@@ -176,7 +176,7 @@ const domains = computed(() =>
           summary: 'Parallelize research and pilot tracks to cut critical path to 3.5 weeks without shrinking review.',
           metric: '3.5 Weeks Path',
           segments: [40, 40, 20],
-          legend: 'Research 40% · Pilot Rollout 40% · Independent Review 20%',
+          legend: ['Research 40%', 'Pilot Rollout 40%', 'Independent Review 20%'],
           checks: ['Zero cross-team dependency conflicts', 'Launch date changes require explicit sign-off'],
           footerNote: 'Reversible anytime after apply',
           approvedText: 'Milestones synced · Previous baseline stored',
@@ -190,8 +190,8 @@ const currentDomain = computed(() => domains.value[activeDomain.value])
 const copy = computed(() =>
   zh.value
     ? {
-        h1a: '放心把工作交出去。',
-        h1b: '',
+        h1a: '放心把工作',
+        h1b: '交出去。',
         lead: '简单事自然聊完，复杂事平滑转为长期委托。你的要求不被悄悄改写，成果经核验再落盘，随时可撤回。',
         ctaAgateon: '查看产品工作台',
         ctaForge: 'Forge 开源协议 →',
@@ -199,7 +199,7 @@ const copy = computed(() =>
         undoBtn: '查看变更 / 撤回',
         forgeCardTitle: 'Agateon Forge · MIT 开源',
         forgeCardSub: 'Git 原生自主软件工程协议',
-        forgeCardLink: '查看仓库 →',
+        forgeCardLink: '查看仓库 ↗',
         productsTitle: '两套独立产品',
         agateonState: '开放域协作',
         agateonDesc: '面向研究、规划、写作与复杂协作的通用 AI 伙伴：先给预览再落盘，撤销不覆盖你自己的修改。',
@@ -224,7 +224,7 @@ const copy = computed(() =>
         undoBtn: 'Review / Undo',
         forgeCardTitle: 'Agateon Forge · MIT Open Source',
         forgeCardSub: 'Git-native autonomous engineering protocol',
-        forgeCardLink: 'GitHub →',
+        forgeCardLink: 'GitHub ↗',
         productsTitle: 'Two focused products',
         agateonState: 'Open-Domain',
         agateonDesc: 'An open-domain AI work partner for research, planning, and writing—preview changes first and undo without losing your own edits.',
@@ -313,11 +313,13 @@ const copy = computed(() =>
                   <div class="ag-wb-metric-card">
                     <div class="ag-wb-metric-val">{{ currentDomain.metric }}</div>
                     <div class="ag-wb-bar" aria-hidden="true">
-                      <span class="ag-wb-seg seg-1" :style="{ width: currentDomain.segments[0] + '%' }"></span>
-                      <span class="ag-wb-seg seg-2" :style="{ width: currentDomain.segments[1] + '%' }"></span>
-                      <span class="ag-wb-seg seg-3" :style="{ width: currentDomain.segments[2] + '%' }"></span>
+                      <span class="ag-wb-seg seg-1" :style="{ flex: currentDomain.segments[0] }"></span>
+                      <span class="ag-wb-seg seg-2" :style="{ flex: currentDomain.segments[1] }"></span>
+                      <span class="ag-wb-seg seg-3" :style="{ flex: currentDomain.segments[2] }"></span>
                     </div>
-                    <div class="ag-wb-legend">{{ currentDomain.legend }}</div>
+                    <div class="ag-wb-legend">
+                      <span v-for="item in currentDomain.legend" :key="item" class="ag-wb-legend-item">{{ item }}</span>
+                    </div>
                   </div>
 
                   <ul class="ag-wb-checks">
@@ -364,7 +366,7 @@ const copy = computed(() =>
           </div>
 
           <!-- Directly Below Workbench: Clean Full-Width Sibling Forge Bar -->
-          <a :href="withBase(`${prefix}/forge`)" class="ag-forge-sibling-bar">
+          <a href="https://github.com/agateon/forge" target="_blank" rel="noopener noreferrer" class="ag-forge-sibling-bar">
             <div class="ag-forge-sibling-left">
               <svg class="ag-forge-sibling-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="6" cy="6" r="2.5" stroke="currentColor" stroke-width="1.8" />

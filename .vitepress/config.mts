@@ -79,7 +79,7 @@ export default withMermaid(
         ],
         themeConfig: {
           nav: [
-            { text: '产品', link: '/zh/product' },
+            { text: 'Agateon', link: '/zh/product' },
             { text: 'Forge', link: '/zh/forge' },
             { text: '研究与历史', link: '/zh/research' },
             { text: '博客', link: '/zh/blog/' },
