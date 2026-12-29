@@ -14,7 +14,7 @@ Agateon 致力于探索可核验、可反悔、尊重人类注意力的 AI 协�
 | 仓库 | 职责 | 状态 |
 | :--- | :--- | :--- |
 | `agateon/agateon` | 新一代 Agateon 通用可信协作控制面 | Private · 持续研发中 |
-| [`agateon/forge`](https://github.com/agateon/forge) | **Agateon Forge** — 目标驱动自主软件工程协议与工具（`v0.5.15`） | 公开 · MIT · 已发布 |
+| [`agateon/forge`](https://github.com/agateon/forge) | **Agateon Forge** — 目标驱动自主软件工程协议与工具 | 公开 · MIT · 已发布 |
 | [`agateon/agateon.github.io`](https://github.com/agateon/agateon.github.io) | 官方门户、工程实录博客与公开研究 | 公开 · 运行中 |
 | [`agateon/agateon-legacy`](https://github.com/agateon/agateon-legacy) | 完整历史工程归档（`v0.x`、`v0.90.0`、`vpre1`） | 公开 · 只读归档 |
 
