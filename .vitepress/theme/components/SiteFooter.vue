@@ -100,18 +100,25 @@ const cols = computed(() =>
   <footer ref="footerEl" class="site-footer">
     <div class="sf-inner">
       <div class="sf-brand">
-        <img src="/logo-mark-dark-bg.svg" alt="" width="34" height="34" />
-        <p class="sf-name">Agateon</p>
+        <div class="sf-brand-row">
+          <img class="sf-logo sf-logo-light" src="/logo-mark.svg" alt="Agateon" width="26" height="26" />
+          <img class="sf-logo sf-logo-dark" src="/logo-mark-dark-bg.svg" alt="Agateon" width="26" height="26" />
+          <span class="sf-name">Agateon</span>
+        </div>
         <p class="sf-tag">
-          {{ zh ? '可验证的 AI 协作与目标驱动自主工程。' : 'Verifiable AI work and goal-driven autonomous engineering.' }}
+          {{ zh ? '放心把工作交出去。简单事自然聊完，复杂事平滑转为可核验的长期委托。' : 'Delegate work you can actually trust. Verifiable AI collaboration and Git-native engineering.' }}
         </p>
         <p class="sf-mit">{{ zh ? 'Agateon Organization · 独立工程研究' : 'Agateon Organization · Independent engineering' }}</p>
       </div>
       <nav v-for="col in cols" :key="col.head" class="sf-col" :aria-label="col.head">
         <p class="sf-head">{{ col.head }}</p>
-        <a v-for="item in col.items" :key="item.text" :href="item.link"
-           :target="item.link.startsWith('http') ? '_blank' : undefined"
-           :rel="item.link.startsWith('http') ? 'noopener' : undefined">{{ item.text }}</a>
+        <a
+          v-for="item in col.items"
+          :key="item.text"
+          :href="item.link"
+          :target="item.link.startsWith('http') ? '_blank' : undefined"
+          :rel="item.link.startsWith('http') ? 'noopener' : undefined"
+        >{{ item.text }}</a>
       </nav>
     </div>
     <div class="sf-bottom">

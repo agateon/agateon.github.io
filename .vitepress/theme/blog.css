@@ -1,5 +1,5 @@
-/* Agateon Editorial Blog System (v3) — Faithful to Mockups 05 & 06
-   Sunlit Alabaster (Light) & Obsidian Agate (Dark), Gallery Cover Cards & Editorial Typography */
+/* Agateon Editorial Blog System (v4) — Faithful to Mockups 05 & 06
+   Matches exact ArticleMeta.vue classes, widened scrollable TOC, and gallery cover cards */
 
 /* Make VitePress doc wrapper transparent so site-wide Alabaster/Obsidian atmosphere shows through */
 .VPDoc {
@@ -7,12 +7,56 @@
 }
 
 .VPDoc .container {
-  max-width: 1180px !important;
+  max-width: 1280px !important;
+}
+
+/* Widen right-side Article TOC so Chinese/English headings never feel cramped, with clean scroll for long posts */
+.VPDoc.has-aside .content-container {
+  max-width: 760px !important;
+}
+
+.VPDoc .aside {
+  max-width: 296px !important;
+  min-width: 268px !important;
+  padding-left: 36px !important;
+}
+
+.VPDoc .aside-container {
+  width: 260px !important;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 8px;
+}
+
+.VPDocAsideOutline .outline-title {
+  font: 600 12px/1.3 var(--vp-font-family-mono) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3) !important;
+  margin-bottom: 10px;
+}
+
+.VPDocAsideOutline .outline-link {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  line-height: 1.5 !important;
+  font-size: 13.2px !important;
+  padding: 5px 0 5px 12px !important;
+  color: var(--vp-c-text-2);
+  transition: color 0.16s ease;
+}
+
+.VPDocAsideOutline .outline-link:hover,
+.VPDocAsideOutline .outline-link.active {
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 500;
 }
 
 /* ---------- Blog Index (Mockup 05) ---------- */
 .ag-blog-index {
-  max-width: 1140px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 52px 24px 96px;
 }
@@ -66,7 +110,7 @@
 .ag-blog-pill {
   appearance: none;
   border: 1px solid rgba(20, 23, 21, 0.14);
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.72);
   color: var(--vp-c-text-2);
   font: 500 13.5px/1 var(--vp-font-family-base);
   padding: 8px 16px;
@@ -112,13 +156,13 @@ html.dark .ag-blog-pill.active {
 .ag-blog-featured {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(20, 23, 21, 0.11);
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(20, 23, 21, 0.10);
   border-radius: 14px;
   overflow: hidden;
   text-decoration: none !important;
   color: inherit !important;
-  box-shadow: 0 18px 42px -28px rgba(20, 23, 21, 0.20);
+  box-shadow: 0 18px 42px -28px rgba(20, 23, 21, 0.18);
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
   margin-bottom: 24px;
 }
@@ -126,7 +170,7 @@ html.dark .ag-blog-pill.active {
 .ag-blog-featured:hover {
   transform: translateY(-2px);
   border-color: rgba(15, 118, 83, 0.42);
-  box-shadow: 0 24px 52px -28px rgba(20, 23, 21, 0.26);
+  box-shadow: 0 24px 52px -28px rgba(20, 23, 21, 0.24);
 }
 
 html.dark .ag-blog-featured {
@@ -219,7 +263,7 @@ html.dark .ag-blog-featured-media {
   font-weight: 600;
   color: var(--vp-c-text-1);
   margin-top: 4px;
-  transition: color 0.18s ease, transform 0.18s ease;
+  transition: color 0.18s ease;
 }
 
 .ag-blog-featured:hover .ag-blog-read-link,
@@ -238,20 +282,20 @@ html.dark .ag-blog-featured-media {
 .ag-blog-card {
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(20, 23, 21, 0.11);
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(20, 23, 21, 0.10);
   border-radius: 14px;
   overflow: hidden;
   text-decoration: none !important;
   color: inherit !important;
-  box-shadow: 0 12px 28px -22px rgba(20, 23, 21, 0.18);
+  box-shadow: 0 12px 28px -22px rgba(20, 23, 21, 0.16);
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .ag-blog-card:hover {
   transform: translateY(-3px);
   border-color: rgba(15, 118, 83, 0.42);
-  box-shadow: 0 18px 36px -22px rgba(20, 23, 21, 0.24);
+  box-shadow: 0 18px 36px -22px rgba(20, 23, 21, 0.22);
 }
 
 html.dark .ag-blog-card {
@@ -376,45 +420,52 @@ html.dark .ag-blog-card-media {
   font-family: var(--vp-font-family-mono);
 }
 
-/* ---------- Editorial Article Page (Mockup 06) ---------- */
+/* ---------- Editorial Article Page Header Chrome (EXACT ArticleMeta.vue classes, Mockup 06) ---------- */
 .ag-read-progress {
   position: fixed;
   top: var(--vp-nav-height, 64px);
   left: 0;
-  width: 100%;
   height: 2px;
   z-index: 40;
-  background: transparent;
-  pointer-events: none;
-}
-
-.ag-read-progress-fill {
-  height: 100%;
   background: var(--vp-c-brand-1);
+  pointer-events: none;
   transition: width 80ms linear;
 }
 
-.ag-article-meta {
-  margin-bottom: 20px;
+.ag-article-header-chrome {
+  margin: 0 0 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.ag-article-back {
+.ag-back-blog {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--vp-c-text-3) !important;
+  width: fit-content;
+  font: 500 13px/1 var(--vp-font-family-base);
+  color: var(--vp-c-text-2) !important;
   text-decoration: none !important;
-  margin-bottom: 16px;
-  transition: color 0.16s ease;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background: rgba(255, 255, 255, 0.65);
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.ag-article-back:hover {
+.ag-back-blog:hover {
   color: var(--vp-c-brand-1) !important;
+  border-color: var(--vp-c-brand-1);
 }
 
-.ag-article-byline {
+html.dark .ag-back-blog {
+  background: rgba(16, 21, 18, 0.72);
+}
+
+.article-meta {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -423,17 +474,52 @@ html.dark .ag-blog-card-media {
   color: var(--vp-c-text-3);
 }
 
-.ag-article-pillar {
+.am-pillar {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
   font-weight: 600;
+  font-size: 12px;
+}
+
+.am-sep {
+  opacity: 0.5;
+}
+
+.am-date,
+.am-min {
+  color: var(--vp-c-text-2);
+}
+
+.am-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: 4px;
+}
+
+.am-tag {
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--vp-c-text-3);
+}
+
+html.dark .am-tag {
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .ag-legacy-notice {
-  margin-top: 14px;
   padding: 12px 16px;
   border-radius: 10px;
   border: 1px solid rgba(180, 120, 20, 0.28);
-  background: rgba(180, 120, 20, 0.06);
+  background: rgba(180, 120, 20, 0.07);
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--vp-c-text-2);
@@ -445,6 +531,7 @@ html.dark .ag-blog-card-media {
   font-weight: 700;
   line-height: 1.24;
   letter-spacing: -0.02em;
+  margin-top: 4px !important;
 }
 
 .vp-doc h2 {
@@ -507,5 +594,74 @@ html.dark .vp-doc blockquote {
   }
   .ag-blog-row-arrow {
     display: none;
+  }
+}
+
+/* ---------- Article Prev/Next Navigation Cards (PostNav.vue) ---------- */
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 40px 0 12px;
+  padding-top: 28px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.pn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: rgba(255, 255, 255, 0.78);
+  text-decoration: none !important;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.pn-card:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+html.dark .pn-card {
+  background: rgba(16, 21, 18, 0.80);
+}
+
+.pn-spacer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pn-next {
+  text-align: right;
+}
+
+.pn-label {
+  font: 500 12px/1.2 var(--vp-font-family-mono);
+  color: var(--vp-c-brand-1);
+}
+
+.pn-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--vp-c-text-1);
+}
+
+.pn-date {
+  font: 400 12px/1.2 var(--vp-font-family-mono);
+  color: var(--vp-c-text-3);
+}
+
+@media (max-width: 640px) {
+  .post-nav {
+    grid-template-columns: 1fr;
+  }
+  .pn-spacer {
+    display: none;
+  }
+  .pn-next {
+    text-align: left;
   }
 }

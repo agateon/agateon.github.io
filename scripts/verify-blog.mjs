@@ -52,7 +52,7 @@ try {
       assert.ok(overflow <= 2, `${href} horizontal overflow: ${overflow}`)
       await page.screenshot({ path: `${dir}/${locale}-${size}.png`, fullPage: true })
 
-      // 3. Verify editorial blog index renders cleanly with 4-pillar filter and zero forced sidebar
+      // 3. Verify editorial blog index renders cleanly with 4-pillar filter, zero forced sidebar, and screenshot
       const idxRes = await page.goto(origin + prefix + '/blog/', { waitUntil: 'networkidle' })
       assert.equal(idxRes.status(), 200)
       await page.locator('.ag-blog-index').waitFor()
@@ -60,6 +60,7 @@ try {
       assert.equal(sidebarCount, 0, `${prefix}/blog/ must not render forced VPSidebar`)
       const idxOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       assert.ok(idxOverflow <= 2, `${prefix}/blog/ horizontal overflow: ${idxOverflow}`)
+      await page.screenshot({ path: `${dir}/${locale}-${size}-index.png`, fullPage: true })
       assert.equal(errors.length, 0, errors.join('\n'))
 
       results.push({ locale, size, latestPost: href, article: 'PASS', cover: 'PASS', blogIndex: 'PASS', homeNavigation: 'PASS' })
