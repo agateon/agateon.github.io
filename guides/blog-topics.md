@@ -11,7 +11,7 @@
 > `agate-workspace/roadmap/`（RM 卡片、P8 gate 硬校验其回写）是两套东西，互不相通——
 > 博客选题不走协议卡片、不进 RM 状态机。
 
-## 已发布弧线（截至 2026-11-23）
+## 已发布弧线（截至 2026-12-29）
 
 | 篇 | 标题 | 管的层次 |
 |---|---|---|
@@ -28,6 +28,10 @@
 | post-11 (10-09) | The switches in your agent workflow that nobody reads | 配置有效性层（校验≠消费：三步审计法、四类命中判据、口径决定答案） |
 | post-12 (11-04) | When is the review done? A stopping rule for LLM review loops | 停止判据层（采样器≠校验器：缺陷分两类、按类别定停止、升级条款） |
 | post-13 (11-23) | Where does your agent actually spend its time? | 效率实测层（三条直觉被推翻：上下文非瓶颈、工具非大头、派发弱相关；share-first 规则） |
+| post-14 (12-27) | Candidate PR Code Should Never Touch Your Write Token: Split-Privilege CI for Autonomous Agents | CI 权限边界与交付安全层（只读 seal + 独立 writeback CAS） |
+| post-15 (12-28) | Context Compaction Without Amnesia: Preserving Hard Constraints and Evidence Anchors in Long Agent Sessions | 长程会话记忆保真与压缩护栏层（双桶压缩 + 确定性保真校验） |
+| post-16 (12-28) | Why We Split Our Agent Architecture in Two: Stateless Verification Protocol vs. Stateful Control Plane | 架构演进与状态存储选型层（无常驻协议 Forge vs. 有状态控制面） |
+| post-17 (12-29) | Exit Code 0 Isn't Green: Adding Warning Gates and High-Impact Invariants to AI Coding Pipelines | 静默退化检测与回归防线层（ANSI 剥离告警门禁 + 14 类高影响面不变式） |
 
 ## post-04（已发布 2026-08-30，本节留档）
 
@@ -303,7 +307,7 @@
 
 ## 2026-12-29 选题更新
 
-- **#12 已升级并发布（2026-12-29）**：`20261229/post-01-exit-code-zero-isnt-green`（EN + ZH + `dev.to`），基于 `agateon/forge@v0.5.24` `runtime/scripts/forge_lib/verify_signals.py` 与 55 行零依赖可搬走脚本。
+- **#12 已升级并发布（2026-12-29）**：`20261229/post-01-exit-code-zero-isnt-green`（EN + ZH + `dev.to`），基于 `agateon/forge@v0.5.24` `runtime/scripts/forge_lib/verify_signals.py` 与 74 行零依赖可搬走脚本。
 
 17. **【候选】为什么跨平台 CLI 不能只靠 Windows CI 兜底：6 条零依赖静态检查规则（R1–R6）如何把 Windows 坑拦在提交前**
     - **补哪一层**：跨平台确定性与静态卫生门禁层（衔接 Forge V518 原生 Windows 支持）。
@@ -313,3 +317,34 @@
       3. **行为改变**：在本地 pre-commit / verify 阶段加 6 条纯 AST/文本静态检查规则（显式 UTF-8、禁裸 `sh -c`、跨平台进程树终止、LF `.gitattributes` 契约、路径 POSIX 归一化等），把绝大多数 Windows 回归拦在秒级本地检查。
       4. **脱离 Agateon/Forge 成立吗**：成立——6 条规则是纯 Python 静态检查模式，任何跨平台 CLI 项目都能直接搬走，`agateon/forge@v0.5.24` `runtime/scripts/hygiene_check.py` 只是参考实现。
     - **可公开证据**：`agateon/forge@v0.5.24` `runtime/scripts/hygiene_check.py`（R1–R6）、`.gitattributes` 与 `windows-smoke` CI 实测。
+
+## 2026-12-29 选题重构：四类支柱待选池（打破单一踩坑惯性）
+
+> 按 `BLOG-STANDARDS.md §1.2` 与 `MAINTENANCE-WORKFLOW.md` 建立四类支柱均衡池：
+> 正向实践 (~35%) / 产品与工作流展示 (~25%) / 工程深潜踩坑 (~25%) / 行业思考论证 (~15%)。
+
+### 现有开放候选题归类
+
+- **#17（正向实践 / 跨平台工程）**：为什么跨平台 CLI 不能只靠 Windows CI 兜底：6 条零依赖静态检查规则（R1–R6）如何把 Windows 坑拦在提交前
+- **#13（正向实践 / 人机控制权）**：别把 AI 的撤销做成 `git reset`：为什么安全回滚必须保护人的手工修改
+- **#10（正向实践 / 内容工程化）**：活人感管线：我们怎么把 agent 写的双语技术博客改得像人写的
+
+### 新增正向实践、产品展示与行业论证种子题
+
+18. **【候选·正向实践】单目标分支（`dev/goal/*`）+ 中性 `main`：为什么多 Agent 并行协作不需要更复杂的 Git 流程，而是更严格的分支契约**
+    - **所属支柱**：正向实践与可复用方法论
+    - **品牌认知落点**：展示 Forge 在真实多 Agent 协作下的工程秩序感与治理品味，而非仅仅修补脚本。
+    - **§1.1 四问**：读者=多 Agent 或人机并行开发同一仓库的团队；痛点=多个 agent 共用一条开发分支互相覆盖提交、污染主线历史；行为改变=落实“一目标一分支 + 主线中性门禁（`check-neutral`）+ 明确发版策略”；脱离 Forge 成立（纯 Git 分支治理模式）。
+    - **可公开证据**：`agateon/forge` `RELEASE_POLICY.md`、`check-neutral` 治理约定与 `dev/goal/*` 工作流。
+
+19. **【候选·产品与工作流展示（升级替代原 #9）】一次真实的端到端委托实录：把跨平台开发任务交给 Forge，人到底在哪些节点介入？**
+    - **所属支柱**：产品价值与真实工作流展示（对外宣传与转化核心）
+    - **品牌认知落点**：让潜在用户直观看到 Forge 跑完整任务的体感、人类拍板点有多轻、验收证据长什么样。
+    - **§1.1 四问**：读者=听说过 AI 编排/门禁工具、想看真实跑通体验而不只是理论的工程师；痛点=市面上多数 demo 只展示单步 prompt，看不到跨平台构建/校验/交付全链路的真实表现；行为改变=学会按“目标拆解 → 自动门禁 → 关键拍板点”设计自己的委托边界；脱离 Forge 成立（展示通用委托范式，Forge 为可复现载体）。
+    - **可公开证据**：选取一个公开 `agateon/forge` PR 的完整公开交付轨迹（含 Linux + Windows 双平台 CI 验证，不涉及私仓）。
+
+20. **【候选·行业思考与论证】为什么 AI 编码时代更需要确定性门禁，而不是更长的 System Prompt**
+    - **所属支柱**：行业思考与立场论证
+    - **品牌认知落点**：把 Agateon / Forge 的核心哲学放进整个 AI Engineering 行业语境，建立清晰的技术主张。
+    - **§1.1 四问**：读者=在用 CLAUDE.md / AGENTS.md / 越来越长的规则提示词约束 coding agent、但发现规则一多就失效的团队与技术负责人；痛点=把所有工程纪律都堆进概率性的 Prompt 里，导致遵守率随上下文拉长持续衰减；行为改变=按“偏好/风格留给 Prompt，底线/不变式下沉为确定性脚本门禁”重划规则分层；脱离 Agateon 成立（通用架构论证）。
+    - **可公开证据**：结合已公开的跨平台静态规则、告警门禁与双桶上下文保真实测数据做对比论证。
