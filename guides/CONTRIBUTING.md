@@ -1,94 +1,95 @@
-# site/ 维护流程
+# 官网与博客维护流程
 
-`site/` 是 Agateon 的产品 Web 层（VitePress 站点：首页 + 博客），**在协议 gate 治理之外**。
-本文档只讲 site 的维护；协议开发见根 `AGENTS.md` 与 `agate/AGENTS.md`。
+本仓库（`agateon/agateon.github.io`）是 Agateon 的独立官网与双语工程博客仓库（VitePress 站点，线上地址 `https://agateon.com`）。
 
-> **文档结构**：site 的开发者文档**全部在 `guides/`**——`MAINTENANCE-WORKFLOW.md`（合头分尾长期维护流）+ 本文件（机械流程）+ `BLOG-STANDARDS.md`（质量标准）是**接任务先读**；
-> 操作手册（dev.to 发布等）同目录，**总索引见 [`README.md`](README.md)**。
+> **文档结构**：开发者与编辑规范文档全部在 `guides/`（视觉规范在根目录 [`DESIGN.md`](../DESIGN.md)）——[`MAINTENANCE-WORKFLOW.md`](MAINTENANCE-WORKFLOW.md)（合头分尾长期维护流）+ 本文件（机械流程）+ [`BLOG-STANDARDS.md`](BLOG-STANDARDS.md)（质量标准）是**接任务先读**；总索引见 [`README.md`](README.md)。
 
 ## 核心原则
 
-- **改它不触发 SELF-GATE**，也**不走 Agateon 的 P0-P8 编排**（除了站点工程的机制交叉大改）。
-- **唯一硬校验 = `npm run build` 通过**。构建失败：PR 上 `site-build` 检查变红（informational），合并到 main 后 `deploy-pages.yml` 构建不过就不部署（线上保持上一版）。
-- **main 分支受保护，不能直推**——"轻量"≠"绕过 PR"，而是"不跑全量 CI、不被无关测试卡死"。site 改动被 `detect-docs-only` 判定为 docs-only，required 的 pytest/shellcheck 秒级 fast-pass。
+- **`main` 分支受保护，所有改动均走独立分支 + PR 合并**，严禁直推 `main`。
+- **基本构建硬校验**：`npm run build` 必须零报错通过，且需通过对应 Playwright 校验脚本（`verify-portal.mjs` / `verify-blog.mjs`）。合并到 `main` 后由 `.github/workflows/deploy-pages.yml` 自动构建并部署到 GitHub Pages。
+- **改动分级**：统一遵循 [`MAINTENANCE-WORKFLOW.md`](MAINTENANCE-WORKFLOW.md)：
+  - **官网演进流（流 A）**：分为 **L1 内容与信息同步 / L2 模块与体验升级 / L3 视觉主题与风格演进** 三级轨道，L2/L3 合并前须下载并肉眼核查 Playwright CI 真实渲染截图。
+  - **博客生产流（流 B）**：独立分支 + `BLOG-STANDARDS.md §7` 独立盲审硬门禁 + PR 合并 + `dev.to` 同步。
 
-## 改动分级（已统一至 `MAINTENANCE-WORKFLOW.md`）
+## 品牌资产与纹理同步
 
-- **官网演进流（流 A）**：统一采用 **L1 内容与信息同步 / L2 模块与体验升级 / L3 视觉主题与风格演进** 三级轨道，均走独立分支与 PR，具体验收标准见 [`MAINTENANCE-WORKFLOW.md`](MAINTENANCE-WORKFLOW.md) §3。
-- **博客生产流（流 B）**：所有新博客均走独立分支、`BLOG-STANDARDS.md §7` 独立盲审硬门禁、PR 合并与 `dev.to` 同步，见 [`MAINTENANCE-WORKFLOW.md`](MAINTENANCE-WORKFLOW.md) §4。
-
-## 品牌资产同步
-
-- `docs/brand/` 是**唯一权威源**；`site/public/` 是构建快照（`.gitignore` 忽略，不入库）。
-- `npm run dev` / `npm run build` 都会先跑 `node scripts/sync-brand.mjs` 自动同步，**无需手动拷贝**。
-- 改品牌只在 `docs/brand/` 改，提交时 site 会自动带上新品牌（deploy-pages 会因 `docs/brand/**` 改动而重新部署）。
+- 根目录 `brand/` 是**唯一权威源**（含 Logo 04 双主题 SVG/PNG、favicon 与 `brand/textures/` 背景纹理）；`public/` 是构建快照（不手工编辑）。
+- `npm run dev` / `npm run build` 都会先运行 `node scripts/sync-brand.mjs` 自动同步，**无需手动拷贝**。
+- 改品牌或背景纹理只在 `brand/` 下改，重新构建或部署时会自动同步到 `public/`。
 
 ## 本地预览与构建
 
 ```bash
-cd site
-npm ci           # 首次；之后改依赖后也用这个（基于 package-lock.json）
+npm ci           # 首次或更新依赖后执行（基于 package-lock.json）
 npm run dev      # 本地预览 http://localhost:5173/
-npm run build    # 产物在 site/.vitepress/dist/，CI 与部署都以此为准
+npm run build    # 产物在 .vitepress/dist/，CI 与部署都以此为准
+```
+
+如修改了根目录 `DESIGN.md`，同步运行规范校验确保 0 报错：
+
+```bash
+npx -y -p @google/design.md designmd lint DESIGN.md
 ```
 
 ## 发布路径
 
-1. 改内容 / 站点工程，本地 `npm run build` 确认绿。
-2. commit（`docs:` 前缀；L2 工程改动用 `feat(site):` / `fix(site):`）。
-3. `/home/kity/bin/git-to-pr` 建分支 + PR；`/home/kity/bin/git-to-main` 等 CI + 合并。
-4. 合并后 `deploy-pages.yml` 自动构建部署到 GitHub Pages。
-5. 博客文章合并后再手动 cross-post：dev.to（上传 PNG 换链接）+ HN（普通链接，不加 Show HN）+ 微信群。
+1. 从最新 `origin/main` 切出独立分支（官网：`site/l1-...` / `site/l2-...` / `site/l3-...`；博客：`blog/YYYYMMDD-slug`；纯文档：`docs/...`）。
+2. 本地 `npm run build` 与对应 verify 脚本确认绿灯；commit 建议使用语义前缀（`docs:` / `feat(site):` / `fix(site):`）。
+3. 推送分支并创建 PR，等待 GitHub Actions 校验通过（L2/L3 改动须核查 CI 生成的浏览器截图产物）后合并到 `main`。
+4. 合并后 `deploy-pages.yml` 自动构建部署到 `https://agateon.com`。
+5. 博客文章合并后再执行 cross-post：`dev.to`（使用预渲染 PNG）+ HN（普通链接，不加 Show HN）+ 微信群。
 
 ## 博客工作流（agent 照此执行）
 
-> 用户不自己动手，博客的加/改/发布由 agent 代做。以下每一步都要做全。
-> **质量标准与配图规范见 `BLOG-STANDARDS.md`；发布前必须过独立评审（第 7 节 gate），pass 才上线。**
+> 博客的新增、修改与发布由 agent 按本节逐项执行。
+> **质量标准与配图规范见 [`BLOG-STANDARDS.md`](BLOG-STANDARDS.md)；发布前必须过独立评审（第 7 节 gate），PASS 才上线。**
 
 ### A. 新增博客文章
 
-1. **写稿**：创建 `site/blog/YYYYMMDD/post-XX-slug.md`（`YYYYMMDD` = 发布日期，`XX` = 当日序号）。
-   图片放同目录 `images/`：SVG 源 + PNG 版（PNG 供 dev.to 用，尺寸≥1200px 宽更稳）。
+1. **写稿**：创建 `blog/YYYYMMDD/post-XX-slug.md`（`YYYYMMDD` = 发布日期，`XX` = 当日序号）。
+   图片放同目录 `images/`：SVG 源 + 预渲染 PNG 版（PNG 供 `dev.to` 用，尺寸 ≥ 1200px 宽更稳）。
    正文图片用相对路径 `./images/xxx.svg`；mermaid 图直接用 ` ```mermaid ` 代码块。
-2. **frontmatter**（文件顶部，必须齐全，否则博客列表和 sidebar 缺标题/日期）：
+2. **frontmatter**（文件顶部，基础四件套必须齐全，`pillar` 推荐显式填写以匹配博客首页四支柱筛选）：
 
    ```yaml
    ---
    title: "文章标题"
    date: YYYY-MM-DD
-   description: 一句话摘要（供搜索/og）
+   description: 一句话摘要（供搜索/OG）
+   pillar: engineering   # 可选：product | architecture | protocol | engineering（省略时由 posts.ts 推断）
    tags:
      - 标签1
    ---
    ```
 
-3. **无需手工登记**：索引、sidebar、主页「最新文章」全部由 `site/.vitepress/posts.ts` 自动扫描生成，发博客不用改 `blog/index.md` 或 `config.mts`。
-4. **中文版与配图**：正文必须按 `BLOG-STANDARDS.md §9` 人工原生重写（禁止机翻）；`i18n-translate.mjs` 仅做存在性检查与配图短标签/索引处理，绝不生成或覆盖中文正文。新文章在 frontmatter 下方须显式包含 `# H1` 标题。
+3. **无需手工登记**：博客首页索引、四支柱筛选、主页「最新文章」与文章上下篇导航全部由 `.vitepress/posts.ts` 自动扫描生成，发博客不用改 `blog/index.md` 或 `.vitepress/config.mts`（v4 已移除博客左侧 sidebar）。
+4. **中文版与配图**：正文必须按 `BLOG-STANDARDS.md §9` 人工原生重写到 `zh/blog/YYYYMMDD/post-XX-slug.md`（禁止机翻）；`node scripts/i18n-translate.mjs` 仅做存在性检查与配图短标签/索引处理，绝不生成或覆盖中文正文。新文章在 frontmatter 下方须显式包含 `# H1` 标题。
 5. **本地验证（必做）**：运行 `npm run build`，启动 `npx vitepress preview --host 127.0.0.1 --port 4173` 后执行 `PORTAL_ORIGIN=http://127.0.0.1:4173 node scripts/verify-blog.mjs`（官网改动运行 `verify-portal.mjs`）。重点检查：
-   - 新页面出现在 `site/.vitepress/dist/blog/YYYYMMDD/post-XX-slug.html`（英文）与 `site/.vitepress/dist/zh/blog/YYYYMMDD/post-XX-slug.html`（中文，若跑了第 4 步）
-   - mermaid 块没报语法错（build 有 warning 也要看）
-   - 图片路径解析（dist 里能找到图片：>4KB 的是独立文件，<4KB 内联成 data URI，都正常）
-6. **提交**：commit（`docs:` 前缀）→ `/home/kity/bin/git-to-pr` → `/home/kity/bin/git-to-main` → 合并后自动部署。
+   - 新页面出现在 `.vitepress/dist/blog/YYYYMMDD/post-XX-slug.html`（英文）与 `.vitepress/dist/zh/blog/YYYYMMDD/post-XX-slug.html`（中文）
+   - mermaid 块无语法报错
+   - 图片路径解析正常（>4KB 为独立文件，<4KB 内联成 data URI）
+6. **提交与合并**：推送独立分支 → 开 PR → 等 CI 通过并经确认后合并 → 自动部署。
 7. **cross-post（合并后）**：
-   - dev.to：先用 `rsvg-convert` 预渲染 EN 版 PNG 并随文章 PR 合入 `main`（避免脚本触发 headless Chrome 挂起），确认已设置 `DEV_TO_API_KEY` 且当日未发过其他 cross-post 后，执行 `node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --no-push`（`--dry-run` 预览 body，`--update <id>` 更新已发布文章）。**详细实测步骤、已失效的端点、UA 坑、验证清单见 [`devto-crosspost-playbook.md`](devto-crosspost-playbook.md)**——一句话版：图用 GitHub raw PNG URL（新版 dev.to 已移除 `POST /api/image_uploads`）、POST 必须带浏览器 User-Agent（否则 403）、tag 用 `ai, llm, opensource, discuss`。需要 dev.to API key（Settings → Extensions → API Keys；本机存在 `~/.bashrc` 的 `DEV_TO_API_KEY`，取用须 `bash -lc`）。⚠ 脚本走 `site/scripts/http.mjs`（curl 封装）而非 Node fetch：本机有 `HTTPS_PROXY`，undici fetch 不走代理会超时（UND_ERR_CONNECT_TIMEOUT）。
-   - HN：普通链接提交（不加 Show HN），title 用文章标题，url 用 dev.to 链接。
-   - 微信群：短文案（见 2026-08 的版本 A/B/C 模板思路，痛点开场 + 求讨论）。
+   - `dev.to`：先用 `rsvg-convert` 预渲染 EN 版 PNG 并随文章 PR 合入 `main`（避免脚本触发 headless Chrome 挂起），确认已设置 `DEV_TO_API_KEY` 且当日未发过其他 cross-post 后，执行 `node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --no-push`（`--dry-run` 预览 body，`--update <id>` 更新已发布文章）。**详细实测步骤、已失效端点、UA 坑与验证清单见 [`devto-crosspost-playbook.md`](devto-crosspost-playbook.md)**——要点：图片用 GitHub raw PNG URL、POST 必须带浏览器 User-Agent（否则 403）、tag 用 `ai, llm, opensource, discuss`。如运行环境配置了 `HTTPS_PROXY`，脚本通过 `scripts/http.mjs`（curl 封装）走代理，避免 Node undici fetch 超时。
+   - HN：普通链接提交（不加 Show HN），title 用文章标题，url 用 `dev.to` 链接。
+   - 微信群：短文案（痛点开场 + 求讨论）。
 
 ### B. 修改博客文章
 
-1. 改 `site/blog/YYYYMMDD/post-XX-slug.md`（改图则更新 `images/`，改标题则同步 frontmatter `title`）。
-2. 若有中文版：`bash -lc 'node scripts/i18n-translate.mjs post-XX'` 自动重译该篇 + 配图（只处理过期的）。
-3. `cd site && npm run build` 验证。
-4. commit（`docs:` 前缀）→ git-to-pr → git-to-main → 自动部署。
-5. 若该篇已发 dev.to：同步更新 dev.to 文章（`node scripts/crosspost-devto.mjs post-XX --update <id>`，图片用新 PNG URL）。
+1. 改 `blog/YYYYMMDD/post-XX-slug.md`（改图则同步更新 `images/` 与预渲染 PNG，改标题则同步 frontmatter `title`）。
+2. 同步人工更新 `zh/blog/YYYYMMDD/post-XX-slug.md` 中文重写稿（确保数字、代码块、链接与 EN 一致），如改动了 SVG 配图再运行 `node scripts/i18n-translate.mjs` 处理配图短标签并人工核查词感。
+3. 运行 `npm run build` 与 `verify-blog.mjs` 验证。
+4. 独立分支 → PR → 合并自动部署。
+5. 若该篇已发 `dev.to`：同步更新 `dev.to` 文章（`node scripts/crosspost-devto.mjs post-XX --update <id>`，图片用新 PNG URL）。
 
 ### C. 注意事项
 
-- **改标题/日期**：只改 frontmatter 即可，索引/sidebar/主页自动跟随（posts.ts 单一权威源）；中文版记得重跑 i18n 管道。
-- **删文章** = 删 en md + 删 `zh/` 对应 md + 删 `images/` 里无引用的图（dev.to 上如已发布需手动删/撤）。
-- **发布节奏**：一天别 cross-post 两条自己的内容（dev.to/HN 对自我推广有量感），间隔开。
+- **改标题/日期/支柱**：改 frontmatter 即可，博客索引、主页精选与文章上下篇导航自动跟随（`.vitepress/posts.ts` 单一权威源）；中文版同步更新对应 frontmatter。
+- **删文章** = 删英文 `.md` + 删 `zh/blog/` 对应 `.md` + 删 `images/` 中无引用的图（`dev.to` 上如已发布需手动撤回）。
+- **发布节奏**：同一自然日最多 cross-post 1 条自己的内容，间隔发布。
 
 ## base 路径与自定义域名
 
-- 当前 `base: '/'`（已绑自定义域名 `https://agateon.com`，Cloudflare CNAME 指到 `randomgitsrc.github.io` 并代理）。
-- 换域名时改 `site/.vitepress/config.mts` 三处：`base`、两处 `og:image`、语言跳转脚本里的 `base`；DNS 与 Repo → Settings → Pages → Custom domain 另配。
+- 当前 `base: '/'`（已绑定自定义域名 `https://agateon.com` 与 GitHub Pages）。
+- 更换域名时需同步检查 `.vitepress/config.mts` 中的 `base`、`og:image` 与语言跳转配置，以及仓库 Settings → Pages → Custom domain 和 DNS 记录。

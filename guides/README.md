@@ -1,27 +1,29 @@
-# site/ 文档索引（接站点/博客任务先看这里）
+# 官网与博客文档索引（接任务先看这里）
 
-> `site/` 的全部开发者文档都在这一个目录 `guides/` 里，**站点源码只放运行时内容**。
-> 全部文件都被 `site/.vitepress/config.mts` 的 `srcExclude: ['guides/**']` 排除，**不发布到站点**，仅供开发者。
+> 本仓库（`agateon/agateon.github.io`）的全部开发者与编辑规范文档均放在 `guides/`（视觉规范源头在仓库根目录 [`DESIGN.md`](../DESIGN.md)）。
+> `guides/**` 已被 `.vitepress/config.mts` 的 `srcExclude` 排除，**不发布到线上站点**，仅供维护者与 agent 参考。
 
-## 必读（接任何博客/站点任务先读这三份）
+## 必读（接任何官网 / 博客任务先读）
 
 | 文档 | 管什么 |
 |------|--------|
+| [`../DESIGN.md`](../DESIGN.md) | **视觉与设计系统权威源**（遵循 `@google/design.md` 规范）：深浅双主题色板、本地字体、组件与交互规范 |
+| [`SITE-ARCHITECTURE.md`](SITE-ARCHITECTURE.md) | **站点工程架构实录**：100% 本地字体与纹理、Logo 04 双主题切换、博客索引与阅读排版、Playwright 验收门禁 |
 | [`MAINTENANCE-WORKFLOW.md`](MAINTENANCE-WORKFLOW.md) | **长期维护工作流（合头分尾）**：共享巡检与提案入口 → 官网 L1/L2/L3 分级演进流 + 博客四类支柱生产分发流 |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 机械流程：发文章/改文章/删文章/cross-post 的每一步命令（含 i18n 中文版生成） |
-| [`BLOG-STANDARDS.md`](BLOG-STANDARDS.md) | 质量标准：读者收益、四类内容支柱、配图规范、事实硬项、**独立评审 gate（发布前必须过，pass 才上线）** |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | **机械执行流程**：品牌资产同步、本地预览与构建、博客新增/修改/删除与 cross-post 命令 |
+| [`BLOG-STANDARDS.md`](BLOG-STANDARDS.md) | **博客质量标准**：读者收益门槛、四类内容支柱、活人感规则、配图规范、中文重写与**独立盲审 gate** |
 
-## 操作手册（按需）
+## 操作手册与视觉基准（按需）
 
-| 文档 | 什么时候读 |
+| 文档 / 目录 | 什么时候读 |
 |------|-----------|
-| [`publish-checklist.md`](publish-checklist.md) | **发布任何博客文章时照单打勾**（写稿 → 评审 gate → 上线 → cross-post；硬 gate=独立评审 PASS） |
-| [`blog-topics.md`](blog-topics.md) | 规划/选题下一篇博客时——候选题先入库这里（backlog，按四类支柱维护，非协议 roadmap） |
-| [`devto-crosspost-playbook.md`](devto-crosspost-playbook.md) | 要把某篇文章发布/更新到 dev.to 时 |
-| `i18n-translate-playbook.md`（暂未单列） | 生成中文版文章/配图时——当前流程已并入 `CONTRIBUTING.md` 第 4 步，细节在 `../scripts/i18n-translate.mjs` 头部注释 |
+| [`design-mockups/`](design-mockups/) | 改版或核对页面视觉时——存放 v4 深浅双主题主页、产品页、Forge 页与博客页的 6 张基准设计图（WebP） |
+| [`publish-checklist.md`](publish-checklist.md) | **发布任何博客文章时照单打勾**（写稿 → 独立评审 PASS → 合并上线 → cross-post） |
+| [`blog-topics.md`](blog-topics.md) | 规划/选题下一篇博客时——候选题按四类支柱入库这里（backlog） |
+| [`devto-crosspost-playbook.md`](devto-crosspost-playbook.md) | 把文章发布或更新到 `dev.to` 时（含实测踩坑、UA 与 PNG 预渲染细节） |
 
 ## 新文档该放哪（规则）
 
-- **站点开发者文档一律放 `guides/`**：操作手册命名 `xxx-playbook.md`；章程就放这里并在此表登记。
-- 仓库根的 `AGENTS.md` 是**全仓库**指引（协议/脚本/CI/发版），与 site 无关，别往 site 里塞。
-- 站点运行时**读者可见**的内容（新文章/新页面）→ `site/blog/` 与 `site/index.md`，不属于本目录。
+- **站点开发者与运营文档一律放 `guides/`**：操作手册命名 `xxx-playbook.md`，新增后同步登记到本索引表。
+- **视觉设计 token 与组件规范**统一维护在根目录 [`DESIGN.md`](../DESIGN.md)（改完须过 `designmd lint`）。
+- **读者可见的站点内容**放在根目录对应路径（如 `index.md`、`product.md`、`forge.md`、`blog/`、`zh/`），不属于 `guides/`。

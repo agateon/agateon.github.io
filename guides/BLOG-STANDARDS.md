@@ -6,7 +6,7 @@
 
 ## 1. 定位与读者分层
 
-- 站点文章（`site/blog/`）是**唯一母稿**，面向三类读者：
+- 站点文章（`blog/`）是**唯一母稿**，面向三类读者：
   - dev.to（国际技术社区）：英文为主，技术深度接受度高
   - Hacker News：英文，观点与验证导向，**反营销**
   - 微信：中文，通俗，短
@@ -57,7 +57,7 @@
 
 ## 2. 风格（Voice）
 
-- **范本：post-01**（`site/blog/20260826/post-01-retry-self-authorization.md`）——诚实复盘风。
+- **范本：post-01**（`blog/20260826/post-01-retry-self-authorization.md`）——诚实复盘风。
 - 第一人称、具体、诚实，**包括主动承认失败与局限**。
 - 禁用：营销腔、形容词轰炸（revolutionary / amazing / cutting-edge）、夸大、虚假确定。
 - **用证据说话**：Agateon 的特色是"一切可验证"——文内链接真实代码 / 任务 / commit，
@@ -81,7 +81,7 @@
 
 ## 3. 结构
 
-- **frontmatter 四件套必须齐全**：`title` / `date` / `description` / `tags`。
+- **frontmatter 四件套必须齐全**：`title` / `date` / `description` / `tags`（推荐同时声明 `pillar`：`product | architecture | protocol | engineering`）。
 - **开头 hook（≤3 句）**：痛点或问题开场，直接抓住人，不铺垫。
 - 中段骨架：按所属支柱选择最自然的论证结构（踩坑深潜篇用“机制 → 发现 → 修复 → 验证”；正向实践/产品展示/行业论证篇可用“问题 → 原则/方案 → 实证案例 → 边界与取舍”），每关键段配图或 mermaid。
 - 结尾：一般规律总结（"if you're building X, check Y"）+ 相关链接。
@@ -115,36 +115,37 @@
 
 | 类型 | 尺寸 | 要求 |
 |------|------|------|
-| 封面（必须） | 1200×630 | 主题 + 一句话副题，vision 质检必过 |
+| 封面（必须） | 1200×630 | 主题 + 一句话副题，视觉质检必过 |
 | 正文插图 | ~900×520 | 一图一意 |
 | 流程图 / 时序图 | mermaid 代码块 | 可版本控制、可搜索，不用图 |
 | 对比图（before/after） | ~900×520 | 范本：illustration-before-after-fix.svg |
 
 ### 6.3 风格
 
-- **品牌 5 色板内**（Ink `#1A1A18` / Paper `#FAF9F4` / Gate teal `#1D9E75` / coral `#D85A30` /
-  purple `#7F77DD`，见 `docs/brand/README.md`）。
-- **几何矢量风**：闸口（gate）、checkpoint、agent 图标——与现有 3 张封面/插图同一视觉语言。
-- 禁：投影 / 渐变 / 描边 / 照片 / emoji 作主视觉 / 超出色板。
+- **对齐现行设计色板**（见根目录 [`DESIGN.md`](../DESIGN.md) 与 `brand/`）：
+  - 主基调：Obsidian Ink `#141715`、次级文字 `#525854`、Alabaster Paper 浅底 `#FAF8F4` / `#EFECE4`、Emerald 翡翠主点缀 `#0F7653`（深底高光 `#34D399`）。
+  - 示意图语义辅助色（仅在需要区分错误/对比节点时克制使用）：Error Coral `#B91C1C` / `#D85A30`、Muted Slate `#64748B`。
+  - 暗色主题下浅底 SVG 封面由站点主题自动套上 `#EFECE4` 哑光相框，**禁止**对 SVG 做 `filter: invert(1)`。
+- **几何矢量风**：闸口（gate）、checkpoint、agent 图标——克制、清晰、高对比度，与全站建筑感视觉语言一致。
+- 禁：厚重投影 / 廉价渐变 / 杂乱照片 / emoji 作主视觉 / 超出色板。
 - 图上文字要**少而大**（图在移动端会缩小，字多了看不清）。
 
 ### 6.4 生产流程（agent 执行）
 
 ```
 1. 定意图：这张图只讲一件事
-2. 手写 SVG（品牌几何风，自己写，不用 AI 生图——本环境无生图能力，
-   且品牌矢量风 AI 栅格图会违和）
+2. 手写 SVG（品牌几何矢量风，保证缩放清晰且可 diff）
 3. 优先使用 `rsvg-convert` 预渲染 EN 版 PNG（封面 1200×630、正文 ~900×520）并随文章入库，避免 cross-post 时 headless Chrome 挂起
-4. vision-engine 质检（必须，见 6.5 checklist）
+4. 视觉 + OCR 质检（必须，见 6.5 checklist）
 5. 不合格 → 回 2 重画 → 再质检，循环直到 pass
 6. 写 alt text（描述内容，不只"图片"）
 ```
 
-### 6.5 配图质检 checklist（vision-engine 执行）
+### 6.5 配图质检 checklist
 
 - [ ] 图表达的意思 == 图注 / 正文描述
-- [ ] 图上文字完整、无溢出、无错别字（用 `ocr` 角色查）
-- [ ] 颜色都在品牌 5 色板内
+- [ ] 图上文字完整、无溢出、无错别字
+- [ ] 颜色均在 `DESIGN.md` 规范色板内
 - [ ] 缩到 400px 宽仍可读（细节没画太小）
 - [ ] 比例正确（封面 1200×630）
 
@@ -171,7 +172,7 @@
   - [ ] 配图：封面必须有且过了 6.5 质检；每张图一图一意、色板内、alt text 完整
   - [ ] 事实核验（硬项）：文内**每个链接都真实存在**（评审 agent 实际检查）、
         代码路径 / 版本号 / mermaid 语法正确
-  - [ ] frontmatter 四件套齐全、正文首行显式包含 `# H1`（新文章必含）、EN 版 PNG 已用 `rsvg-convert` 预渲染入库、`npm run build` 与 `verify-blog.mjs` 通过
+  - [ ] frontmatter 四件套齐全（推荐含 `pillar`）、正文首行显式包含 `# H1`（新文章必含）、EN 版 PNG 已用 `rsvg-convert` 预渲染入库、`npm run build` 与 `verify-blog.mjs` 通过
   - [ ] **中文版（若在本次范围）**：按 §9 人工重写而非机翻——发现翻译腔
         （逐句对译痕迹 / 禁用词表命中 / 英语句法直译）判 FAIL；数字与 EN 严格一致
 
@@ -185,9 +186,9 @@
 - [ ] 全文自指数据（TAG####、agate-workspace、我们的账本数字）都在**服务读者论点**，
       没有整段充当主题
 
-- [ ] frontmatter 四件套齐全
-- [ ] `cd site && npm run build` 通过
-- [ ] 每张图过了 6.5 vision 质检
+- [ ] frontmatter 四件套齐全（推荐含 `pillar`）
+- [ ] `npm run build` 通过
+- [ ] 每张图过了 6.5 视觉质检
 - [ ] 所有链接 / 路径实测存在
 - [ ] 风格 / 详略 / 通俗自评达标
 - [ ] **voice pass 已做**（§2.1：警句配额、节奏、第一人称现场逐条过）
