@@ -34,6 +34,7 @@
 | post-17 (12-28) | Why We Split Our Agent Stack in Two: Zero-Daemon Verification vs. Stateful Collaboration | 架构演进与状态存储选型层（无常驻协议 Forge vs. 有状态控制面） |
 | post-18 (12-29) | Exit Code 0 Isn't Green: Adding Warning Gates and High-Impact Invariants to AI Coding Pipelines | 静默退化检测与回归防线层（ANSI 剥离告警门禁 + 14 类高影响面不变式） |
 | post-19 (12-30) | Why AI Coding Needs Deterministic Gates, Not Longer System Prompts | 行业思考与规则分层层（偏好留 Prompt、硬红线下沉确定性门禁 + 47 行零依赖脚本；首发双主题高质感配图范式） |
+| post-20 (12-30) | Your Spec Is Only as Good as a Zero-Context Agent: Stress-Testing Engineering Guides with Adversarial Dry-Runs | 规范验证与工程方法论层（四步零上下文干跑闭环 + 29 行零依赖文档漂移预检脚本；PR #18–#21 实测暴露 7 处盲区） |
 
 ## post-04（已发布 2026-08-30，本节留档）
 
@@ -333,11 +334,12 @@
 
 ### 新增正向实践、产品展示与行业论证种子题
 
-18. **【候选·正向实践】单目标分支（`dev/goal/*`）+ 中性 `main`：为什么多 Agent 并行协作不需要更复杂的 Git 流程，而是更严格的分支契约**
-    - **所属支柱**：正向实践与可复用方法论
-    - **品牌认知落点**：展示 Forge 在真实多 Agent 协作下的工程秩序感与治理品味，而非仅仅修补脚本。
-    - **§1.1 四问**：读者=多 Agent 或人机并行开发同一仓库的团队；痛点=多个 agent 共用一条开发分支互相覆盖提交、污染主线历史；行为改变=落实“一目标一分支 + 主线中性门禁（`check-neutral`）+ 明确发版策略”；脱离 Forge 成立（纯 Git 分支治理模式）。
-    - **可公开证据**：`agateon/forge` `RELEASE_POLICY.md`、`check-neutral` 治理约定与 `dev/goal/*` 工作流。
+18. **【候选·2026-12-30 用户确认入库·产品与工作流展示（`product`）】一目标一分支：用严格分支契约替代复杂的多 Agent Git 编排（One Branch, One Goal）**
+    - **所属支柱**：产品价值与真实工作流展示（`pillar: product`）
+    - **品牌认知落点**：直观展示 Forge 在多 Agent 并发场景下的工程秩序感与治理品味，补足 `product` 支柱占比。
+    - **§1.1 四问**：读者=多 Agent 或人机并行开发同一仓库的团队；痛点=多个 agent 共用分支互相踩踏、脏工作区污染主线、CI 队列阻塞；行为改变=用“单目标分支（`dev/goal/*`）+ 主线中性门禁（`check-neutral`）+ CAS 推进”替代重型编排器；脱离 Forge 成立（纯 Git 分支治理契约）。
+    - **§6.2 视觉原型**：多轨并发 Git 分支拓扑与 CAS 合流门图（封面）+ 脏工作区隔离与中性主线对照图（正文）。
+    - **可公开证据**：`agateon/forge` 公开仓库 `RELEASE_POLICY.md`、`check-neutral` 治理约定与公开 PR 历史。
 
 19. **【候选·产品与工作流展示（升级替代原 #9）】一次真实的端到端委托实录：把跨平台开发任务交给 Forge，人到底在哪些节点介入？**
     - **所属支柱**：产品价值与真实工作流展示（对外宣传与转化核心）
@@ -350,3 +352,10 @@
     - **品牌认知落点**：把 Agateon / Forge 的核心哲学放进整个 AI Engineering 行业语境，建立清晰的技术主张。
     - **§1.1 四问**：读者=在用 CLAUDE.md / AGENTS.md / 越来越长的规则提示词约束 coding agent、但发现规则一多就失效的团队与技术负责人；痛点=把所有工程纪律都堆进概率性的 Prompt 里，导致遵守率随上下文拉长持续衰减；行为改变=按“偏好/风格留给 Prompt，底线/不变式下沉为确定性脚本门禁”重划规则分层；脱离 Agateon 成立（通用架构论证）。
     - **可公开证据**：结合已公开的跨平台静态规则、告警门禁与双桶上下文保真实测数据做对比论证。
+
+21. **【已发布（post-20，2026-12-30）·正向实践与可复用方法论（`architecture`）】别自己夸文档写得好：用零上下文 Agent 干跑压测你的工程规范**（`20261230/post-02-zero-context-agent-dry-runs`，EN + ZH）
+    - **所属支柱**：正向实践与可复用方法论（`pillar: architecture`）
+    - **品牌认知落点**：展示 Agateon 把“独立验证”延伸到工程规范与视觉指南本身，以公开 PR #18–#21 的实测闭环说话。
+    - **§1.1 四问**：读者=维护 `AGENTS.md` / `CONTRIBUTING.md` / AI Skill 的工程团队；痛点=作者带隐性记忆滤镜审不出文档断层，换新 Agent 就翻车；行为改变=把规范当代码测，上线前先跑 29 行路径/旧命令预检脚本，再派零上下文 Agent 跨题干跑出真实产物；脱离 Agateon 成立。
+    - **§6.2 视觉原型**：封面采用双视角棱镜穿透图（作者隐性记忆 vs. 零上下文实跑断层），正文采用四步对抗干跑闭环拓扑图（零复用 post-19 构图）。
+    - **可公开证据**：`agateon/agateon.github.io` PR #18–#21 真实记录与 7 处干跑修复 diff。

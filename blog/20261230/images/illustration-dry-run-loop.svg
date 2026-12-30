@@ -1,0 +1,81 @@
+<svg viewBox="0 0 900 490" width="900" height="490" xmlns="http://www.w3.org/2000/svg" role="img">
+  <defs>
+    <pattern id="dots-lp-en-light" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="rgba(20, 27, 23, 0.06)" />
+    </pattern>
+    <radialGradient id="gEm-lp-en-light" cx="50%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="rgba(5, 150, 105, 0.11)" />
+      <stop offset="100%" stop-color="#F6F3EC" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="topFlow-lp-en-light" x1="330" y1="158" x2="570" y2="158" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B5B53" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="botFlow-lp-en-light" x1="570" y1="382" x2="330" y2="382" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BE123C" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="900" height="490" rx="20" fill="#F6F3EC" />
+  <rect width="900" height="490" rx="20" fill="url(#dots-lp-en-light)" />
+  <rect width="900" height="490" rx="20" fill="url(#gEm-lp-en-light)" />
+
+  <!-- Header with tspan dx -->
+  <text x="48" y="64" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="24" font-weight="700" fill="#141B17">Adversarial Doc Dry-Run Loop<tspan dx="14" font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" font-size="18" font-weight="700" fill="#047857">0-context</tspan></text>
+
+  <!-- Outer Flow Arrows -->
+  <!-- 1 -> 2 (Top) -->
+  <line x1="336" y1="158" x2="550" y2="158" stroke="url(#topFlow-lp-en-light)" stroke-width="3.4" stroke-linecap="round" />
+  <polygon points="562,158 546,150 546,166" fill="#047857" />
+
+  <!-- 2 -> 3 (Right vertical) -->
+  <line x1="704" y1="212" x2="704" y2="316" stroke="#047857" stroke-width="3.4" stroke-linecap="round" />
+  <polygon points="704,328 696,312 712,312" fill="#047857" />
+
+  <!-- 3 -> 4 (Bottom) -->
+  <line x1="564" y1="382" x2="350" y2="382" stroke="url(#botFlow-lp-en-light)" stroke-width="3.4" stroke-linecap="round" />
+  <polygon points="338,382 354,374 354,390" fill="#047857" />
+
+  <!-- 4 -> 1 (Left vertical return) -->
+  <line x1="196" y1="328" x2="196" y2="224" stroke="#B45309" stroke-width="3.4" stroke-dasharray="7 6" stroke-linecap="round" />
+  <polygon points="196,212 188,228 204,228" fill="#B45309" />
+
+  <!-- Center Context Firewall Hub (opaque backing + dashed shield ring) -->
+  <ellipse cx="450" cy="270" rx="132" ry="62" fill="#F6F3EC" />
+  <ellipse cx="450" cy="270" rx="132" ry="62" fill="rgba(5, 150, 105, 0.12)" stroke="#047857" stroke-width="2.2" stroke-dasharray="8 6" />
+  <text x="450" y="264" text-anchor="middle" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="21" font-weight="700" fill="#047857">Context Firewall</text>
+  <text x="450" y="294" text-anchor="middle" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="17" font-weight="600" fill="#4B5B53">blocks author bias</text>
+
+  <!-- Node 1 (Top-Left) -->
+  <g>
+    <rect x="56" y="108" width="280" height="100" rx="16" fill="#FFFFFF" stroke="rgba(20, 27, 23, 0.16)" stroke-width="2" />
+    <text x="196" y="149" text-anchor="middle" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="21" font-weight="700" fill="#141B17">1. Edit Spec</text>
+    <text x="196" y="182" text-anchor="middle" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="17" font-weight="500" fill="#4B5B53">guides &amp; checklists</text>
+  </g>
+
+  <!-- Node 2 (Top-Right) -->
+  <g>
+    <rect x="564" y="108" width="280" height="100" rx="16" fill="#F6F3EC" />
+    <rect x="564" y="108" width="280" height="100" rx="16" fill="rgba(5, 150, 105, 0.12)" stroke="#047857" stroke-width="2" />
+    <text x="704" y="149" text-anchor="middle" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="21" font-weight="700" fill="#047857">2. Fresh Agent</text>
+    <text x="704" y="182" text-anchor="middle" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="17" font-weight="600" fill="#141B17">zero prior memory</text>
+  </g>
+
+  <!-- Node 3 (Bottom-Right) -->
+  <g>
+    <rect x="564" y="332" width="280" height="100" rx="16" fill="#F6F3EC" />
+    <rect x="564" y="332" width="280" height="100" rx="16" fill="rgba(190, 18, 60, 0.11)" stroke="#BE123C" stroke-width="2" />
+    <text x="704" y="373" text-anchor="middle" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="21" font-weight="700" fill="#BE123C">3. Cross-Topic Run</text>
+    <text x="704" y="406" text-anchor="middle" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="17" font-weight="600" fill="#141B17">build &amp; render artifact</text>
+  </g>
+
+  <!-- Node 4 (Bottom-Left) -->
+  <g>
+    <rect x="56" y="332" width="280" height="100" rx="16" fill="#F6F3EC" />
+    <rect x="56" y="332" width="280" height="100" rx="16" fill="rgba(180, 83, 9, 0.12)" stroke="#B45309" stroke-width="2" />
+    <text x="196" y="373" text-anchor="middle" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="21" font-weight="700" fill="#B45309">4. Patch Blind Spots</text>
+    <text x="196" y="406" text-anchor="middle" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="17" font-weight="600" fill="#141B17">fix before merge</text>
+  </g>
+</svg>
