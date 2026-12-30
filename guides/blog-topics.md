@@ -35,6 +35,7 @@
 | post-18 (12-29) | Exit Code 0 Isn't Green: Adding Warning Gates and High-Impact Invariants to AI Coding Pipelines | 静默退化检测与回归防线层（ANSI 剥离告警门禁 + 14 类高影响面不变式） |
 | post-19 (12-30) | Why AI Coding Needs Deterministic Gates, Not Longer System Prompts | 行业思考与规则分层层（偏好留 Prompt、硬红线下沉确定性门禁 + 47 行零依赖脚本；首发双主题高质感配图范式） |
 | post-20 (12-30) | Your Spec Is Only as Good as a Zero-Context Agent: Stress-Testing Engineering Guides with Adversarial Dry-Runs | 规范验证与工程方法论层（四步零上下文干跑闭环 + 29 行零依赖文档漂移预检脚本；PR #18–#21 实测暴露 7 处盲区） |
+| post-21 (12-30) | When Generation Becomes Free, the Scarce Skill Is Knowing What to Reject | 行业思考与短随笔层（3–4 分钟短文、0 代码块、单封面隐喻图——打破固定 6 分钟/2 图/1 脚本模具） |
 
 ## post-04（已发布 2026-08-30，本节留档）
 
