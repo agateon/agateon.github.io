@@ -149,6 +149,23 @@
 - [ ] 缩到 400px 宽仍可读（细节没画太小）
 - [ ] 比例正确（封面 1200×630）
 
+### 6.6 新版高质感双主题配图规范（2026-12-30 起推荐，经 post-19 实测跑通）
+
+为解决传统 2D 方框 SVG 表现力偏弱及单图难以同时兼顾亮色暖白（`#FAF8F4`）与暗色黑曜石（`#070A08`）质感的问题，新文章推荐采用**「视觉隐喻优先 + 亮/暗成对高清 PNG」**管线（同时 100% 向下兼容历史 `.svg` 文章）：
+
+- **画风基因（随文生形，不套固定模具）**：无外框透明融合底色（亮底 `#FAF8F4` / 暗底 `#070A08`）+ 极细微点阵呼吸感 + 半透明磨砂几何隐喻 + 极克制 2–4 词等宽短标；主色严守炭黑/暖白结构线 + 翡翠绿（`#0F7653`/`#34D399`）+ 珊瑚红（`#B91C1C`/`#FCA5A5`）。
+- **成对尺寸与命名**：
+  - 封面：`images/cover.png`（亮底，`1200×630`）+ `images/cover-dark.png`（同构图暗底，`1200×630`），无重复大标题。
+  - 核心概念图：`images/illustration-<slug>.png`（亮底，`~900×506`）+ `images/illustration-<slug>-dark.png`（同构图暗底，`~900×506`）。
+- **正文嵌入语法**（`BlogIndex.vue`、`sync-covers.mjs`、`blog.css`、`verify-blog.mjs` 与 `crosspost-devto.mjs` 均已原生支持）：
+  ```html
+  <div class="ag-theme-figure">
+    <img class="ag-img-light" src="./images/cover.png" alt="..." width="1200" height="630" />
+    <img class="ag-img-dark" src="./images/cover-dark.png" alt="..." width="1200" height="630" />
+  </div>
+  ```
+- **分工边界**：纯结构流程/决策树继续使用 `mermaid`；真实终端与 UI 截图保持原图展示。
+
 ## 7. 评审 gate（独立评审 → 迭代通过）
 
 > **§1.1 读者收益项（2026-09-19 起必评）**：评审必须独立回答——(a) 这篇的**主题**是读者的收益

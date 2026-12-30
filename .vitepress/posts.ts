@@ -14,6 +14,7 @@ export interface Post {
   date: string // YYYY-MM-DD
   description?: string
   cover?: string
+  coverDark?: string
   readingMinutes?: number
   tags: string[]
   pillar: BlogPillar
@@ -101,14 +102,25 @@ function walkPosts(dir: string, baseRoot: string, prefix: string, acc: Post[]): 
       if (!fm.date) continue
       const rel = path.relative(baseRoot, full).replace(/\\/g, '/').replace(/\.md$/, '')
       let cover: string | undefined
+      let coverDark: string | undefined
+      const dashed = rel.replace(/\//g, '-')
+      const coverPrefix = prefix.startsWith('/zh') ? `/covers/zh-${dashed}` : `/covers/${dashed}`
       try {
-        readFileSync(path.join(dir, 'images/cover.svg'))
-        const dashed = rel.replace(/\//g, '-')
-        cover = prefix.startsWith('/zh')
-          ? `/covers/zh-${dashed}.svg`
-          : `/covers/${dashed}.svg`
+        readFileSync(path.join(dir, 'images/cover.png'))
+        cover = `${coverPrefix}.png`
+        try {
+          readFileSync(path.join(dir, 'images/cover-dark.png'))
+          coverDark = `${coverPrefix}-dark.png`
+        } catch {
+          /* no dark cover */
+        }
       } catch {
-        /* no cover */
+        try {
+          readFileSync(path.join(dir, 'images/cover.svg'))
+          cover = `${coverPrefix}.svg`
+        } catch {
+          /* no cover */
+        }
       }
       const body = src.replace(/^[\s\S]*?\n---\r?\n/, '')
       const zhChars = (body.match(/[\u4e00-\u9fff]/g) || []).length
@@ -128,6 +140,7 @@ function walkPosts(dir: string, baseRoot: string, prefix: string, acc: Post[]): 
         date: fm.date,
         description: fm.description || undefined,
         cover,
+        coverDark,
         readingMinutes: minutes,
         tags,
         pillar,

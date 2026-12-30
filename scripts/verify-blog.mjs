@@ -38,7 +38,7 @@ try {
       await leadLink.click()
       await page.waitForURL((u) => u.pathname === href || u.pathname === href.replace(/\/$/, ''))
       await page.locator('.vp-doc h1').waitFor()
-      const cover = page.locator('.vp-doc img').first()
+      const cover = page.locator('.vp-doc img:visible').first()
       await cover.waitFor()
       await page.evaluate(() => document.fonts.ready)
       const coverDims = await cover.evaluate((i) => ({
