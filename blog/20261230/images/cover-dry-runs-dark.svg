@@ -1,0 +1,100 @@
+<svg viewBox="0 0 1200 630" width="1200" height="630" xmlns="http://www.w3.org/2000/svg" role="img">
+  <defs>
+    <pattern id="grid-cd-en-dark" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(236, 253, 245, 0.055)" stroke-width="1" />
+    </pattern>
+    <radialGradient id="gEm-cd-en-dark" cx="78%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="rgba(16, 185, 129, 0.14)" />
+      <stop offset="100%" stop-color="#0B110D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gRo-cd-en-dark" cx="74%" cy="70%" r="44%">
+      <stop offset="0%" stop-color="rgba(244, 63, 94, 0.14)" />
+      <stop offset="100%" stop-color="#0B110D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="lensGrad-cd-en-dark" x1="560" y1="70" x2="560" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.0" />
+      <stop offset="22%" stop-color="#34D399" stop-opacity="0.22" />
+      <stop offset="78%" stop-color="#34D399" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="bypassGrad-cd-en-dark" x1="600" y1="450" x2="1120" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#34D399" stop-opacity="1.0" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="630" rx="20" fill="#0B110D" />
+  <rect width="1200" height="630" rx="20" fill="url(#grid-cd-en-dark)" />
+  <rect width="1200" height="630" rx="20" fill="url(#gEm-cd-en-dark)" />
+  <rect width="1200" height="630" rx="20" fill="url(#gRo-cd-en-dark)" />
+
+  <!-- Top Headers -->
+  <text x="64" y="96" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#ECFDF5">Author's View</text>
+  <text x="64" y="132" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="21" font-weight="500" fill="#94A3B8">implicit context hides gaps</text>
+
+  <text x="636" y="96" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#34D399">Zero-Context Dry-Run</text>
+  <text x="636" y="132" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="21" font-weight="600" fill="#FB7185">7 hidden breaks exposed</text>
+
+  <!-- LEFT SIDE: Seemingly smooth continuous bridge masked by implicit memory -->
+  <rect x="64" y="236" width="464" height="148" rx="18" fill="rgba(148, 163, 184, 0.11)" stroke="rgba(148, 163, 184, 0.30)" stroke-width="1.6" stroke-dasharray="6 6" />
+  <!-- Smooth horizontal rail -->
+  <line x1="88" y1="310" x2="508" y2="310" stroke="#94A3B8" stroke-width="7" stroke-linecap="round" />
+  <circle cx="112" cy="310" r="10" fill="#94A3B8" />
+  <circle cx="298" cy="310" r="10" fill="#94A3B8" />
+  <circle cx="484" cy="310" r="10" fill="#94A3B8" />
+  <!-- Assumed memory badge with opaque backing -->
+  <rect x="150" y="346" width="292" height="40" rx="20" fill="#0B110D" />
+  <rect x="150" y="346" width="292" height="40" rx="20" fill="rgba(148, 163, 184, 0.11)" stroke="rgba(148, 163, 184, 0.30)" stroke-width="1.4" />
+  <text x="296" y="373" text-anchor="middle" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="20" font-weight="600" fill="#94A3B8">assumed memory</text>
+
+  <!-- CENTER: Optical Zero-Context Lens -->
+  <rect x="548" y="64" width="48" height="502" rx="24" fill="url(#lensGrad-cd-en-dark)" />
+  <line x1="572" y1="74" x2="572" y2="556" stroke="#34D399" stroke-width="2.6" stroke-dasharray="8 6" />
+  <!-- Lens top pill with opaque backing -->
+  <rect x="466" y="158" width="212" height="44" rx="22" fill="#0B110D" />
+  <rect x="466" y="158" width="212" height="44" rx="22" fill="rgba(52, 211, 153, 0.15)" stroke="#34D399" stroke-width="1.8" />
+  <text x="572" y="187" text-anchor="middle" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="21" font-weight="700" fill="#34D399">0-Context Lens</text>
+
+  <!-- RIGHT SIDE: Fractured Spec Rail exposing 3 concrete fault gaps -->
+  <!-- Segment 1 -->
+  <line x1="636" y1="310" x2="722" y2="310" stroke="#ECFDF5" stroke-width="7" stroke-linecap="round" />
+  <!-- Fault Gap 1 -->
+  <path d="M 730 284 L 742 336 M 752 284 L 764 336" stroke="#FB7185" stroke-width="2.4" stroke-dasharray="4 4" />
+  <!-- Segment 2 -->
+  <line x1="774" y1="310" x2="878" y2="310" stroke="#ECFDF5" stroke-width="7" stroke-linecap="round" />
+  <!-- Fault Gap 2 -->
+  <path d="M 886 284 L 898 336 M 908 284 L 920 336" stroke="#FBBF24" stroke-width="2.4" stroke-dasharray="4 4" />
+  <!-- Segment 3 -->
+  <line x1="930" y1="310" x2="1032" y2="310" stroke="#ECFDF5" stroke-width="7" stroke-linecap="round" />
+  <!-- Fault Gap 3 -->
+  <path d="M 1040 284 L 1052 336 M 1062 284 L 1074 336" stroke="#FB7185" stroke-width="2.4" stroke-dasharray="4 4" />
+  <!-- End Cap -->
+  <line x1="1084" y1="310" x2="1136" y2="310" stroke="#ECFDF5" stroke-width="7" stroke-linecap="round" />
+
+  <!-- Fault Badges above gaps (opaque backing + tinted fill) -->
+  <g>
+    <rect x="692" y="220" width="112" height="44" rx="12" fill="#0B110D" />
+    <rect x="692" y="220" width="112" height="44" rx="12" fill="rgba(251, 113, 133, 0.16)" stroke="#FB7185" stroke-width="1.8" />
+    <text x="748" y="249" text-anchor="middle" font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" font-size="21" font-weight="700" fill="#FB7185">Enum?</text>
+  </g>
+  <g>
+    <rect x="848" y="220" width="112" height="44" rx="12" fill="#0B110D" />
+    <rect x="848" y="220" width="112" height="44" rx="12" fill="rgba(251, 191, 36, 0.15)" stroke="#FBBF24" stroke-width="1.8" />
+    <text x="904" y="249" text-anchor="middle" font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" font-size="21" font-weight="700" fill="#FBBF24">CLI?</text>
+  </g>
+  <g>
+    <rect x="1002" y="220" width="132" height="44" rx="12" fill="#0B110D" />
+    <rect x="1002" y="220" width="132" height="44" rx="12" fill="rgba(251, 113, 133, 0.16)" stroke="#FB7185" stroke-width="1.8" />
+    <text x="1068" y="249" text-anchor="middle" font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" font-size="21" font-weight="700" fill="#FB7185">Z-Order?</text>
+  </g>
+
+  <!-- Emerald Verified Catch Arc underneath right gaps -->
+  <path d="M 636 378 C 720 458, 1020 458, 1126 378" fill="none" stroke="url(#bypassGrad-cd-en-dark)" stroke-width="5" stroke-linecap="round" />
+  <polygon points="1136,370 1116,374 1126,389" fill="#34D399" />
+
+  <!-- Bottom Captions -->
+  <text x="64" y="544" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="22" font-weight="600" fill="#94A3B8">Looks complete to the writer</text>
+  <text x="636" y="544" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="22" font-weight="700" fill="#34D399">Caught before merge</text>
+</svg>
