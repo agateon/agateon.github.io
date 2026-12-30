@@ -35,7 +35,7 @@
 | post-18 (12-29) | Exit Code 0 Isn't Green: Adding Warning Gates and High-Impact Invariants to AI Coding Pipelines | 静默退化检测与回归防线层（ANSI 剥离告警门禁 + 14 类高影响面不变式） |
 | post-19 (12-30) | Why AI Coding Needs Deterministic Gates, Not Longer System Prompts | 行业思考与规则分层层（偏好留 Prompt、硬红线下沉确定性门禁 + 47 行零依赖脚本；首发双主题高质感配图范式） |
 | post-20 (12-30) | Your Spec Is Only as Good as a Zero-Context Agent: Stress-Testing Engineering Guides with Adversarial Dry-Runs | 规范验证与工程方法论层（四步零上下文干跑闭环 + 29 行零依赖文档漂移预检脚本；PR #18–#21 实测暴露 7 处盲区） |
-| post-21 (12-30) | When Generation Becomes Free, the Scarce Skill Is Knowing What to Reject | 行业思考与短随笔层（3–4 分钟短文、0 代码块、单封面隐喻图——打破固定 6 分钟/2 图/1 脚本模具） |
+| post-21 (12-30) | More Rounds, More Noise: Why Parallel AI Review Beats Sequential Loops | 论文实证与评审预算架构层（基于 arXiv:2603.16244 对照实验：假阳性压力 + 评审目标漂移 + 3 路并行 2/3 投票；首发 §2.2 零 AI 黑话与 §3.1 论文式论证机制样板） |
 
 ## post-04（已发布 2026-08-30，本节留档）
 
@@ -220,7 +220,7 @@
    - **与已发篇分工**：post-07 讲"不埋点=没发生"（要不要量），post-13 讲"量出来和直觉相反"（量出来是什么）；post-12 讲评审何时停（判据），本篇讲成本花在哪（效率）。
    - **需核实（写稿前事实批）**：三条数字定稿当天重跑（会话日志计数只增不减）；工具占比两口径的算法差异写清；`agate-summary.py` 当前是否已报 token/步数。
 
-7c. **【待排期·原 2026-11-23 候选】多轮不如并行：评审批次的预算该花在哪**
+7c. **【已发布（post-21，2026-12-30）】多轮不如并行：为什么串行 AI 评审越改越噪，以及预算该花在哪**（`20261230/post-03-parallel-beats-multi-round-review`，EN + ZH，取代原短随笔并落地 §2.2 零 AI 黑话 + §3.1 论文式论证机制）
    - **来源**：外部论文 [arXiv:2603.16244《More Rounds, More Noise》](https://arxiv.org/abs/2603.16244)（2026-03-17，已独立核实 arXiv 官方页）+ 本仓已有"专家组并行评审"机制（`agate/role-system.md:177`）但**从未测量其 vs 串行的效果**。
    - **核心论点**：① 多轮评审**系统性变差**而非仅边际递减：单轮 F1 0.376 vs 多轮 0.303/0.293/0.263（全部 p<0.001）；② 机制 1 **假阳性压力**（第一轮挑完真错误后第二轮制造发现：1 新真阳换 9 新假阳；仅 15/30 产物第二轮有新真阳）；③ 机制 2 **Review Target Drift**（给了问答记录后，评审从审产物漂移到审对话）；④ **并行优于串行**：3 份独立并行多数投票 F1 = 0.393，反超单轮（p<0.001）。
    - **§1.1 四问**：读者=用多轮 LLM 评审的团队；痛点=第三轮还能挑出问题但可能只是噪声；行为改变=把预算从"再来一轮"改为"再开一路"；脱离 Agateon 成立（纯方法论）。
