@@ -106,18 +106,24 @@ function walkPosts(dir: string, baseRoot: string, prefix: string, acc: Post[]): 
       const dashed = rel.replace(/\//g, '-')
       const coverPrefix = prefix.startsWith('/zh') ? `/covers/zh-${dashed}` : `/covers/${dashed}`
       try {
-        readFileSync(path.join(dir, 'images/cover.png'))
-        cover = `${coverPrefix}.png`
+        readFileSync(path.join(dir, 'images/cover.svg'))
+        cover = `${coverPrefix}.svg`
         try {
-          readFileSync(path.join(dir, 'images/cover-dark.png'))
-          coverDark = `${coverPrefix}-dark.png`
+          readFileSync(path.join(dir, 'images/cover-dark.svg'))
+          coverDark = `${coverPrefix}-dark.svg`
         } catch {
-          /* no dark cover */
+          /* no dark svg cover */
         }
       } catch {
         try {
-          readFileSync(path.join(dir, 'images/cover.svg'))
-          cover = `${coverPrefix}.svg`
+          readFileSync(path.join(dir, 'images/cover.png'))
+          cover = `${coverPrefix}.png`
+          try {
+            readFileSync(path.join(dir, 'images/cover-dark.png'))
+            coverDark = `${coverPrefix}-dark.png`
+          } catch {
+            /* no dark png cover */
+          }
         } catch {
           /* no cover */
         }

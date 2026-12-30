@@ -13,8 +13,8 @@ tags:
 # 为什么 AI 编码时代更需要确定性门禁，而不是更长的 System Prompt
 
 <div class="ag-theme-figure">
-  <img class="ag-img-light" src="./images/cover.png" alt="封面：上方层叠的半透明磨砂玻璃 System Prompt 越往上越碎裂并散出概率漂移红点，下方由一块锐利的翡翠色确定性门禁基石稳固承托并挡回违规红光。" width="1200" height="630" />
-  <img class="ag-img-dark" src="./images/cover-dark.png" alt="封面：上方层叠的半透明磨砂玻璃 System Prompt 越往上越碎裂并散出概率漂移红点，下方由一块锐利的翡翠色确定性门禁基石稳固承托并挡回违规红光。" width="1200" height="630" />
+  <img class="ag-img-light" src="./images/cover.svg" alt="封面：长会话中 System Prompt 遵守率在第 30 轮上下文压缩处断崖散裂，落入斜线阴影静默失效盲区并在第 38 轮以 exit 0 漏过；而上方确定性门禁恒定锁死 100%，当场以 exit 1 拦截。" width="1200" height="630" />
+  <img class="ag-img-dark" src="./images/cover-dark.svg" alt="封面：长会话中 System Prompt 遵守率在第 30 轮上下文压缩处断崖散裂，落入斜线阴影静默失效盲区并在第 38 轮以 exit 0 漏过；而上方确定性门禁恒定锁死 100%，当场以 exit 1 拦截。" width="1200" height="630" />
 </div>
 
 coding agent 每踩一次坑，大家的第一反应几乎都是打开 `CLAUDE.md` 或 `AGENTS.md`，往里面再补两条「严禁……」。过了个把月，规则文件涨到三百多行，一半句子加了粗，agent 跑长任务时照样会把第 14 行写死的红线忘得一干二净。问题不在你的措辞不够严厉。
@@ -44,8 +44,8 @@ System Prompt 真正擅长的，是传递那些没法写死成布尔公式的软
 与其指望一份越滚越大的提示词文件包打天下，不如把工程约束明确切开。
 
 <div class="ag-theme-figure">
-  <img class="ag-img-light" src="./images/illustration-rule-layers.png" alt="双层规则架构示意图：上层为半透明磨砂玻璃带代表的柔性 Prompt 引导，硬约束容易从中漂移逸出；下层为三道垂直翡翠色确定性门禁（静态卫生、告警扫描、不变量校验），直接拦截违规并返回 exit != 0。" width="900" height="506" />
-  <img class="ag-img-dark" src="./images/illustration-rule-layers-dark.png" alt="双层规则架构示意图：上层为半透明磨砂玻璃带代表的柔性 Prompt 引导，硬约束容易从中漂移逸出；下层为三道垂直翡翠色确定性门禁（静态卫生、告警扫描、不变量校验），直接拦截违规并返回 exit != 0。" width="900" height="506" />
+  <img class="ag-img-light" src="./images/illustration-rule-layers.svg" alt="双层规则架构图：上层虚线柔性波浪为 Prompt 引导层，塑造风格与取舍且不设硬阻断；下层为三道斜切翡翠玻璃门禁（01 卫生、02 告警、03 红线），依次将断链、exit 0 告警与归档目录违规折向 exit ≠ 0 当场阻断，合规变更直通合入。" width="900" height="490" />
+  <img class="ag-img-dark" src="./images/illustration-rule-layers-dark.svg" alt="双层规则架构图：上层虚线柔性波浪为 Prompt 引导层，塑造风格与取舍且不设硬阻断；下层为三道斜切翡翠玻璃门禁（01 卫生、02 告警、03 红线），依次将断链、exit 0 告警与归档目录违规折向 exit ≠ 0 当场阻断，合规变更直通合入。" width="900" height="490" />
 </div>
 
 上层的 `CLAUDE.md` 或 `AGENTS.md` 刻意保持精简，最好压在 100 行以内。它只交代仓库结构、测试怎么跑、命名习惯，以及那些人工评审时会说“这里我更倾向写法 A”的设计偏好。

@@ -1,0 +1,132 @@
+<svg viewBox="0 0 1200 630" width="1200" height="630" xmlns="http://www.w3.org/2000/svg" role="img">
+  <defs>
+    <pattern id="dots-c-en-dark" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="rgba(236, 253, 245, 0.08)" />
+    </pattern>
+    <pattern id="hatch-c-en-dark" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(251, 113, 133, 0.12)" stroke-width="2.2" />
+    </pattern>
+    <radialGradient id="gEm-c-en-dark" cx="22%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="rgba(16, 185, 129, 0.16)" />
+      <stop offset="100%" stop-color="#0B110D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gRo-c-en-dark" cx="78%" cy="74%" r="48%">
+      <stop offset="0%" stop-color="rgba(244, 63, 94, 0.16)" />
+      <stop offset="100%" stop-color="#0B110D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="promptRibbon-c-en-dark" x1="100" y1="0" x2="1100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="48%" stop-color="#FBBF24" />
+      <stop offset="62%" stop-color="#FB7185" />
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0.35" />
+    </linearGradient>
+    <linearGradient id="promptFill-c-en-dark" x1="0" y1="220" x2="0" y2="536" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="cliffGrad-c-en-dark" x1="0" y1="110" x2="0" y2="536" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.0" />
+      <stop offset="30%" stop-color="#FBBF24" stop-opacity="0.18" />
+      <stop offset="75%" stop-color="#FB7185" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0.0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background & Editorial Atmosphere -->
+  <rect width="1200" height="630" rx="20" fill="#0B110D" />
+  <rect width="1200" height="630" rx="20" fill="url(#dots-c-en-dark)" />
+  <rect width="1200" height="630" rx="20" fill="url(#gEm-c-en-dark)" />
+  <rect width="1200" height="630" rx="20" fill="url(#gRo-c-en-dark)" />
+
+  <!-- Subtle Horizontal Architectural Guides -->
+  <g stroke="rgba(236, 253, 245, 0.08)" stroke-width="1.2">
+    <line x1="92" y1="156" x2="1124" y2="156" />
+    <line x1="92" y1="346" x2="1124" y2="346" stroke-dasharray="4 8" />
+    <line x1="92" y1="536" x2="1124" y2="536" stroke="rgba(236, 253, 245, 0.26)" stroke-width="1.6" />
+  </g>
+
+  <!-- Shaded Blind Spot Zone (Hatched Divergence Area between 100% Gate and Fallen Prompt after Turn 30) -->
+  <path d="M 590 156 L 1110 156 L 1110 510 C 970 502, 860 486, 780 436 C 710 388, 650 324, 590 286 Z"
+        fill="url(#hatch-c-en-dark)" />
+
+  <!-- Compaction Vertical Slice (Turn 30 @ x=590) -->
+  <rect x="570" y="108" width="40" height="428" fill="url(#cliffGrad-c-en-dark)" />
+  <line x1="590" y1="108" x2="590" y2="536" stroke="#FBBF24" stroke-width="2.4" stroke-dasharray="8 6" />
+  <g transform="translate(590, 68)">
+    <rect x="-128" y="-24" width="256" height="48" rx="24" fill="#3A220A" stroke="#FBBF24" stroke-width="1.8" />
+    <text x="0" y="8" text-anchor="middle" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="22" font-weight="700" fill="#FBBF24">Turn 30 · Compact</text>
+  </g>
+
+  <!-- DETERMINISTIC GATE RAIL (100% Locked @ y=156) -->
+  <rect x="92" y="146" width="1032" height="20" rx="10" fill="#34D399" opacity="0.16" />
+  <line x1="96" y1="156" x2="1120" y2="156" stroke="#34D399" stroke-width="5.5" stroke-linecap="round" />
+  <g fill="#0B110D" stroke="#34D399" stroke-width="3.6">
+    <circle cx="96" cy="156" r="7" />
+    <circle cx="590" cy="156" r="7" />
+    <circle cx="1110" cy="156" r="7" />
+  </g>
+
+  <!-- PROMPT COMPLIANCE CURVE & SHATTERED PROBABILITY FAN -->
+  <path d="M 96 216 C 240 220, 380 234, 480 256 C 535 268, 566 278, 590 286 L 590 536 L 96 536 Z"
+        fill="url(#promptFill-c-en-dark)" />
+  <path d="M 96 216 C 240 220, 380 234, 480 256 C 535 268, 566 278, 590 286"
+        fill="none" stroke="#FBBF24" stroke-width="5.2" stroke-linecap="round" />
+
+  <!-- Shattered probability fan after compaction -->
+  <path d="M 590 286 C 650 324, 710 388, 780 436 C 860 486, 970 502, 1110 510"
+        fill="none" stroke="#FB7185" stroke-width="4.6" stroke-dasharray="12 9" stroke-linecap="round" />
+  <path d="M 590 286 C 675 304, 760 350, 855 408 C 945 458, 1025 476, 1110 484"
+        fill="none" stroke="#FB7185" stroke-width="2" stroke-dasharray="5 8" opacity="0.55" />
+  <path d="M 590 286 C 642 350, 696 426, 760 486"
+        fill="none" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="4 7" opacity="0.45" />
+
+  <!-- Turn 38 Vertical Divergence Measurement (x=780) -->
+  <line x1="780" y1="172" x2="780" y2="422" stroke="#FB7185" stroke-width="2.8" stroke-dasharray="5 6" />
+  <!-- Top Impact Lock Ring (Gate) -->
+  <circle cx="780" cy="156" r="14" fill="#0B110D" stroke="#34D399" stroke-width="4" />
+  <circle cx="780" cy="156" r="6" fill="#34D399" />
+  <!-- Bottom Drift Dot (Prompt) -->
+  <circle cx="780" cy="436" r="11" fill="#FB7185" />
+  <circle cx="780" cy="436" r="19" fill="#FB7185" opacity="0.20" />
+
+  <!-- HIGH-CONTRAST LARGE EDITORIAL LABELS (All >= 20px in 1200 viewBox!) -->
+  <!-- Left Top: Deterministic Gate -->
+  <g transform="translate(116, 112)">
+    <text x="0" y="0" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#34D399">Deterministic Gate<tspan dx="16" font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', monospace" font-size="21" font-weight="700" fill="#9BB0A5">Locked 100%</tspan></text>
+  </g>
+
+  <!-- Left Mid: System Prompt -->
+  <g transform="translate(116, 294)">
+    <text x="0" y="0" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#F2F7F4">System Prompt</text>
+    <text x="0" y="34" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="21" font-weight="500" fill="#FBBF24">Probabilistic decay</text>
+  </g>
+
+  <!-- Center-Right Hatched Zone Watermark Label -->
+  <text x="960" y="298" text-anchor="middle" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="22" font-weight="700" fill="#FB7185" opacity="0.72">Silent Failure Zone</text>
+
+  <!-- Turn 38 Top Pill: exit 1 Blocked -->
+  <g transform="translate(814, 128)">
+    <rect x="0" y="0" width="232" height="54" rx="14" fill="#092E20" stroke="#34D399" stroke-width="2" />
+    <text x="116" y="35" text-anchor="middle" font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', monospace" font-size="23" font-weight="700" fill="#34D399">exit 1  Blocked</text>
+  </g>
+
+  <!-- Turn 38 Bottom Pill: exit 0 Missed -->
+  <g transform="translate(814, 408)">
+    <rect x="0" y="0" width="232" height="54" rx="14" fill="#3F101E" stroke="#FB7185" stroke-width="2" />
+    <text x="116" y="35" text-anchor="middle" font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', monospace" font-size="23" font-weight="700" fill="#FB7185">exit 0  Missed</text>
+  </g>
+
+  <!-- Y-Axis Minimal Anchors -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', monospace" font-size="20" font-weight="700" text-anchor="end">
+    <text x="78" y="163" fill="#34D399">100%</text>
+    <text x="78" y="542" fill="#9BB0A5">0%</text>
+  </g>
+
+  <!-- X-Axis Ticks (Clean, Bold, Large) -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', monospace" font-size="20" font-weight="600" fill="#9BB0A5" text-anchor="middle">
+    <text x="108" y="582">Turn 1</text>
+    <text x="590" y="582" fill="#FBBF24" font-weight="700">Turn 30</text>
+    <text x="780" y="582" fill="#FB7185" font-weight="700">Turn 38</text>
+    <text x="1096" y="582">Turn 60</text>
+  </g>
+</svg>
