@@ -665,3 +665,46 @@ html.dark .pn-card {
     text-align: left;
   }
 }
+
+/* ---------- Dual-Theme Paired Editorial Illustrations (v4.1) ---------- */
+.ag-theme-figure {
+  margin: 26px 0 30px;
+}
+
+.ag-theme-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.ag-img-dark {
+  display: none !important;
+}
+
+html.dark .ag-img-light {
+  display: none !important;
+}
+
+html.dark .ag-img-dark {
+  display: block !important;
+}
+
+.ag-blog-featured-media.has-dark-cover,
+.ag-blog-card-media.has-dark-cover {
+  background: #FAF8F4;
+  padding: 0;
+}
+
+html.dark .ag-blog-featured-media.has-dark-cover,
+html.dark .ag-blog-card-media.has-dark-cover {
+  background: #070A08;
+  padding: 0;
+}
+
+.ag-blog-featured-media.has-dark-cover img,
+.ag-blog-card-media.has-dark-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

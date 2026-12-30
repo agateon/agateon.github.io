@@ -113,11 +113,19 @@ const copy = computed(() =>
       :href="withBase(featuredPost.url)"
       class="ag-blog-featured"
     >
-      <div class="ag-blog-featured-media">
+      <div class="ag-blog-featured-media" :class="{ 'has-dark-cover': Boolean(featuredPost.coverDark) }">
         <img
           v-if="featuredPost.cover"
           :src="withBase(featuredPost.cover)"
           :alt="featuredPost.title"
+          :class="{ 'ag-img-light': Boolean(featuredPost.coverDark) }"
+          loading="eager"
+        />
+        <img
+          v-if="featuredPost.coverDark"
+          :src="withBase(featuredPost.coverDark)"
+          :alt="featuredPost.title"
+          class="ag-img-dark"
           loading="eager"
         />
       </div>
@@ -146,11 +154,19 @@ const copy = computed(() =>
         :href="withBase(post.url)"
         class="ag-blog-card"
       >
-        <div class="ag-blog-card-media">
+        <div class="ag-blog-card-media" :class="{ 'has-dark-cover': Boolean(post.coverDark) }">
           <img
             v-if="post.cover"
             :src="withBase(post.cover)"
             :alt="post.title"
+            :class="{ 'ag-img-light': Boolean(post.coverDark) }"
+            loading="lazy"
+          />
+          <img
+            v-if="post.coverDark"
+            :src="withBase(post.coverDark)"
+            :alt="post.title"
+            class="ag-img-dark"
             loading="lazy"
           />
         </div>

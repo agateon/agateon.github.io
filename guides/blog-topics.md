@@ -11,7 +11,7 @@
 > `agate-workspace/roadmap/`（RM 卡片、P8 gate 硬校验其回写）是两套东西，互不相通——
 > 博客选题不走协议卡片、不进 RM 状态机。
 
-## 已发布弧线（截至 2026-12-29）
+## 已发布弧线（截至 2026-12-30）
 
 | 篇 | 标题 | 管的层次 |
 |---|---|---|
@@ -33,6 +33,7 @@
 | post-16 (12-28) | Context Compaction Without Amnesia: Preserving Hard Constraints Across Long Agent Runs | 长程会话记忆保真与压缩护栏层（双桶压缩 + 确定性保真校验） |
 | post-17 (12-28) | Why We Split Our Agent Stack in Two: Zero-Daemon Verification vs. Stateful Collaboration | 架构演进与状态存储选型层（无常驻协议 Forge vs. 有状态控制面） |
 | post-18 (12-29) | Exit Code 0 Isn't Green: Adding Warning Gates and High-Impact Invariants to AI Coding Pipelines | 静默退化检测与回归防线层（ANSI 剥离告警门禁 + 14 类高影响面不变式） |
+| post-19 (12-30) | Why AI Coding Needs Deterministic Gates, Not Longer System Prompts | 行业思考与规则分层层（偏好留 Prompt、硬红线下沉确定性门禁 + 47 行零依赖脚本；首发双主题高质感配图范式） |
 
 ## post-04（已发布 2026-08-30，本节留档）
 
@@ -344,7 +345,7 @@
     - **§1.1 四问**：读者=听说过 AI 编排/门禁工具、想看真实跑通体验而不只是理论的工程师；痛点=市面上多数 demo 只展示单步 prompt，看不到跨平台构建/校验/交付全链路的真实表现；行为改变=学会按“目标拆解 → 自动门禁 → 关键拍板点”设计自己的委托边界；脱离 Forge 成立（展示通用委托范式，Forge 为可复现载体）。
     - **可公开证据**：选取一个公开 `agateon/forge` PR 的完整公开交付轨迹（含 Linux + Windows 双平台 CI 验证，不涉及私仓）。
 
-20. **【候选·行业思考与论证】为什么 AI 编码时代更需要确定性门禁，而不是更长的 System Prompt**
+20. **【已发布（post-19，2026-12-30）·行业思考与论证】为什么 AI 编码时代更需要确定性门禁，而不是更长的 System Prompt**（`20261230/post-01-deterministic-gates-not-longer-prompts`，EN + ZH，双主题高质感配图范式首发）
     - **所属支柱**：行业思考与立场论证
     - **品牌认知落点**：把 Agateon / Forge 的核心哲学放进整个 AI Engineering 行业语境，建立清晰的技术主张。
     - **§1.1 四问**：读者=在用 CLAUDE.md / AGENTS.md / 越来越长的规则提示词约束 coding agent、但发现规则一多就失效的团队与技术负责人；痛点=把所有工程纪律都堆进概率性的 Prompt 里，导致遵守率随上下文拉长持续衰减；行为改变=按“偏好/风格留给 Prompt，底线/不变式下沉为确定性脚本门禁”重划规则分层；脱离 Agateon 成立（通用架构论证）。
