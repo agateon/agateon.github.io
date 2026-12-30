@@ -53,7 +53,7 @@ The site makes **zero** third-party CDN requests (`fonts.googleapis.com`, `fonts
 4. **Blog Article Reading Experience**:
    - Top `2px` emerald reading progress bar pinned under the `64px` nav bar.
    - `ArticleMeta.vue` mounted in `doc-before` (aligned cleanly with the article title column; includes quiet notice strip for `agateon-legacy` posts).
-   - `1280px` article shell housing a `760px` prose column + `296px` sticky right TOC (`.VPDoc .aside`) with multi-line title wrapping, independent vertical scrolling for long outlines, and emerald active indicator.
+   - `1340px` article shell housing a `760px` prose column + `308px` sticky right TOC (`.VPDoc .aside-container`, `outline: [2, 3]` expanding H2+H3 headings) with multi-line wrapping, `min-height: 0` on `.aside-content` (zero spurious scrollbar on short outlines), and constant `font-weight: 400` on hover (zero reflow jitter).
    - Dual-theme `.ag-theme-figure` SVGs (`.ag-img-light` / `.ag-img-dark`) blend natively into both light and dark canvases with zero white matte frame; legacy single-light SVGs retain the `#EFECE4` matte frame (`8px` radius, `1px` hairline) — **never** `filter: invert(1)`.
    - `PostNav.vue` previous/next article cards at the bottom of each post.
 
