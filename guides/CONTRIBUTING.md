@@ -35,10 +35,10 @@ npx -y -p @google/design.md designmd lint DESIGN.md
 ## 发布路径
 
 1. 从最新 `origin/main` 切出独立分支（官网：`site/l1-...` / `site/l2-...` / `site/l3-...`；博客：`blog/YYYYMMDD-slug`；纯文档：`docs/...`）。
-2. 本地 `npm run build` 与对应 verify 脚本确认绿灯；commit 建议使用语义前缀（`docs:` / `feat(site):` / `fix(site):`）。
+2. 本地 `npm run build` 与对应 verify 脚本确认绿灯；commit 建议使用语义前缀（博客 `docs(blog):` / 官网 `feat(site):` / `fix(site):` / 文档 `docs:`）。
 3. 推送分支并创建 PR，等待 GitHub Actions 校验通过（L2/L3 改动须核查 CI 生成的浏览器截图产物）后合并到 `main`。
 4. 合并后 `deploy-pages.yml` 自动构建部署到 `https://agateon.com`。
-5. 博客文章合并后再执行 cross-post：`dev.to`（使用预渲染 PNG）+ HN（普通链接，不加 Show HN）+ 微信群。
+5. 博客文章合并后再执行 cross-post：`dev.to`（使用预渲染 EN 亮版 PNG）+ HN（普通链接，不加 Show HN）+ 微信群。
 
 ## 博客工作流（agent 照此执行）
 
@@ -47,41 +47,41 @@ npx -y -p @google/design.md designmd lint DESIGN.md
 
 ### A. 新增博客文章
 
-1. **写稿**：创建 `blog/YYYYMMDD/post-XX-slug.md`（`YYYYMMDD` = 发布日期，`XX` = 当日序号）。
-   图片放同目录 `images/`：SVG 源 + 预渲染 PNG 版（PNG 供 `dev.to` 用，尺寸 ≥ 1200px 宽更稳）。
-   正文图片用相对路径 `./images/xxx.svg`；mermaid 图直接用 ` ```mermaid ` 代码块。
+1. **写稿与配图**：创建 `blog/YYYYMMDD/post-XX-slug.md`（`YYYYMMDD` = 发布日期，`XX` = 当日序号）。
+   - 配图按 `BLOG-STANDARDS.md §6` 因内容选型，采用**中英各自原生 + 亮/暗成对自包含 SVG**（工程工艺参考 `blog/20261230/images/`，构图须按本文内容独立设计）：EN 放 `blog/YYYYMMDD/images/`，仅将 EN 亮版用 `rsvg-convert -w 1200 -h 630` / `-w 900 -h 490` 预渲染为同名 `.png` 随 PR 入库（供 `dev.to` 复用）。
+   - 正文用 `<div class="ag-theme-figure">` 成对嵌入 `.ag-img-light` / `.ag-img-dark`；流程图/决策树用 ` ```mermaid ` 代码块。
 2. **frontmatter**（文件顶部，基础四件套必须齐全，`pillar` 推荐显式填写以匹配博客首页四支柱筛选）：
 
    ```yaml
    ---
    title: "文章标题"
    date: YYYY-MM-DD
-   description: 一句话摘要（供搜索/OG）
+   description: 一句话摘要（供搜索/OG；中文内禁未转义 ASCII 双引号，请用全角“”）
    pillar: engineering   # 可选：product | architecture | protocol | engineering（省略时由 posts.ts 推断）
    tags:
      - 标签1
    ---
    ```
 
-3. **无需手工登记**：博客首页索引、四支柱筛选、主页「最新文章」与文章上下篇导航全部由 `.vitepress/posts.ts` 自动扫描生成，发博客不用改 `blog/index.md` 或 `.vitepress/config.mts`（v4 已移除博客左侧 sidebar）。
-4. **中文版与配图**：正文必须按 `BLOG-STANDARDS.md §9` 人工原生重写到 `zh/blog/YYYYMMDD/post-XX-slug.md`（禁止机翻）；`node scripts/i18n-translate.mjs` 仅做存在性检查与配图短标签/索引处理，绝不生成或覆盖中文正文。新文章在 frontmatter 下方须显式包含 `# H1` 标题。
-5. **本地验证（必做）**：运行 `npm run build`，启动 `npx vitepress preview --host 127.0.0.1 --port 4173` 后执行 `PORTAL_ORIGIN=http://127.0.0.1:4173 node scripts/verify-blog.mjs`（官网改动运行 `verify-portal.mjs`）。重点检查：
+3. **无需手工登记**：博客首页索引、四支柱筛选、主页「最新文章」与文章上下篇导航全部由 `.vitepress/posts.ts` 自动扫描生成，发博客不用改 `blog/index.md` 或 `.vitepress/config.mts`（v4 已移除博客左侧 sidebar）。`.vitepress/posts.ts` 会自动识别 `cover.svg` / `cover-dark.svg` 渲染双主题封面。
+4. **中文版与原生中文配图**：正文必须按 `BLOG-STANDARDS.md §9` 人工原生重写到 `zh/blog/YYYYMMDD/post-XX-slug.md`（禁止机翻）；中文配图直接原生制作到 `zh/blog/YYYYMMDD/images/`（亮/暗成对 SVG，**不再对新文章跑 `scripts/i18n-translate.mjs` 机翻 SVG**）。新文章在 frontmatter 下方须显式包含 `# H1` 标题。
+5. **本地验证（必做）**：运行 `npm run build`，在后台启动 `npx vitepress preview --host 127.0.0.1 --port 4173` 后再执行 `PORTAL_ORIGIN=http://127.0.0.1:4173 node scripts/verify-blog.mjs`（跑完关闭 preview 进程；若容器内 headless Chrome 挂起，以 PR CI 的 Playwright 校验为准）。重点检查：
    - 新页面出现在 `.vitepress/dist/blog/YYYYMMDD/post-XX-slug.html`（英文）与 `.vitepress/dist/zh/blog/YYYYMMDD/post-XX-slug.html`（中文）
    - mermaid 块无语法报错
-   - 图片路径解析正常（>4KB 为独立文件，<4KB 内联成 data URI）
+   - 亮/暗双主题 SVG 均正常解析且暗色模式下无多余白边
 6. **提交与合并**：推送独立分支 → 开 PR → 等 CI 通过并经确认后合并 → 自动部署。
 7. **cross-post（合并后）**：
-   - `dev.to`：先用 `rsvg-convert` 预渲染 EN 版 PNG 并随文章 PR 合入 `main`（避免脚本触发 headless Chrome 挂起），确认已设置 `DEV_TO_API_KEY` 且当日未发过其他 cross-post 后，执行 `node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --no-push`（`--dry-run` 预览 body，`--update <id>` 更新已发布文章）。**详细实测步骤、已失效端点、UA 坑与验证清单见 [`devto-crosspost-playbook.md`](devto-crosspost-playbook.md)**——要点：图片用 GitHub raw PNG URL、POST 必须带浏览器 User-Agent（否则 403）、tag 用 `ai, llm, opensource, discuss`。如运行环境配置了 `HTTPS_PROXY`，脚本通过 `scripts/http.mjs`（curl 封装）走代理，避免 Node undici fetch 超时。
+   - `dev.to`：先用 `rsvg-convert` 预渲染 EN 亮版 PNG 并随文章 PR 合入 `main`（避免脚本触发 headless Chrome 挂起），确认已设置 `DEV_TO_API_KEY` 且当日未发过其他 cross-post 后，执行 `node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --no-push`（`--dry-run` 预览 body，`--update <id>` 更新已发布文章）。**详细实测步骤、已失效端点、UA 坑与验证清单见 [`devto-crosspost-playbook.md`](devto-crosspost-playbook.md)**——要点：图片用 GitHub raw PNG URL、POST 必须带浏览器 User-Agent（否则 403）、tag 用 `ai, llm, opensource, discuss`。如运行环境配置了 `HTTPS_PROXY`，脚本通过 `scripts/http.mjs`（curl 封装）走代理，避免 Node undici fetch 超时。
    - HN：普通链接提交（不加 Show HN），title 用文章标题，url 用 `dev.to` 链接。
    - 微信群：短文案（痛点开场 + 求讨论）。
 
 ### B. 修改博客文章
 
-1. 改 `blog/YYYYMMDD/post-XX-slug.md`（改图则同步更新 `images/` 与预渲染 PNG，改标题则同步 frontmatter `title`）。
-2. 同步人工更新 `zh/blog/YYYYMMDD/post-XX-slug.md` 中文重写稿（确保数字、代码块、链接与 EN 一致），如改动了 SVG 配图再运行 `node scripts/i18n-translate.mjs` 处理配图短标签并人工核查词感。
+1. 改 `blog/YYYYMMDD/post-XX-slug.md`（改图则同步更新亮/暗成对 SVG 与预渲染 EN 亮版 PNG，改标题则同步 frontmatter `title`）。
+2. 同步人工更新 `zh/blog/YYYYMMDD/post-XX-slug.md` 中文重写稿（确保数字、代码块、链接与 EN 一致），如改动了配图同步更新 `zh/blog/YYYYMMDD/images/` 下对应亮/暗成对中文 SVG（`rsvg-convert` 复检无重叠）。
 3. 运行 `npm run build` 与 `verify-blog.mjs` 验证。
 4. 独立分支 → PR → 合并自动部署。
-5. 若该篇已发 `dev.to`：同步更新 `dev.to` 文章（`node scripts/crosspost-devto.mjs post-XX --update <id>`，图片用新 PNG URL）。
+5. 若该篇已发 `dev.to`：同步更新 `dev.to` 文章（`node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --update <id> --no-push`，图片用新 PNG URL）。
 
 ### C. 注意事项
 

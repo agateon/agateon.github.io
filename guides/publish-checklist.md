@@ -3,44 +3,43 @@
 > **硬 gate：第 12 项「独立评审 PASS」之前，一切免谈。**
 > 本清单是机械流程，质量标准看 `BLOG-STANDARDS.md`，细节命令看 `CONTRIBUTING.md`。
 > 状态标记：`[ ]` 未做 / `[x]` 完成 / `[-]` 不适用。
-> **2026-09-05 起执行活人感管线**：EN 定稿前过 voice pass（§2.1），zh 正文人工重写
-> 不机翻（§9，i18n 脚本已改造为不碰正文）。
+> **现行双管线约束**：EN 定稿前过 voice pass（§2.1），zh 正文人工重写不机翻（§9），配图统一采用**中英独立 + 亮/暗成对自包含 SVG**（§6，代码范本见 `blog/20261230/images/` 与 `zh/blog/20261230/images/`）。
 
 ## A. 写稿与配图
 
 - [ ] 1. 建目录 `blog/YYYYMMDD/post-XX-slug.md`（`YYYYMMDD`=发布日期，`XX`=当日序号）
 - [ ] 2. frontmatter 四件套齐全：`title` / `date`（=目录日期）/ `description` / `tags`（3-4 个），推荐显式填写 `pillar`（`product | architecture | protocol | engineering`），正文首行显式包含 `# H1` 标题
 - [ ] 3. 开头 hook ≤3 句；长文（>800 词）有 TL;DR
-- [ ] 4. 关键概念一图一意：封面（1200×630，必须）+ 正文插图（~900×520）/ mermaid；EN 版 PNG 须用 `rsvg-convert` 预渲染并随 PR 一并入库
-- [ ] 5. 每张图过了视觉与文字 OCR 质检（文字完整、无错字、无溢出、符合 `DESIGN.md` 色板、400px 宽仍可读）
+- [ ] 4. 关键概念一图一意（§6）：封面（`1200×630`，标签 `≥ 20px`，亮/暗成对 `cover.svg` + `cover-dark.svg`）+ 正文概念图（`900×490`，标签 `≥ 16.5px`，亮/暗成对）/ `mermaid`；正文用 `<div class="ag-theme-figure">` 嵌入；EN 亮版 `.png` 须用 `rsvg-convert` 预渲染并随 PR 一并入库
+- [ ] 5. 每张图通过 §6.6 配图质检硬清单（图即信息非卡片堆、无 AI 生图文字、字号达标、无 CSS `var()`、直线渐变含 `gradientUnits="userSpaceOnUse"`、`rsvg-convert` 渲染无重叠、暗色无白边、alt 准确）
 - [ ] 6. 每个外链 / 内链实测存在（外链 HTTP 200；内链对应文件存在）
 
 ## B. 本地与评审
 
-- [ ] 7. `npm run build` 通过、无 mermaid 报错，且本地 preview 下 `PORTAL_ORIGIN=http://127.0.0.1:4173 node scripts/verify-blog.mjs` 通过
+- [ ] 7. `npm run build` 通过、无 mermaid 报错，且本地 preview（或 PR CI）下 `PORTAL_ORIGIN=http://127.0.0.1:4173 node scripts/verify-blog.mjs` 通过
 - [ ] 8. 术语首现必解释（gate / rung / BDD 等，对齐同系列文章的措辞）
 - [ ] 9. 风格自检：诚实、无营销腔、主动暴露局限（对照 BLOG-STANDARDS §2）+
        **voice pass**（§2.1 活人感硬规则：警句 ≤2、节奏起伏、第一人称现场、列表克制）
-- [ ] 10. 中文版：**zh 正文人工重写**到 `zh/blog/YYYYMMDD/post-XX-slug.md`（§9——i18n 脚本不机翻正文，仅运行 `node scripts/i18n-translate.mjs` 处理配图短标签与检查），zh 配图文案人工过词感
+- [ ] 10. 中文版：**zh 正文人工重写**到 `zh/blog/YYYYMMDD/post-XX-slug.md`（§9）；**zh 配图原生制作**到 `zh/blog/YYYYMMDD/images/`（亮/暗成对 SVG，全角标点、自然中文短标、`rsvg-convert` 验通，**禁止用 `i18n-translate.mjs` 机翻新图**）
 - [ ] 11. 中文版 build 通过（`zh/` 页面产出、`html lang="zh-CN"`）+
        zh 重写稿按 §9.2 自查（无翻译腔、数字与 EN 一致、站内链接指 `/zh/blog/`）
 
 ## C. 评审 gate（硬 gate）
 
-- [ ] 12. **独立评审 PASS**：全新 subagent（无作者上下文）按 BLOG-STANDARDS §7 逐项核验；
+- [ ] 12. **独立评审 PASS**：全新 subagent（无作者上下文）按 BLOG-STANDARDS §7（含 §1.1 读者收益、§2.1 活人感、§6.6 配图硬门禁与 §9 中文重写）逐项核验；
        FAIL → 按意见迭代 → 复核，直到 PASS 才允许提交。
 
 ## D. 上线
 
 - [ ] 13. 独立分支提交（`docs(blog): ...`）→ 开 PR → 等 CI（含 `verify-blog.mjs`）绿灯并确认后合并到 `main`
-- [ ] 14. 线上验证：en 与 zh 页面 URL 均 HTTP 200 且标题/关键内容正确
+- [ ] 14. 线上验证：en 与 zh 页面 URL 均 HTTP 200，亮/暗主题配图切换正常且暗色无多余白边
 
 ## E. cross-post（合并后，可选但流程默认做）
 
 - [ ] 15. **节奏检查：今天是否已 cross-post 过自己的内容？**（一天最多 1 条，见 CONTRIBUTING C）
        `[-]` 若今天已发过 → 顺延到第二天。
-- [ ] 16. dev.to：确认预渲染 EN PNG 已合入 `main` 且 `DEV_TO_API_KEY` 已设置后，运行 `node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --no-push`
-       （先 `--dry-run` 验 body；`--update <id>` 改已发布的）
+- [ ] 16. dev.to：确认预渲染 EN 亮版 PNG 已合入 `main` 且 `DEV_TO_API_KEY` 已设置后，运行 `node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --no-push`
+       （先加 `--dry-run` 验 body：`node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --dry-run --no-push`；改已发布加 `--update <id>`）
 - [ ] 17. HN：普通链接提交（不加 Show HN），title 用文章标题，url 用 dev.to 链接
 - [ ] 18. 微信群：短文案（痛点开场 + 求讨论）
 
@@ -78,4 +77,4 @@ hook 4 句超限 → 修复+可选 ceremony 释义 → 复核 PASS）13-14 ✓�
 
 **2026-11-23 记录（post-13 where-does-your-agent-spend-its-time，效率实测篇）**：A1-9 ✓（写稿前事实批：DSH 会话日志三条数据独立复现——上下文×9.6 而步耗时平 r=−0.03 / 工具 pooled 23.7%·中位 2.1% / 派发 r=0.48；样本 147 会话·13,578 步）10-11 ✓（双图 OCR+布局；cover 三处修正：tools 标注贴边、duration flat 压线、副标题去口号）12 ✓（**评审 6 轮 PASS**，是本系列最长的修订链：①轮 FAIL——我把 26.3%↔5.5% 归因于"工具结果回注"，实测回注窗口仅 0.4–1.5% 不可能解释 5 倍差；真机制是**聚合口径+长尾**（top10% 周期占 94% 工具时间）；②轮 FAIL——示范代码本身犯错（`tools[-1]` 全局栈错配并行调用 + zip 两个不等长列表），且 128/12,248 口径不可复现；③轮 FAIL——数字未落到全部载体（正文/description/TL;DR/封面/4 张图仍旧数）；④轮 FAIL——zh TL;DR 仍写"每个 step 周期"；⑤轮 FAIL——zh 缺两个整块（中间带落地段 + Python 代码块）；⑥轮 PASS（结构 11 项全对等、代码去注释后逐行 identical））13-14 ✓（双语 200，站点日期 20261123）15 当日未 cross-post 过 → 可发 16 ✓（dev.to id 见仓库）17-18 待手动。**核心教训（三型）**：①**归因前必须实测机制**——我为两处差异（工具占比、符号翻转）编造了机制解释，两处都被评审实测推翻；这正是本篇批判的"没量就下机制结论"，自己犯了两次 ②**改一处必须全载体扫**——数字改了正文没改图/没改 TL;DR/没改另一种语言，四个轮次各暴露一层 ③**跨语言要对"整块"而非"数字"**——zh 漏了一整段和一整个代码块，只比数字发现不了；终检用"标题/表格/代码块/图/链接"计数对等才抓到。
 
-**2026-12-30 记录（post-19 deterministic-gates-not-longer-prompts，行业思考与规则分层篇 · 新版双主题配图首发）**：A1-9 ✓（写稿前事实批：`agateon/forge@v0.5.25` `hygiene_check.py` / `verify_signals.py` 实核 + 47 行零依赖脚本 `compile()` 验通）10-11 ✓（zh 按 §9 人工重写，无禁用词；首发高质感磨砂几何隐喻双主题成对 PNG：`cover.png`/`cover-dark.png` 1200×630 + `illustration-rule-layers.png`/`-dark.png` 900×506，视觉质检全过；同步升级 `sync-covers.mjs`、`posts.ts`、`BlogIndex.vue`、`blog.css`、`crosspost-devto.mjs` 支持亮/暗无缝切换）12 ✓（独立评审 2 轮 PASS：首轮抓出 48→47 行数偏差、EN `gate` 首次释义补齐及 Mermaid Q3 冗余分支 → 全量修复后复核 PASS）13-14 走 PR CI (`verify-blog.mjs`) 与线上 EN/ZH 200 验真。
+**2026-12-30 记录（post-19 deterministic-gates-not-longer-prompts，行业思考与规则分层篇 · 双语双主题 V3 SVG 管线定稿）**：A1-9 ✓（写稿前事实批：`agateon/forge@v0.5.25` `hygiene_check.py` / `verify_signals.py` 实核 + 47 行零依赖脚本 `compile()` 验通）10-11 ✓（zh 按 §9 人工重写，无禁用词；**配图迭代三轮定稿**：先弃用 PR #18 的 AI 位图 PNG——小字模糊且破坏中文本地化；再弃用 V1 文字卡片堆与 V2 小字号 SVG；最终在 PR #19 落地**中英独立 + 亮/暗成对自包含 SVG** 范本：`cover.svg`/`cover-dark.svg` 1200×630 标签 ≥20px + `illustration-rule-layers.svg`/`-dark.svg` 900×490 标签 ≥16.5px，同步用 `rsvg-convert` 预渲染 EN 亮版 PNG 供 dev.to 复用；PR #20 豁免 `.ag-img-dark` 脱离历史 `#EFECE4` 哑光相框，消除暗色模式白边）12 ✓（独立评审 2 轮 PASS）13-14 ✓（PR #18/#19/#20 CI 绿灯合并，线上 EN/ZH 200 验真）。**核心教训**：①禁止用 AI 生图画带文字的逻辑图 ②禁止把图画成文字表格/卡片堆 ③按正文栏宽反推屏幕字号底线（封面 ≥20px / 正文 ≥16.5px）并放进真实亮/暗页面上下文中验收。

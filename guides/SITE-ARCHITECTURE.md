@@ -46,7 +46,7 @@ The site makes **zero** third-party CDN requests (`fonts.googleapis.com`, `fonts
 1. **No Left Sidebar**: `/blog/` and `/zh/blog/` have no VitePress left sidebar so editorial content breathes cleanly.
 2. **Data Pipeline (`.vitepress/posts.ts`)**:
    - Scans `blog/` and `zh/blog/` frontmatter (`title`, `date`, `description`, `tags`, and optional `pillar: 'product' | 'architecture' | 'protocol' | 'engineering'` with automatic fallback inference for older posts).
-   - Syncs `1200x630` SVG covers to `public/covers/`.
+   - Syncs `1200x630` covers to `public/covers/` (preferring dual-theme `cover.svg` / `cover-dark.svg` for new posts while keeping legacy single-SVG and PNG covers compatible).
 3. **Blog Index (`blog/index.md` & `zh/blog/index.md` -> `BlogIndex.vue`)**:
    - Uses `layout: page` (`1160px` max container width) so the editorial grid uses full horizontal breathing room.
    - Structure: Editorial masthead (`JOURNAL & NOTES` eyebrow, serif title, 4 pillar filter pills + `全部 / All`, right-aligned entry count) -> 50/50 Featured Cover Lead card -> 3-column Recent SVG Card Grid -> De-carded Hairline Archive Ledger (monospaced date, title, pillar tag, reading time).
@@ -54,7 +54,7 @@ The site makes **zero** third-party CDN requests (`fonts.googleapis.com`, `fonts
    - Top `2px` emerald reading progress bar pinned under the `64px` nav bar.
    - `ArticleMeta.vue` mounted in `doc-before` (aligned cleanly with the article title column; includes quiet notice strip for `agateon-legacy` posts).
    - `1280px` article shell housing a `760px` prose column + `296px` sticky right TOC (`.VPDoc .aside`) with multi-line title wrapping, independent vertical scrolling for long outlines, and emerald active indicator.
-   - Dark-mode SVG cover plate (`#EFECE4` matte frame, `8px` radius, `1px` hairline) — **never** `filter: invert(1)`.
+   - Dual-theme `.ag-theme-figure` SVGs (`.ag-img-light` / `.ag-img-dark`) blend natively into both light and dark canvases with zero white matte frame; legacy single-light SVGs retain the `#EFECE4` matte frame (`8px` radius, `1px` hairline) — **never** `filter: invert(1)`.
    - `PostNav.vue` previous/next article cards at the bottom of each post.
 
 ## 6. Pre-Merge Verification Gate (Playwright CI + Visual Inspection)

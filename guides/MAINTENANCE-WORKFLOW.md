@@ -63,13 +63,13 @@
 ### 流 B 执行与验收步骤
 
 1. **分支与写作**：从最新 `origin/main` 切出独立分支（`blog/<yyyymmdd>-<slug>`），核实可公开代码/实测/外部引用，完成 EN 母稿与原生中文重写稿（`BLOG-STANDARDS.md §9`）。**所有新文章**在 frontmatter 下方显式保留 `# H1` 标题（满足 `verify-blog.mjs` 对 `.vp-doc h1` 的检查），并推荐声明 `pillar`。
-2. **配图与 PNG 预渲染**：制作符合 `DESIGN.md` 规范色板的几何矢量 SVG 配图（封面 1200×630 + 正文插图 ~900×520），并使用 `rsvg-convert` 预渲染 EN 版 PNG 随同一 PR 入库（避免后续 `crosspost-devto.mjs` 触发 headless Chrome 挂起）。
-3. **独立盲审硬门禁（`BLOG-STANDARDS.md §7`）**：由无写作上下文的独立评审逐项核查读者收益（`§1.1`）、支柱与品牌认知（`§1.2`）、活人感（`§2.1`）、事实与链接、配图可读性及中文去翻译腔，未 PASS 不得合并。
+2. **双语双主题配图与 PNG 预渲染**：按 `BLOG-STANDARDS.md §6` 制作**中英独立 + 亮/暗成对自包含 SVG**（封面 `1200×630` 标签 `≥ 20px` + 正文概念图 `900×490` 标签 `≥ 16.5px`，参考范本 `blog/20261230/images/` 与 `zh/blog/20261230/images/`），正文用 `.ag-theme-figure` 嵌入；使用 `rsvg-convert` 检验四图渲染并预渲染 EN 亮版 `.png` 随同一 PR 入库（避免后续 `crosspost-devto.mjs` 触发 headless Chrome 挂起）。
+3. **独立盲审硬门禁（`BLOG-STANDARDS.md §7`）**：由无写作上下文的独立评审逐项核查读者收益（`§1.1`）、支柱与品牌认知（`§1.2`）、活人感（`§2.1`）、事实与链接、配图硬门禁（`§6.6`）及中文去翻译腔，未 PASS 不得合并。
 4. **本地构建与脚本验证**：运行 `npm run build`，启动 `npx vitepress preview --host 127.0.0.1 --port 4173`，执行 `PORTAL_ORIGIN=http://127.0.0.1:4173 node scripts/verify-blog.mjs`。
-5. **PR 合并上线（拍板点 ②）**：开具独立 PR，等待 CI 绿灯与确认后合并，核查 GitHub Pages 线上 EN/ZH 路由均返回 HTTP 200。
+5. **PR 合并上线（拍板点 ②）**：开具独立 PR，等待 CI 绿灯与确认后合并，核查 GitHub Pages 线上 EN/ZH 路由均返回 HTTP 200 且暗色模式配图无多余白边。
 6. **分发与台账更新**：
    - 先核查每日分发限额：**同一自然日最多 cross-post 1 篇**（若当日已发则顺延次日）。
-   - 确认第 2 步预渲染的 EN PNG 已随第 5 步合入 `main`（确保 GitHub raw URL 可访问），且已加载 `DEV_TO_API_KEY` 环境变量后，执行 `node scripts/crosspost-devto.mjs <yyyymmdd>/<slug> --no-push`。
+   - 确认第 2 步预渲染的 EN 亮版 PNG 已随第 5 步合入 `main`（确保 GitHub raw URL 可访问），且已加载 `DEV_TO_API_KEY` 环境变量后，执行 `node scripts/crosspost-devto.mjs YYYYMMDD/post-XX-slug --no-push`。
    - 核验 `dev.to` 公开页可达且图片代理正常，最后更新 `guides/blog-topics.md` 已发布弧线与经验记录。
 
 ## 5. 人工拍板点汇总
