@@ -21,7 +21,7 @@ The site makes **zero** third-party CDN requests (`fonts.googleapis.com`, `fonts
 - **Strict Token Scoping**:
   - VitePress toggles `html.dark` on `<html>`. All theme tokens in `.vitepress/theme/index.css` are driven cleanly from `:root` (Light default) and `html.dark` (Dark override) with zero conflicting `[data-theme]` overrides.
 - **Logo 04 Dual-Theme Swapping**:
-  - **Top Navbar**: Uses VitePress native `themeConfig.logo: { light: '/logo-lockup.svg', dark: '/logo-lockup-dark-bg.svg' }`.
+  - **Top Navbar**: Uses VitePress native `themeConfig.logo: { light: '/logo-mark.svg', dark: '/logo-mark-dark-bg.svg' }` paired with site title `Agateon`.
   - **Site Footer (`SiteFooter.vue`)**: Renders a 4-column architectural footer with explicit `.sf-logo-light` and `.sf-logo-dark` SVG slots toggled by `html.dark`.
   - Never use `filter: invert(1)` or opacity hacks on Logo 04; both variants preserve exact emerald-wedge chroma (`#34D399` dark / `#0F7653` light).
 
@@ -29,7 +29,7 @@ The site makes **zero** third-party CDN requests (`fonts.googleapis.com`, `fonts
 
 - **Primary Routes** (Home via Logo click):
   - EN: `Agateon` (`/product`), `Forge` (`/forge`), `Research` (`/research`), `Blog` (`/blog/`), `About` (`/about`)
-  - ZH: `产品` (`/zh/product`), `Forge` (`/zh/forge`), `研究与历史` (`/zh/research`), `博客` (`/zh/blog/`), `关于` (`/zh/about`)
+  - ZH: `Agateon` (`/zh/product`), `Forge` (`/zh/forge`), `研究与历史` (`/zh/research`), `博客` (`/zh/blog/`), `关于` (`/zh/about`)
 - **Globe Locale Dropdown**: Uses VitePress native multi-locale Globe dropdown so switching EN/ZH preserves the current route path.
 - **Search Trigger (Zero `⌘K`)**:
   - Uses VitePress local search (`search: { provider: 'local' }`), displaying only the magnifying-glass icon + `Search` / `搜索` label.
@@ -37,7 +37,7 @@ The site makes **zero** third-party CDN requests (`fonts.googleapis.com`, `fonts
 
 ## 4. Key Page Architecture
 
-- **Home (`PortalHome.vue`)**: Asymmetric 2-column hero with interactive 4-tab macOS-style Delegation Workbench on the right, anchored above a full-width sibling **Agateon Forge** bar.
+- **Home (`PortalHome.vue`)**: Asymmetric 2-column hero with interactive 4-tab macOS-style Delegation Workbench on the right, anchored above a full-width sibling **Agateon Forge** bar linking directly to `https://github.com/agateon/forge`.
 - **Product (`AgateonLanding.vue`)**: Centered editorial header + 3-column architectural triptych (`01` / `02` / `03`) with embedded interactive micro-UI specimens.
 - **Forge (`ForgeLanding.vue`)**: Subtle `48px` engineering coordinate grid + 4-step vertical Verification Pipeline (`01 Branch Lease (CAS)` -> `02 Independent Gate` -> `03 Signed Receipt` -> `04 Mainline Advance`).
 
