@@ -9,8 +9,8 @@
 
 - [ ] 1. 建目录 `blog/YYYYMMDD/post-XX-slug.md`（`YYYYMMDD`=发布日期，`XX`=当日序号）
 - [ ] 2. frontmatter 四件套齐全：`title` / `date`（=目录日期）/ `description` / `tags`（3-4 个），推荐显式填写 `pillar`（`product | architecture | protocol | engineering`），正文首行显式包含 `# H1` 标题
-- [ ] 3. 开头 hook ≤3 句；长文（>800 词）有 TL;DR
-- [ ] 4. 关键概念一图一意（§6）：封面（`1200×630`，标签 `≥ 20px`，亮/暗成对 `cover.svg` + `cover-dark.svg`）+ 正文概念图（`900×490`，标签 `≥ 16.5px`，亮/暗成对）/ `mermaid`；正文用 `<div class="ag-theme-figure">` 嵌入；EN 亮版 `.png` 须用 `rsvg-convert` 预渲染并随 PR 一并入库
+- [ ] 3. 开头 hook ≤3 句；篇幅服从信息密度不注水（短记无需 TL;DR；>1000 词论证长文配 TL;DR 或导览），避免套用固定骨架模具（§3）
+- [ ] 4. 关键概念一图一意（§6）：封面（`1200×630`，标签 `≥ 20px`，亮/暗成对）+ 按内容需要配 **0–4 张**正文图（概念 SVG `900×490` 标签 `≥ 16.5px`、真实截图或 `mermaid`，不硬凑固定 2 张）；SVG 用 `<div class="ag-theme-figure">` 嵌入，仅 EN 亮版 `.png` 经 `rsvg-convert` 预渲染随 PR 入库
 - [ ] 5. 每张图通过 §6.6 配图质检硬清单（图即信息非卡片堆、无 AI 生图文字、字号达标、无 CSS `var()`、直线渐变含 `gradientUnits="userSpaceOnUse"`、`rsvg-convert` 渲染无重叠、暗色无白边、alt 准确）
 - [ ] 6. 每个外链 / 内链实测存在（外链 HTTP 200；内链对应文件存在）
 

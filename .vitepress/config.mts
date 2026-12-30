@@ -46,6 +46,10 @@ export default withMermaid(
           ['meta', { property: 'og:image', content: '/social-preview.png' }],
         ],
         themeConfig: {
+          outline: {
+            level: [2, 3],
+            label: 'On this page',
+          },
           nav: [
             { text: 'Agateon', link: '/product' },
             { text: 'Forge', link: '/forge' },
@@ -78,6 +82,10 @@ export default withMermaid(
           ['meta', { property: 'og:image', content: '/social-preview.png' }],
         ],
         themeConfig: {
+          outline: {
+            level: [2, 3],
+            label: '本页目录',
+          },
           nav: [
             { text: 'Agateon', link: '/zh/product' },
             { text: 'Forge', link: '/zh/forge' },

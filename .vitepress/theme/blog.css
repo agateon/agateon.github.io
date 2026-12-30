@@ -7,26 +7,45 @@
 }
 
 .VPDoc .container {
-  max-width: 1280px !important;
+  max-width: 1340px !important;
 }
 
-/* Widen right-side Article TOC so Chinese/English headings never feel cramped, with clean scroll for long posts */
+/* Widen right-side Article TOC (H2+H3) with zero spurious scrollbar and zero hover reflow */
+.VPDoc.has-aside:not(.has-sidebar) .content {
+  max-width: 824px !important; /* 760px prose + 32px*2 horizontal padding */
+}
+
 .VPDoc.has-aside .content-container {
   max-width: 760px !important;
 }
 
 .VPDoc .aside {
-  max-width: 296px !important;
-  min-width: 268px !important;
+  max-width: 344px !important;
+  min-width: 300px !important;
   padding-left: 36px !important;
 }
 
 .VPDoc .aside-container {
-  width: 260px !important;
-  max-height: calc(100vh - 96px);
+  width: 308px !important;
+  height: 100vh;
+  max-height: none !important;
+  overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: thin;
-  padding-right: 8px;
+  scrollbar-width: none;
+  padding-right: 6px;
+}
+
+.VPDoc .aside-container::-webkit-scrollbar {
+  display: none;
+}
+
+.VPDoc .aside-curtain {
+  width: 308px !important;
+}
+
+.VPDoc .aside-content {
+  min-height: 0 !important;
+  padding-bottom: 48px;
 }
 
 .VPDocAsideOutline .outline-title {
@@ -42,16 +61,22 @@
   overflow: visible !important;
   text-overflow: unset !important;
   line-height: 1.5 !important;
-  font-size: 13.2px !important;
+  font-size: 13.5px !important;
+  font-weight: 400 !important;
   padding: 5px 0 5px 12px !important;
   color: var(--vp-c-text-2);
   transition: color 0.16s ease;
 }
 
+.VPDocAsideOutline .nested .outline-link {
+  font-size: 12.8px !important;
+  color: var(--vp-c-text-3);
+  padding: 3.5px 0 3.5px 14px !important;
+}
+
 .VPDocAsideOutline .outline-link:hover,
 .VPDocAsideOutline .outline-link.active {
   color: var(--vp-c-brand-1) !important;
-  font-weight: 500;
 }
 
 /* ---------- Blog Index (Mockup 05) ---------- */

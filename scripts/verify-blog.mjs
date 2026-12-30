@@ -50,6 +50,21 @@ try {
 
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       assert.ok(overflow <= 2, `${href} horizontal overflow: ${overflow}`)
+      if (size === 'desktop') {
+        const tocInfo = await page.evaluate(() => {
+          const el = document.querySelector('.VPDoc .aside-container')
+          if (!el) return null
+          return {
+            width: Math.round(el.getBoundingClientRect().width),
+            scrollHeight: el.scrollHeight,
+            clientHeight: el.clientHeight,
+            links: el.querySelectorAll('.outline-link').length,
+          }
+        })
+        assert.ok(tocInfo && tocInfo.width >= 290, `TOC too narrow: ${JSON.stringify(tocInfo)}`)
+        const expectedLinks = await page.locator('.vp-doc h2, .vp-doc h3').count()
+        assert.ok(tocInfo.links >= Math.min(expectedLinks, 1), `TOC links unexpectedly empty: ${JSON.stringify(tocInfo)}`)
+      }
       await page.screenshot({ path: `${dir}/${locale}-${size}.png`, fullPage: true })
 
       // 3. Verify editorial blog index renders cleanly with 4-pillar filter, zero forced sidebar, and screenshot
