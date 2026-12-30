@@ -296,8 +296,8 @@ html.dark .sf-logo-dark {
 }
 
 /* Dark-mode architectural SVG cover matte framing (never filter: invert(1)) */
-html.dark .vp-doc img[src*="/covers/"],
-html.dark .vp-doc img[src$=".svg"] {
+html.dark .vp-doc img[src*="/covers/"]:not(.ag-img-dark),
+html.dark .vp-doc img[src$=".svg"]:not(.ag-img-dark) {
   background: #EFECE4;
   padding: 12px;
   border-radius: 10px;
