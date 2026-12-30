@@ -1,0 +1,87 @@
+<svg viewBox="0 0 1200 630" width="1200" height="630" xmlns="http://www.w3.org/2000/svg" role="img">
+  <defs>
+    <pattern id="dots-rej-en-dark" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="rgba(236, 253, 245, 0.075)" />
+    </pattern>
+    <radialGradient id="gEm-rej-en-dark" cx="82%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="rgba(16, 185, 129, 0.16)" />
+      <stop offset="100%" stop-color="#0B110D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gRo-rej-en-dark" cx="36%" cy="80%" r="42%">
+      <stop offset="0%" stop-color="rgba(244, 63, 94, 0.13)" />
+      <stop offset="100%" stop-color="#0B110D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="beam-rej-en-dark" x1="72" y1="315" x2="1128" y2="315" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.45" />
+      <stop offset="48%" stop-color="#34D399" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="1.0" />
+    </linearGradient>
+    <linearGradient id="discFade-rej-en-dark" x1="560" y1="350" x2="290" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="630" rx="20" fill="#0B110D" />
+  <rect width="1200" height="630" rx="20" fill="url(#dots-rej-en-dark)" />
+  <rect width="1200" height="630" rx="20" fill="url(#gEm-rej-en-dark)" />
+  <rect width="1200" height="630" rx="20" fill="url(#gRo-rej-en-dark)" />
+
+  <!-- Top Section Anchors -->
+  <text x="64" y="92" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#ECFDF5">Generation ≈ $0</text>
+  <text x="64" y="126" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="20" font-weight="500" fill="#94A3B8">endless 80% drafts</text>
+
+  <text x="600" y="92" text-anchor="middle" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#34D399">The Veto</text>
+  <text x="600" y="126" text-anchor="middle" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="20" font-weight="600" fill="#94A3B8">taste &amp; judgment</text>
+
+  <text x="1136" y="92" text-anchor="end" font-family="'Noto Serif SC', 'Noto Serif CJK SC', 'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#34D399">What Ships</text>
+  <text x="1136" y="126" text-anchor="end" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="20" font-weight="500" fill="#94A3B8">clear, sharp, yours</text>
+
+  <!-- Left Incoming Flood of 80% Drafts (6 streams hitting the Veto wall) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 64 198 C 240 198, 410 218, 576 232" stroke="rgba(148, 163, 184, 0.34)" stroke-width="6" />
+    <path d="M 64 236 C 240 236, 410 250, 576 260" stroke="rgba(251, 191, 36, 0.48)" stroke-width="7" />
+    <path d="M 64 274 C 240 274, 410 282, 576 286" stroke="rgba(148, 163, 184, 0.34)" stroke-width="6" />
+    <path d="M 64 356 C 240 356, 410 348, 576 344" stroke="rgba(148, 163, 184, 0.34)" stroke-width="6" />
+    <path d="M 64 394 C 240 394, 410 380, 576 370" stroke="rgba(251, 191, 36, 0.48)" stroke-width="7" />
+    <path d="M 64 432 C 240 432, 410 412, 576 398" stroke="rgba(148, 163, 184, 0.34)" stroke-width="6" />
+  </g>
+
+  <!-- Deflected Mediocrity Curves (bouncing off the Veto monolith downward-left) -->
+  <g fill="none" stroke-linecap="round" stroke-dasharray="7 7">
+    <path d="M 572 236 C 500 286, 446 430, 344 516" stroke="url(#discFade-rej-en-dark)" stroke-width="3.6" />
+    <path d="M 572 264 C 510 318, 470 448, 392 528" stroke="url(#discFade-rej-en-dark)" stroke-width="4.2" />
+    <path d="M 572 348 C 526 398, 496 474, 442 536" stroke="url(#discFade-rej-en-dark)" stroke-width="3.8" />
+    <path d="M 572 374 C 538 424, 514 486, 480 542" stroke="url(#discFade-rej-en-dark)" stroke-width="4.2" />
+  </g>
+
+  <!-- Center Architectural Veto Aperture (Upper + Lower Monoliths with Narrow Slit at y=299..331) -->
+  <g>
+    <!-- Upper blade -->
+    <rect x="576" y="164" width="48" height="134" rx="12" fill="#18241E" stroke="#34D399" stroke-width="2.4" />
+    <!-- Lower blade -->
+    <rect x="576" y="332" width="48" height="156" rx="12" fill="#18241E" stroke="#34D399" stroke-width="2.4" />
+    <!-- Subtle luminous slit glow -->
+    <rect x="572" y="302" width="56" height="26" rx="13" fill="rgba(52, 211, 153, 0.15)" />
+  </g>
+
+  <!-- Single High-Signal Beam Passing Through the Aperture -->
+  <line x1="64" y1="315" x2="1116" y2="315" stroke="url(#beam-rej-en-dark)" stroke-width="8.5" stroke-linecap="round" />
+  <polygon points="1134,315 1106,301 1106,329" fill="#34D399" />
+
+  <!-- Subtle 80% / 1% Mono Micro-Tags with opaque backing -->
+  <g>
+    <rect x="148" y="294" width="84" height="42" rx="12" fill="#0B110D" />
+    <rect x="148" y="294" width="84" height="42" rx="12" fill="rgba(251, 191, 36, 0.15)" stroke="#FBBF24" stroke-width="1.8" />
+    <text x="190" y="322" text-anchor="middle" font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" font-size="21" font-weight="700" fill="#FBBF24">80%</text>
+  </g>
+  <g>
+    <rect x="822" y="294" width="128" height="42" rx="12" fill="#0B110D" />
+    <rect x="822" y="294" width="128" height="42" rx="12" fill="rgba(52, 211, 153, 0.15)" stroke="#34D399" stroke-width="1.8" />
+    <text x="886" y="322" text-anchor="middle" font-family="'JetBrains Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" font-size="21" font-weight="700" fill="#34D399">PASS</text>
+  </g>
+
+  <!-- Bottom Discard Caption -->
+  <text x="64" y="564" font-family="'Noto Sans SC', 'Noto Sans CJK SC', 'Space Grotesk', sans-serif" font-size="21" font-weight="600" fill="#FB7185">Polite mediocrity deflected</text>
+</svg>
