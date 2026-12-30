@@ -91,22 +91,31 @@ let body = src.slice(fmMatch[0].length).replace(/^\n/, '')
 // 清理 VitePress SSR 专用的 Vue v-pre 属性（dev.to 使用标准 Markdown/HTML）
 body = body.replace(/<code\s+v-pre>/g, '<code>')
 
-// 清理双主题暗色配图标签（dev.to 仅展示浅色 PNG），并将 <img class="ag-img-light" src="./images/xxx.png"> 转为标准 Markdown 图片
-body = body.replace(/<img[^>]*class="ag-img-dark"[^>]*\/?>\s*/g, '')
+// 去掉正文首行重复的 # H1（dev.to 会直接把 frontmatter title 渲染为页面主标题）
+body = body.replace(/^#\s+[^\n]+\r?\n+/, '')
+
+// 清理双主题暗色配图标签（dev.to 仅展示浅色 PNG），并将 <img class="ag-img-light" src="./images/xxx.(svg|png)"> 转为标准 Markdown 图片
+const svgNames = []
+body = body.replace(/<img[^\n]*class="ag-img-dark"[^\n]*\/>\s*/g, '')
 body = body.replace(/<div class="ag-theme-figure">\s*([\s\S]*?)\s*<\/div>/g, '$1')
 body = body.replace(
-  /<img[^>]*src="\.\/images\/([\w.-]+\.png)"[^>]*alt="([^"]*)"[^>]*\/?>/g,
-  (_, n, alt) => `![${alt}](https://raw.githubusercontent.com/${owner}/${repo}/main/${RAW_BLOG_PREFIX}/${dateDir}/images/${n})`,
+  /<img[^>]*src="\.\/images\/([\w.-]+)\.(svg|png)"[^>]*alt="([^"]*)"[^>]*\/?>/g,
+  (_, base, ext, alt) => {
+    if (ext === 'svg') svgNames.push(base)
+    return `![${alt}](https://raw.githubusercontent.com/${owner}/${repo}/main/${RAW_BLOG_PREFIX}/${dateDir}/images/${base}.png)`
+  },
 )
 body = body.replace(
-  /<img[^>]*alt="([^"]*)"[^>]*src="\.\/images\/([\w.-]+\.png)"[^>]*\/?>/g,
-  (_, alt, n) => `![${alt}](https://raw.githubusercontent.com/${owner}/${repo}/main/${RAW_BLOG_PREFIX}/${dateDir}/images/${n})`,
+  /<img[^>]*alt="([^"]*)"[^>]*src="\.\/images\/([\w.-]+)\.(svg|png)"[^>]*\/?>/g,
+  (_, alt, base, ext) => {
+    if (ext === 'svg') svgNames.push(base)
+    return `![${alt}](https://raw.githubusercontent.com/${owner}/${repo}/main/${RAW_BLOG_PREFIX}/${dateDir}/images/${base}.png)`
+  },
 )
 
-// ---- 转换：SVG 图 → raw PNG URL（dev.to 用 PNG，SVG 只在站点内联）；站内链接 → dev.to 链接 ----
-const svgNames = []
+// ---- 转换：残余 Markdown SVG 图 → raw PNG URL（dev.to 用 PNG，SVG 只在站点内联）；站内链接 → dev.to 链接 ----
 body = body.replace(/\.\/images\/([\w.-]+)\.svg/g, (_, n) => {
-  svgNames.push(n)
+  if (!svgNames.includes(n)) svgNames.push(n)
   return `https://raw.githubusercontent.com/${owner}/${repo}/main/${RAW_BLOG_PREFIX}/${dateDir}/images/${n}.png`
 })
 

@@ -1,7 +1,7 @@
 ---
-title: "More Rounds, More Noise: Why Parallel AI Review Beats Sequential Loops"
+title: "More Rounds, More Noise: Why Parallel AI Review Beats Sequential Loops—and Where 2/3 Voting Breaks"
 date: 2026-12-30
-description: "Controlled evidence from arXiv:2603.16244 shows a second round of LLM review cuts F1 from 0.376 to 0.303 and adds 9 false alarms per real bug. Spending the same compute on 3 parallel independent reviews with a 2/3 majority vote reaches F1 0.393."
+description: "arXiv:2603.16244 shows a second round of LLM review cuts F1 from 0.376 to 0.303 and adds 9 false alarms per real bug, while 3 parallel runs with 2/3 voting reach 0.393. We go one step further: deriving the 50% mathematical cliff where naive 2/3 voting suppresses rare critical bugs, and designing a two-tier parallel aggregator."
 pillar: protocol
 tags:
   - ai-review
@@ -10,18 +10,18 @@ tags:
   - agent-architecture
 ---
 
-# More Rounds, More Noise: Why Parallel AI Review Beats Sequential Loops
+# More Rounds, More Noise: Why Parallel AI Review Beats Sequential Loops—and Where 2/3 Voting Breaks
 
 <div class="ag-theme-figure">
-  <img class="ag-img-light" src="./images/cover-parallel-review.svg" alt="Comparison diagram: sequential multi-round AI review loses accuracy across rounds (F1 drops from 0.376 to 0.303 across N=30 artifacts) as false alarms rise 62%, whereas three parallel independent reviews merged through a 2/3 majority gate reach F1 0.393." width="1200" height="630" />
-  <img class="ag-img-dark" src="./images/cover-parallel-review-dark.svg" alt="Dark-mode comparison diagram contrasting sequential multi-round AI review degradation (F1 0.376 to 0.303 across N=30 artifacts, +62% false alarms) against three parallel independent reviews merged through a 2/3 majority gate (F1 0.393)." width="1200" height="630" />
+  <img class="ag-img-light" src="./images/cover-parallel-review.svg" alt="Comparison diagram: sequential two-round AI review (D-CCR-2b, N=30) loses accuracy (F1 drops from 0.376 to 0.303) as false alarms rise 62%, whereas three parallel independent reviews merged through a 2/3 majority gate reach F1 0.393." width="1200" height="630" />
+  <img class="ag-img-dark" src="./images/cover-parallel-review-dark.svg" alt="Dark-mode comparison diagram contrasting sequential two-round AI review degradation (D-CCR-2b, F1 0.376 to 0.303 across N=30 artifacts, +62% false alarms) against three parallel independent reviews merged through a 2/3 majority gate (F1 0.393)." width="1200" height="630" />
 </div>
 
-**Abstract (TL;DR):** Engineering teams routinely run two or three sequential rounds of LLM review on code, specs, and pull requests under the assumption that extra passes catch more bugs. Controlled empirical evidence from Song (2026, [arXiv:2603.16244](https://arxiv.org/abs/2603.16244)) across 30 artifacts and 150 injected errors shows the opposite: adding a second review round drops overall F1 from `0.376` to `0.303` (`p < 0.001`) because the second pass generates roughly nine false alarms for every new real defect it uncovers. When you have budget for extra review compute, spending it on three independent parallel reviews filtered by a `2/3` majority vote raises F1 to `0.393` and eliminates the noise amplification inherent in sequential loops.
+**Abstract (TL;DR):** Engineering teams routinely run two or three sequential rounds of LLM review on code, specs, and pull requests under the assumption that extra passes catch more bugs. Controlled evidence from Song (2026, [arXiv:2603.16244](https://arxiv.org/abs/2603.16244)) across 30 artifacts and 150 injected errors shows the opposite: adding a second round drops overall F1 from `0.376` to `0.303` (`p < 0.001`) because round two adds roughly nine false alarms for every new real defect, whereas three parallel independent runs filtered by a `2/3` majority vote reach `0.393`. Going one step beyond the paper, we show that naive `2/3` voting has a sharp `50%` mathematical cliff—it crushes random hallucinations (`15% → 6.1%`), yet also cuts rare, subtle critical bugs in half (`20% → 10.4%`)—and present a two-tier parallel aggregator (`≥1/3` union with deterministic proof for criticals, `2/3` consensus for general findings) that resolves that trade-off.
 
 ## 1. The default assumption teams pay for—and what the controlled test found
 
-Most teams that adopt LLM-assisted review follow a familiar pattern borrowed from human peer review. First, they separate the writer and the reviewer into clean sessions so the reviewer does not inherit the writer's blind spots—a practice we documented in [No agent grades its own homework](/blog/20260907/post-01-no-agent-grades-its-own-homework). Next, when a pull request or design document feels important, they add a second or third pass: let the reviewer ask follow-up questions, let the author answer, and ask the reviewer to inspect the artifact again.
+Most teams that adopt LLM-assisted review follow a habit borrowed from human peer review. First, they separate the writer and the reviewer into clean sessions so the reviewer does not inherit the writer's blind spots—a practice we documented in [No agent grades its own homework](/blog/20260907/post-01-no-agent-grades-its-own-homework). Next, when a pull request or design document feels important, they add a second or third pass: let the reviewer ask follow-up questions, let the author answer, and ask the reviewer to inspect the artifact again.
 
 In March 2026, Song Tae-Eun tested whether that second pass actually improves verification quality in [More Rounds, More Noise: Why Multi-Turn Review Fails to Improve Cross-Context Verification (arXiv:2603.16244)](https://arxiv.org/html/2603.16244v1). The study evaluated 30 artifacts spanning three realistic engineering formats—10 code files (`C1–C10`), 10 technical documents (`D1–D10`), and 10 presentation scripts (`S1–S10`)—with 5 ground-truth errors injected into each artifact (150 total defects across factual, consistency, context, recovery, and omission categories at three severity levels). Every session ran on Claude Opus 4.6 via isolated CLI invocations (`claude -p`) with default sampling parameters across 300 experimental units.
 
@@ -42,53 +42,73 @@ Every multi-turn configuration underperformed a single pass. Single-pass `CCR-1`
   <img class="ag-img-dark" src="./images/illustration-f1-noise-dark.svg" alt="Dark-mode two-panel quantitative chart from Song (2026, arXiv:2603.16244) plotting overall F1 scores and false positives per artifact across parallel, single-pass, and two-round review protocols." width="900" height="490" />
 </div>
 
-Notice an important nuance in the table: extra rounds do raise recall modestly (`0.529` to `0.607` in `D-CCR-2b`), so a casual observer looking only at "did round two catch anything new?" can easily mistake noise for thoroughness. Precision tells the real story. Going from `CCR-1` to `D-CCR-2b` raises total findings by 63% (`9.3` to `15.2`), while false positives jump 62% (`5.23` to `8.47`) and precision collapses from `0.297` to `0.204` (`p < 0.001`, Cohen's `d = -0.59`).
+One detail in the table explains why teams keep falling for multi-round review: extra rounds do nudge recall upward (`0.529` to `0.607` in `D-CCR-2b`). If a team only checks whether round two spotted *something* new, it looks like extra diligence. Precision reveals the actual cost: moving from `CCR-1` to `D-CCR-2b` raises total findings by 63% (`9.3` to `15.2`), pushes false positives up 62% (`5.23` to `8.47`), and drags precision down from `0.297` to `0.204` (`p < 0.001`, Cohen's `d = -0.59`).
 
-## 2. Two structural mechanisms behind the degradation
+## 2. Two structural mechanisms behind sequential degradation
 
-Why does a model that performed reasonably well on pass one become noisier on pass two, even when it runs in a clean session with helpful author clarifications? Song's paper isolates two concrete mechanisms.
+Why does the same model stay relatively disciplined in round one and turn noisy in round two, even inside a fresh session with helpful author clarifications? Song's paper isolates two mechanisms.
 
 ### Mechanism A: False positive pressure
 
-Round one tends to find the straightforward, well-evidenced defects in an artifact. When you invoke round two and instruct the model to inspect the artifact again for additional issues, the artifact often has few discoverable errors left. Under instruction pressure to produce new findings, the reviewer fills the gap with speculative edge cases, stylistic nitpicks, and low-confidence warnings that do not correspond to real defects.
+Round one catches the clear, well-evidenced defects in an artifact. When round two asks the model to inspect the artifact again and surface additional issues, few real defects remain. Under instruction pressure to produce new findings, the model fills the quota with speculative edge cases, style nitpicks, and low-confidence warnings.
 
-Table 3 of the paper quantifies this exact trade-off. In `D-CCR-2b`, round two discovers an average of **`0.37` new true positives** per artifact over its own `2.67` round-one baseline (Table 3) while adding **`3.24` new false positives**—an exchange rate of roughly **1 real defect for every 9 false alarms**. In **15 of the 30 artifacts**, round two found zero new real errors and added pure noise.
+Table 3 of the paper puts an exact price on that second pass. In `D-CCR-2b`, round two discovers an average of **`0.37` new true positives** per artifact over its own `2.67` round-one baseline (Table 3) while adding **`3.24` new false positives**—an exchange rate of roughly **1 real defect for every 9 false alarms**. In **15 of the 30 artifacts**, round two found zero new real errors and produced pure noise.
 
-The paper's trace for code artifact `C3` (Run 1) illustrates what engineers see in production every day: round one caught 3 genuine errors, and round two generated 7 new findings, only 1 of which was real. The remaining 6 findings were speculative performance complaints, style suggestions, and hypothetical corner cases that force a human maintainer to spend ten minutes disproving phantom bugs.
+The trace for code artifact `C3` (Run 1) matches what maintainers experience in real repositories: round one found 3 genuine bugs, and round two added 7 new findings, only 1 of which was real. The other 6 were speculative performance worries, style nits, and hypothetical corner cases that force an engineer to burn ten minutes disproving phantom bugs.
 
 ### Mechanism B: Review target drift
 
-Teams often assume that adding an author Q&A turn will ground the second pass. In practice, feeding the prior Q&A transcript into round two creates a second failure mode that Song terms **Review Target Drift**: the reviewer stops inspecting the original artifact and starts critiquing the author's answers instead.
+Teams often add an author Q&A turn hoping that clarification will keep round two grounded. In practice, inserting the Q&A transcript triggers **Review Target Drift**: the reviewer stops inspecting the original artifact and starts grading the author's replies instead.
 
-In one pilot run of `D-CCR-2b`, 3 of the 4 new findings in round two were critiques of the author's replies (for example, pointing out a type mismatch inside a suggested fix the author wrote in answer Q3) rather than errors in the artifact under review. Song then rewrote the prompt (`v1 → v2`) to explicitly instruct the reviewer that author answers were for reference only and must not be critiqued. Pilot false positives fell only slightly, from `11.4` to `10.5`. That narrow drop indicates a structural attention effect rather than a wording mistake: once conversational text enters the context window, the model distributes review scrutiny across the dialogue regardless of prompt instructions.
+In one pilot run of `D-CCR-2b`, 3 of the 4 new round-two findings critiqued the author's answers (such as pointing out a type mismatch inside a quick fix the author drafted in reply to Q3) rather than defects in the artifact itself. Song then rewrote the prompt (`v1 → v2`) to state explicitly that author answers were for reference only and must not be critiqued. Pilot false positives fell only marginally, from `11.4` to `10.5`. That small shift points to a structural attention effect rather than a wording oversight: once conversational text enters the context window, the model distributes scrutiny across the dialogue regardless of prompt rules.
 
-## 3. Where to spend the same compute budget instead
+## 3. The hidden 50% cliff in naive 2/3 voting—and how to engineer around it
 
-If your team already has latency and token budget for multiple LLM review calls on a high-stakes change, the paper's ensemble analysis (Section 6.4 and Appendix C) points to a far better allocation.
+Song's paper ends with a practical recommendation (Section 6.4 and Appendix C): if you have budget for extra review calls, spend it on **three independent parallel passes** filtered by a **`2/3` majority vote**. On the same 30 artifacts, `2/3` parallel voting lifted F1 to **`0.393`**, beating both single-pass `CCR-1` (`0.376`) and two-round `D-CCR-2b` (`0.303`, `p < 0.001`; even majority-voting `D-CCR-2b` only reached `0.311`).
 
-Instead of running reviewer passes back-to-back in a chain, run **three independent single-pass reviews in parallel**—each receiving only the artifact and the review rubric, with zero visibility into the other runs—and keep findings that **at least 2 of 3 reviewers flag**. On the exact same 30-artifact dataset, this `2/3` parallel majority vote raised F1 to **`0.393`**, outperforming both single-pass `CCR-1` (`0.376`) and two-round `D-CCR-2b` (`0.303`, `p < 0.001`). Even applying a `2/3` majority vote to `D-CCR-2b` only reached `0.311`, confirming that parallelizing clean single passes beats voting over noisy multi-round chains.
+That result is real, **but stopping at "always use `2/3` voting" hides a serious engineering trap**.
 
-Why does parallel voting work where sequential loops fail? Each parallel reviewer sees the artifact fresh, so none of them experience round-two false positive pressure and none of them inherit a Q&A transcript that triggers target drift. Real defects tend to be noticed repeatedly across independent samples, whereas speculative hallucinations rarely coincide across two separate sessions.
+Suppose each independent reviewer has probability `p` of flagging a particular issue. Under three independent runs, a `2/3` majority vote outputs that issue with probability `3p² − 2p³`, whereas a `≥1/3` union outputs it with probability `1 − (1 − p)³`. You do not need to memorize either formula to see the practical consequence—three plain numbers expose the exact `50%` cliff:
 
-Any engineering team can apply this pattern immediately without changing frameworks:
+- **Random hallucination or style nitpick (`p = 15%`)**: `2/3` voting crushes it from `15%` down to **`6.1%`** (a 60% noise drop). Because two independent sessions rarely invent the same phantom complaint, majority voting cleans up the report dramatically.
+- **Clear, reproducible logic bug (`p = 65%`)**: `2/3` voting lifts detection from `65%` up to **`71.8%`**. Anything above the `50%` coin-flip line gets amplified.
+- **Rare, subtle security or race-condition bug (`p = 20%`)**: Because `20%` sits below the `50%` threshold, `2/3` voting treats a rare critical bug **exactly like a hallucination**—cutting your chance of seeing it in half, from `20%` down to **`10.4%`**. By contrast, taking the `≥1/3` union lifts detection of that same rare bug to **`48.8%`** (`2.4×` higher).
 
-1. **Default to one isolated review pass** for routine changes, feeding only the diff or document and your explicit review criteria (never the author's chat history).
-2. **Spend extra compute in width, not depth**: for high-risk PRs or architecture specs, spawn 3 parallel isolated sessions with the same artifact and promote findings that appear in at least 2 of the 3 reports.
-3. **Reserve round-two follow-up strictly for concrete verification**, not open-ended "look again for more bugs" prompts.
+<div class="ag-theme-figure">
+  <img class="ag-img-light" src="./images/illustration-majority-cliff.svg" alt="Phase-cliff curve for 3 independent runs: 2/3 majority voting (3p^2 - 2p^3) crosses single-pass probability at exactly 50%, cutting 15% noise to 6.1% and lifting 65% bugs to 71.8%, but also cutting 20% rare critical bugs to 10.4% where ≥1/3 union lifts them to 48.8%." width="900" height="490" />
+  <img class="ag-img-dark" src="./images/illustration-majority-cliff-dark.svg" alt="Dark-mode phase-cliff curve comparing 2/3 majority voting against ≥1/3 union across single-pass probability p, highlighting the 50% crossover where rare 20% critical bugs are suppressed to 10.4% by voting but lifted to 48.8% by union." width="900" height="490" />
+</div>
 
-## 4. Boundaries, limitations, and when sequential passes still belong
+You cannot fix this by switching everything to `≥1/3` union either: on that same `15%` nitpick, `≥1/3` union inflates noise from `15%` to **`38.6%`** (`2.6×` worse), recreating the exact alert fatigue we wanted to escape.
 
-Treating an empirical paper seriously means stating what it did **not** prove. Four boundaries matter before you rewrite your entire review pipeline:
+### The engineering fix: a Two-Tier Parallel Review Aggregator
 
-- **Single model and synthetic corpus**: All 300 units in Song (2026) ran on Claude Opus 4.6 over Korean-language artifacts with synthetically injected errors, scored by a heuristic matching algorithm (`±5` lines + suffix-stripped keyword overlap + fuzzy matching) without a human reviewer baseline. Models with different precision/recall calibration, or natural production bugs spanning multiple repositories, could shift the exact numbers.
-- **Our own telemetry boundary**: In our earlier post on [stopping rules for LLM review loops](/blog/20261104/post-01-when-is-the-review-done), we analyzed review convergence across Agateon's own tasks and blog reviews, where our logs record verdicts and severity classes rather than separate ground-truth false-positive counts. Because we have not measured false-positive inflation internally with ground-truth labels, we rely on Song (2026) as external empirical evidence rather than claiming internal self-proof.
-- **Open-ended re-review is not targeted re-verification**: The degradation measured here happens when you ask an LLM to re-inspect an unchanged artifact for *more* issues. If round one flags a confirmed SQL injection or broken invariant, the author patches it, and a second step verifies that the specific patch fixed the defect (ideally through a deterministic test or script), that targeted check is sound and necessary.
-- **Parallel voting trades away rare single-pass catches**: Requiring `2/3` agreement filters out noisy false positives, which raises F1, but it can also suppress a subtle, genuine edge case spotted by only one reviewer. For security-critical code, teams should still triage severe single-reviewer flags separately rather than discarding them blindly.
+Once you see the `50%` cliff, the right architecture becomes straightforward. Stop applying one aggregation rule to every finding; split parallel review outputs into two tiers by **cost of a miss**:
 
-## 5. How this fits into a verifiable engineering workflow
+| Finding Tier | Examples | Parallel Aggregation Rule | Noise Filter Mechanism | Net Effect on `p = 20%` Critical vs. `p = 15%` Noise |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tier 1: Blocking / High-Impact** | Auth bypass, data loss, race condition, broken invariant | **`≥1/3` Union** (never voted away) | **Deterministic Proof Gate**: single-reviewer flag survives only if paired with a runnable repro, failing test, or exact line-level state trace | Lifts rare critical catch rate `20% → 48.8%` without flooding humans with unverified guesses |
+| **Tier 2: General Quality** | API clarity, maintainability, edge-case readability, doc drift | **`2/3` Majority Vote** | Independent agreement across ≥2 isolated runs | Cuts random nitpicks `15% → 6.1%` (`-60%`) while boosting clear defects `65% → 71.8%` |
 
-Viewed alongside earlier findings on review isolation and deterministic checks, the empirical picture is consistent. In [Why AI Coding Needs Deterministic Gates, Not Longer System Prompts](/blog/20261230/post-01-deterministic-gates-not-longer-prompts), we argued that hard engineering invariants belong in deterministic scripts whose exit codes cannot hallucinate, while probabilistic LLM review should handle judgment calls that scripts cannot express.
+This two-tier rule works in any CI pipeline or agent harness without changing frameworks:
 
-Song's study sharpens how that probabilistic layer should be wired. Once you have isolated the reviewer from the writer's context, asking the same reviewer to keep digging in sequential rounds buys very little recall at a steep cost in human triage time. In Agateon's workflow design, that is why deterministic checks carry the load of repeated regression verification, single-pass isolated review handles routine passes, and higher-stakes verification invests in **parallel independent reviewers** (including cross-model routing where available) rather than open-ended sequential loops.
+1. **Run 1 isolated pass for routine changes**, feeding only the diff/artifact and explicit criteria (never the author's session history).
+2. **On high-stakes PRs or design specs, fan out 3 parallel isolated passes** instead of chaining round 2 after round 1.
+3. **Route Tier 2 findings through `2/3` voting, and route Tier 1 findings through `≥1/3` union + a proof check** (if a reviewer claims a security or correctness bug alone, require a concrete minimal repro or exact code trace before paging a human).
 
-Before you add another "please review this again" loop to your CI pipeline or agent harness, check where your last ten review findings actually came from. If round two is mostly handing engineers plausible-sounding nitpicks to dismiss, stop chaining rounds and run independent passes in parallel instead.
+## 4. Boundaries, limitations, and where the math breaks down
+
+A rigorous engineering rule must state where both the cited experiment and the probability model stop holding:
+
+- **Single model and synthetic corpus in Song (2026)**: All 300 experimental units ran on Claude Opus 4.6 over Korean-language artifacts with synthetically injected errors, scored by a heuristic matcher (`±5` lines + suffix-stripped keyword overlap + fuzzy matching) without a human baseline. Exact F1 numbers will shift across models and real multi-repo production bugs.
+- **Correlated errors break the independence assumption**: The `3p² − 2p³` curve assumes the three parallel reviewers make *independent* mistakes. If all three runs use the same model snapshot, systematic training blind spots remain correlated—two sessions can repeat the same false positive, and all three can miss the same subtle bug. That is why pairing parallel width with **model heterogeneity** (documented in [A new session isn't a new perspective](/blog/20260911/post-01-a-new-session-is-not-a-new-perspective)) matters more than tripling the exact same model.
+- **Our own telemetry boundary**: In our earlier analysis of [stopping rules for LLM review loops](/blog/20261104/post-01-when-is-the-review-done), Agateon's review ledger recorded verdicts and severity classes rather than separate ground-truth false-positive labels. Because we have not measured false-positive inflation internally against ground-truth error sets, we cite Song (2026) as external empirical evidence rather than claiming internal self-proof.
+- **Open-ended re-review is not targeted patch verification**: The degradation measured here occurs when an LLM is asked to re-inspect an unchanged artifact for *more* issues. When round one flags a confirmed defect, the author patches it, and a follow-up step verifies that specific patch (ideally via a deterministic test or script), sequential verification is both sound and necessary.
+
+## 5. How this shapes Agateon's verification architecture
+
+Put together, these results define a clean division of labor for automated engineering workflows. In [Why AI Coding Needs Deterministic Gates, Not Longer System Prompts](/blog/20261230/post-01-deterministic-gates-not-longer-prompts), we argued that hard engineering invariants belong in deterministic scripts whose exit codes cannot hallucinate, while probabilistic LLM review should handle judgment calls that scripts cannot express.
+
+Song's empirical evidence and the `50%` majority-voting cliff complete the second half of that design. Inside Agateon and Forge, deterministic gates carry repeated regression checks; routine LLM review stops at a single isolated pass; and when a change warrants extra compute, we invest in **parallel independent reviewers** (with cross-model routing where configured) combined with proof-backed escalation for blocking defects rather than open-ended sequential loops.
+
+Before you add another "review again until clean" loop to your CI pipeline or agent runner, inspect your last ten round-two review comments. If engineers spend more time disproving round-two nitpicks than fixing real bugs, cut the second round, fan out in parallel, and split critical proof checks from majority-voted suggestions.
