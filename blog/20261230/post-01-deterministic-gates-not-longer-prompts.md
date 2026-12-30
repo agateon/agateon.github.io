@@ -13,8 +13,8 @@ tags:
 # Why AI Coding Needs Deterministic Gates, Not Longer System Prompts
 
 <div class="ag-theme-figure">
-  <img class="ag-img-light" src="./images/cover.png" alt="Cover: A tall stack of translucent frosted-glass system prompt layers cracking into probabilistic drift at the top, anchored below by a razor-sharp emerald deterministic gate plate deflecting a red violation beam." width="1200" height="630" />
-  <img class="ag-img-dark" src="./images/cover-dark.png" alt="Cover: A tall stack of translucent frosted-glass system prompt layers cracking into probabilistic drift at the top, anchored below by a razor-sharp emerald deterministic gate plate deflecting a red violation beam." width="1200" height="630" />
+  <img class="ag-img-light" src="./images/cover.svg" alt="Compliance curve vs. deterministic gate: System Prompt adherence fractures at Turn 30 compaction into a hatched silent failure zone (exit 0 missed at Turn 38), while a deterministic gate stays locked at 100% (exit 1 blocked)." width="1200" height="630" />
+  <img class="ag-img-dark" src="./images/cover-dark.svg" alt="Compliance curve vs. deterministic gate: System Prompt adherence fractures at Turn 30 compaction into a hatched silent failure zone (exit 0 missed at Turn 38), while a deterministic gate stays locked at 100% (exit 1 blocked)." width="1200" height="630" />
 </div>
 
 Every time a coding agent breaks a team convention, the natural reflex is to open `CLAUDE.md` or `AGENTS.md` and append another rule. Six weeks later the file is 350 lines long, half of it in bold, and the agent still violates a boundary you wrote on line 14. The problem is not that your wording was too polite.
@@ -44,8 +44,8 @@ When you put both kinds of rules in the same Markdown file, three things happen 
 Instead of trying to make one giant prompt file do everything, split engineering rules into two distinct layers.
 
 <div class="ag-theme-figure">
-  <img class="ag-img-light" src="./images/illustration-rule-layers.png" alt="Two-stratum rule architecture: upper translucent frosted-glass ribbons for soft prompt guidance where hard constraints drift, separated from three vertical emerald deterministic gate planes (hygiene, warnings, invariants) that deflect violations with exit != 0." width="900" height="506" />
-  <img class="ag-img-dark" src="./images/illustration-rule-layers-dark.png" alt="Two-stratum rule architecture: upper translucent frosted-glass ribbons for soft prompt guidance where hard constraints drift, separated from three vertical emerald deterministic gate planes (hygiene, warnings, invariants) that deflect violations with exit != 0." width="900" height="506" />
+  <img class="ag-img-light" src="./images/illustration-rule-layers.svg" alt="Two-layer rule architecture: an upper porous Prompt Layer wave shaping taste without hard walls, above three beveled deterministic gate blades (01 Hygiene, 02 Warn, 03 Guard) that deflect dead links, silent warnings, and archive edits to exit != 0 while clean diffs pass to Merge." width="900" height="490" />
+  <img class="ag-img-dark" src="./images/illustration-rule-layers-dark.svg" alt="Two-layer rule architecture: an upper porous Prompt Layer wave shaping taste without hard walls, above three beveled deterministic gate blades (01 Hygiene, 02 Warn, 03 Guard) that deflect dead links, silent warnings, and archive edits to exit != 0 while clean diffs pass to Merge." width="900" height="490" />
 </div>
 
 The upper layer (`CLAUDE.md` / `AGENTS.md`) stays short on purpose—ideally under 100 lines. It covers repo layout, how to run tests, naming conventions, and design trade-offs where a human reviewer would say "I prefer X here."
